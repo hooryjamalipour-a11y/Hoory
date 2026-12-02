@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#05070b">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <title>استودیو کارگردانی زنده | PRISM LiveDeck Pro v6.2 Hotspot 720p</title>
+    <title>استودیو کارگردانی زنده | PRISM LiveDeck Pro v6.3 Hotspot 720p</title>
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -51,6 +51,10 @@
             -webkit-user-select: none;
             -webkit-tap-highlight-color: transparent;
         }
+        input {
+            user-select: text;
+            -webkit-user-select: text;
+        }
         body {
             background-color: #05070b;
             color: #f8fafc;
@@ -82,7 +86,7 @@
             <div class="flex items-center gap-1.5 bg-red-500/10 border border-red-500/30 px-2 py-0.5 rounded-md">
                 <span id="header-pulse" class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
                 <span class="font-mono font-bold text-[11px] tracking-wider text-red-400">PRISM<span class="text-slate-100">DECK</span></span>
-                <span class="text-[9px] bg-emerald-600 text-white px-1.5 rounded font-mono font-bold">v6.2 720p</span>
+                <span class="text-[9px] bg-emerald-600 text-white px-1.5 rounded font-mono font-bold">v6.3 720p</span>
             </div>
             <button onclick="switchRole('launcher')" id="btn-back-home" class="hidden text-[11px] bg-slate-800 hover:bg-slate-700 text-slate-300 px-2 py-0.5 rounded border border-slate-700 transition">
                 ⇄ تغییر نقش
@@ -114,7 +118,7 @@
 
             <div id="room-badge" class="hidden items-center gap-1 bg-indigo-500/10 border border-indigo-500/30 text-indigo-300 px-2 py-0.5 rounded font-mono text-[11px]">
                 <span>کد:</span>
-                <strong id="header-room-id" class="text-white tracking-widest">----</strong>
+                <strong id="header-room-id" class="text-white tracking-widest">0000</strong>
             </div>
         </div>
     </header>
@@ -127,13 +131,13 @@
         <div class="max-w-3xl w-full space-y-5 z-10 my-auto">
             <div class="text-center space-y-2">
                 <div class="inline-flex flex-wrap items-center justify-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-medium">
-                    <span>⚡ نسخه ۶.۲ ویژه اتصال مستقیم هات‌اسپات (بدون دیلی) • قفل روی 720p HD خالص • تنظیم صدای پیش‌فرض (ویدیو بلند / مجری متعادل)</span>
+                    <span>⚡ نسخه ۶.۳ • کد پیش‌فرض 0000 • سرور سیگنالینگ چندگانه (ضد قطعی) • قفل 720p HD</span>
                 </div>
                 <h1 class="text-2xl md:text-3xl font-black tracking-tight text-white">
                     استودیوی کارگردانی و سوییچر زنده تلویزیونی
                 </h1>
                 <p class="text-slate-400 text-xs md:text-sm max-w-xl mx-auto leading-relaxed">
-                    اتصال مستقیم دو گوشی روی هات‌اسپات (LAN P2P) بدون افت کیفیت و بدون دیلی، چرخش پیش‌فرض ۲۷۰ درجه و ضبط مستقیم MP4.
+                    اتصال مستقیم دو گوشی روی هات‌اسپات (LAN P2P) با سوئیچ خودکار سرور MQTT، چرخش پیش‌فرض ۲۷۰ درجه و ضبط مستقیم MP4.
                 </p>
             </div>
 
@@ -149,7 +153,7 @@
                             <h2 class="text-lg font-bold text-white mt-0.5">۱. واحد دوربین فیلم‌بردار (720p HD)</h2>
                         </div>
                         <p class="text-xs text-slate-400 leading-relaxed">
-                            کادر جمع‌وجور بدون اسکرول، ارسال تصویر 720p واقعی با شفافیت کامل و بدون پیکسلی شدن روی هات‌اسپات.
+                            شروع خودکار با کد 0000 (قابل تغییر)، ارسال تصویر 720p واقعی با شفافیت کامل و بدون پیکسلی شدن روی هات‌اسپات.
                         </p>
                     </div>
                     <div class="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between text-xs font-semibold text-emerald-400">
@@ -169,7 +173,7 @@
                             <h2 class="text-lg font-bold text-white mt-0.5">۲. میز کارگردانی و ضبط مستر (720p HD)</h2>
                         </div>
                         <p class="text-xs text-slate-400 leading-relaxed">
-                            دریافت مستقیم LAN روی هات‌اسپات بدون تاخیر، صدای ویدیو بلند (۱۳۵٪) و صدای مجری متعادل (۴۵٪)، و ضبط روان MP4.
+                            کد پیش‌فرض 0000، دریافت مستقیم LAN روی هات‌اسپات بدون تاخیر، صدای ویدیو بلند (۱۳۵٪) و صدای مجری متعادل (۴۵٪).
                         </p>
                     </div>
                     <div class="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between text-xs font-semibold text-blue-400">
@@ -181,7 +185,7 @@
         </div>
     </main>
 
-    <!-- ================= 2. WIRELESS CAMERA NODE VIEW (COMPACT, 30% SMALLER VIEWFINDER, ZERO SCROLL, NO PORTRAIT ITEMS) ================= -->
+    <!-- ================= 2. WIRELESS CAMERA NODE VIEW ================= -->
     <section id="view-camera-node" class="hidden flex-1 flex flex-col justify-between bg-black overflow-hidden relative p-2 gap-1.5">
         <div id="cam-tally-border" class="absolute inset-0 pointer-events-none z-30 transition-all duration-200"></div>
 
@@ -191,7 +195,7 @@
                 <div class="w-3 h-3 rounded-full bg-emerald-500 animate-ping mx-auto"></div>
                 <div class="text-sm font-bold text-emerald-400">حالت کم‌نور (ضد خاموشی صفحه) فعال است</div>
                 <div class="text-xs text-slate-400">دوربین در حال ارسال تصویر و صدای زنده است. برای بازگشت نور صفحه، یک بار لمس کنید.</div>
-                <div class="font-mono text-lg text-white pt-2" id="dimmer-pin-label">PIN: ----</div>
+                <div class="font-mono text-lg text-white pt-2" id="dimmer-pin-label">PIN: 0000</div>
             </div>
         </div>
 
@@ -204,7 +208,7 @@
                 </div>
                 <div class="bg-black/80 border border-emerald-500/50 rounded-lg px-2 py-0.5 flex items-center gap-1">
                     <span class="text-[10px] text-slate-300">کد:</span>
-                    <strong id="cam-pin-code" class="font-mono text-sm font-black text-emerald-400 tracking-widest">----</strong>
+                    <input id="cam-pin-input" type="text" maxlength="6" value="0000" onchange="updateCameraPinCode(this.value)" class="bg-transparent font-mono text-sm font-black text-emerald-400 tracking-widest w-14 text-center outline-none" title="برای تغییر کد اتصال ویرایش کنید">
                     <button onclick="toggleQrModal(true)" class="text-[10px] bg-emerald-500/20 text-emerald-300 px-1.5 py-0.5 rounded border border-emerald-500/40 font-mono">QR</button>
                 </div>
                 <button onclick="toggleCameraOledDimmer(true)" class="text-[10px] bg-slate-800 text-amber-300 border border-amber-500/30 px-2 py-0.5 rounded-lg font-bold">
@@ -220,7 +224,7 @@
             </div>
         </div>
 
-        <!-- Compact Viewfinder Container (~30% Smaller so Everything Fits in 1 Screen without Scroll) -->
+        <!-- Compact Viewfinder Container -->
         <div class="relative flex-1 min-h-0 flex items-center justify-center overflow-hidden">
             <div class="relative w-[70%] max-w-[440px] h-full max-h-[38dvh] bg-studio-900/90 border-2 border-slate-800 rounded-2xl overflow-hidden flex items-center justify-center shadow-2xl">
                 <video id="cam-local-video" autoplay playsinline muted class="w-full h-full object-contain"></video>
@@ -247,7 +251,7 @@
             </div>
         </div>
 
-        <!-- Bottom Hardware Controls (Clean, No Portrait/Bokeh Section) -->
+        <!-- Bottom Hardware Controls -->
         <div class="relative z-40 bg-studio-900/95 border border-slate-800 rounded-xl p-2.5 flex flex-col gap-2 shrink-0">
 
             <!-- Row 1: Optical Lenses & Hardware Zoom -->
@@ -298,7 +302,7 @@
         </div>
     </section>
 
-    <!-- ================= 3. DIRECTOR SWITCHER STUDIO VIEW (LOCKED 720p HD, ZERO DELAY HOTSPOT P2P) ================= -->
+    <!-- ================= 3. DIRECTOR SWITCHER STUDIO VIEW ================= -->
     <section id="view-director" class="hidden flex-1 flex flex-col bg-studio-950 overflow-y-auto">
 
         <!-- Top Connection & Recording Toolbar -->
@@ -306,7 +310,7 @@
             <div class="flex flex-wrap items-center gap-2">
                 <div class="flex items-center bg-slate-950 border border-slate-700 rounded-lg overflow-hidden focus-within:border-emerald-500">
                     <span class="px-2 text-xs text-slate-400">🔗 کد دوربین ۱:</span>
-                    <input id="dir-connect-input" type="text" maxlength="6" placeholder="مثلاً 4821" class="bg-transparent text-white font-mono font-bold text-sm w-24 px-1.5 py-1 outline-none text-center tracking-widest">
+                    <input id="dir-connect-input" type="text" maxlength="6" value="0000" placeholder="0000" class="bg-transparent text-white font-mono font-bold text-sm w-24 px-1.5 py-1 outline-none text-center tracking-widest">
                     <button onclick="connectToWirelessCamera()" id="btn-dir-connect" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3 py-1.5 transition">
                         اتصال بی‌سیم
                     </button>
@@ -318,7 +322,7 @@
                     <span id="dir-rot-badge" class="font-mono">270°</span>
                 </button>
 
-                <!-- Color Boost Button for Washed-out Samsung Camera -->
+                <!-- Color Boost Button -->
                 <button onclick="cycleDirectorColorBoost()" id="btn-dir-color-boost" class="text-xs bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 px-2.5 py-1.5 rounded-lg font-bold transition">
                     🎨 رنگ دوربین: عادی (شیائومی)
                 </button>
@@ -350,7 +354,7 @@
 
             <div class="w-full flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-800/80 bg-slate-950/60 px-3 py-1">
                 <div id="video-diagnostic-visible" role="status" aria-live="polite" class="text-[10px] leading-5 text-slate-400">
-                    وضعیت تصویر و شبکه: منتظر اتصال دوربین ۱ روی هات‌اسپات (چرخش پیش‌فرض: 270°)
+                    وضعیت تصویر و شبکه: منتظر اتصال دوربین ۱ روی هات‌اسپات (کد پیش‌فرض: 0000)
                 </div>
                 <div class="flex items-center gap-2">
                     <span id="p2p-route-badge" class="text-[10px] font-mono text-emerald-400">⚡ مسیر مستقیم هات‌اسپات (P2P) آماده</span>
@@ -455,7 +459,7 @@
                 </div>
             </div>
 
-            <!-- Right Column: Remote PTZ + Rotation & Media Player (7 cols - No Portrait/Bokeh Section) -->
+            <!-- Right Column: Remote PTZ + Rotation & Media Player (7 cols) -->
             <div class="lg:col-span-7 bg-studio-900 border border-slate-800 rounded-xl flex flex-col overflow-hidden">
 
                 <!-- 2 Clean Tabs: Lens/Rotation & Media -->
@@ -464,7 +468,7 @@
                     <button onclick="switchDirectorTab('media')" id="tab-btn-media" class="py-2.5 text-slate-400 hover:text-white">🎬 پخش فیلم و عکس (Media)</button>
                 </div>
 
-                <!-- TAB 1: Remote Camera Lens, 270° Default Orientation & Hardware Zoom (Portrait Section Completely Removed) -->
+                <!-- TAB 1: Remote Camera Lens, 270° Default Orientation & Hardware Zoom -->
                 <div id="tab-content-ptz" class="p-3 space-y-2.5 flex-1 flex flex-col justify-between">
                     <div class="space-y-2.5">
                         <!-- Orientation Controls (Default 270°) -->
@@ -580,7 +584,7 @@
                 <button onclick="toggleQrModal(false)" class="text-slate-400 hover:text-white text-sm">✕</button>
             </div>
             <div id="qrcode-box" class="bg-white p-3 rounded-xl inline-block mx-auto"></div>
-            <div class="font-mono text-2xl font-black text-white tracking-widest" id="qr-pin-display">----</div>
+            <div class="font-mono text-2xl font-black text-white tracking-widest" id="qr-pin-display">0000</div>
         </div>
     </div>
 
@@ -591,24 +595,36 @@
         <img id="hidden-media-img" alt="" style="width:auto;height:auto">
     </div>
 
-    <!-- ================= APPLICATION LOGIC (v6.2 Hotspot Zero-Delay & Native 720p Edition) ================= -->
+    <!-- ================= APPLICATION LOGIC (v6.3 Multi-Broker Fallback & Default PIN 0000) ================= -->
     <script>
-        // Prioritize STUN / Direct Local Hotspot LAN candidates first; TURN is kept only as a last resort
+        const DEFAULT_PIN = '0000';
+
+        // Multi-Broker MQTT Fallback List (automatically switches if EMQX is down or blocked)
+        const MQTT_BROKERS = [
+            { name: 'EMQX', url: 'wss://broker.emqx.io:8084/mqtt' },
+            { name: 'HiveMQ', url: 'wss://broker.hivemq.com:8884/mqtt' },
+            { name: 'Mosquitto', url: 'wss://test.mosquitto.org:8081/mqtt' }
+        ];
+
         const RTC_CONFIG = {
             iceServers: [
                 { urls: 'stun:stun.l.google.com:19302' },
-                { urls: 'stun:stun1.l.google.com:19302' }
+                { urls: 'stun:stun1.l.google.com:19302' },
+                { urls: 'stun:stun.cloudflare.com:3478' }
             ],
             bundlePolicy: 'max-bundle',
             rtcpMuxPolicy: 'require'
         };
 
         const state = {
-            appVersion: 6.2,
+            appVersion: 6.3,
             role: 'launcher',
-            pinCode: '',
+            pinCode: DEFAULT_PIN,
             mqttClient: null,
             mqttConnected: false,
+            mqttBrokerIndex: 0,
+            mqttFallbackTimer: null,
+            mqttCallback: null,
             rtcPeerConn: null,
             pendingIceCandidates: [],
             remoteDescReady: false,
@@ -645,7 +661,7 @@
             cam1Mirror: false,
             splitCropStartRatio: 0,
 
-            // Director Mixer State (PGM only, Locked 720p)
+            // Director Mixer State
             remoteCam1Stream: null,
             pgmSource: 'cam1',
 
@@ -659,7 +675,7 @@
             imageAdvanceTimer: null,
             reactionOverlay: { x: 0.025, y: 0.66, size: 0.20 },
 
-            // WebAudio Mixer (Default: Video High 1.35, Presenter Low 0.45) & MP4 Recording
+            // WebAudio Mixer & MP4 Recording
             audioCtx: null,
             destNode: null,
             gains: { cam1: 0.45, media: 1.35 },
@@ -678,7 +694,7 @@
         };
 
         // ============================================================================
-        // 1. KEEP-AWAKE ENGINE (Screen WakeLock API + Silent Audio)
+        // 1. KEEP-AWAKE ENGINE
         // ============================================================================
         async function requestScreenWakeLock() {
             const dot = document.getElementById('wakelock-dot');
@@ -754,7 +770,7 @@
         function toggleCameraOledDimmer(show) {
             const dimmer = document.getElementById('cam-oled-dimmer');
             const pinLbl = document.getElementById('dimmer-pin-label');
-            if (pinLbl) pinLbl.innerText = `PIN: ${state.pinCode || '----'}`;
+            if (pinLbl) pinLbl.innerText = `PIN: ${state.pinCode || DEFAULT_PIN}`;
             if (dimmer) dimmer.classList.toggle('hidden', !show);
             requestScreenWakeLock();
         }
@@ -819,9 +835,8 @@
         }
 
         // ============================================================================
-        // 4. HOTSPOT DIRECT P2P UNLOCK & ZERO-PIXELATION 720p WEBRTC ENGINE
+        // 4. HOTSPOT DIRECT P2P UNLOCK & SAFE 720p SDP BOOST
         // ============================================================================
-        // Unlocks local LAN/Hotspot IP (192.168.x.x) in Chrome on the Director phone by briefly requesting & immediately closing a dummy media track
         async function unlockHotspotLocalIpCandidates() {
             if (!navigator.mediaDevices?.getUserMedia) return;
             try {
@@ -830,17 +845,26 @@
             } catch (e) {}
         }
 
+        // Fixed: Only applies bitrate hints to the VIDEO m-line section (never touches audio/RTX fmtp!)
         function boostSdpForHotspot720p(sdpStr) {
             if (!sdpStr) return sdpStr;
-            let lines = sdpStr.split('\r\n');
-            let out = [];
+            const lines = sdpStr.split('\r\n');
+            const out = [];
+            let inVideoSection = false;
             for (let i = 0; i < lines.length; i++) {
-                out.push(lines[i]);
-                if (lines[i].startsWith('m=video')) {
+                const line = lines[i];
+                if (line.startsWith('m=video')) {
+                    inVideoSection = true;
+                    out.push(line);
                     out.push('b=AS:4500');
-                    out.push('b=TIAS:4500000');
-                } else if (lines[i].startsWith('a=fmtp:') && !lines[i].includes('x-google-start-bitrate')) {
-                    out[out.length - 1] = lines[i] + ';x-google-min-bitrate=2800;x-google-start-bitrate=3800;x-google-max-bitrate=4800';
+                    continue;
+                } else if (line.startsWith('m=')) {
+                    inVideoSection = false;
+                }
+                if (inVideoSection && line.startsWith('a=fmtp:') && !line.includes('apt=') && !line.includes('x-google-start-bitrate')) {
+                    out.push(line + ';x-google-min-bitrate=2500;x-google-start-bitrate=3500;x-google-max-bitrate=4500');
+                } else {
+                    out.push(line);
                 }
             }
             return out.join('\r\n');
@@ -853,7 +877,6 @@
                 if (sender.track.kind === 'video') {
                     state.activeVideoSender = sender;
                     try {
-                        // 'detail' + 'maintain-resolution' prevents WebRTC from pixelating/downscaling the 720p video!
                         if ('contentHint' in sender.track) sender.track.contentHint = 'detail';
                         const params = sender.getParameters() || {};
                         if (!params.encodings || !params.encodings.length) params.encodings = [{}];
@@ -875,7 +898,6 @@
             }
         }
 
-        // Zero jitter-buffer delay on receiver so Hotspot P2P frames display immediately (<20ms)
         function configureReceiverPlayout(pc) {
             if (!pc || !pc.getReceivers) return;
             try {
@@ -888,7 +910,6 @@
             } catch (e) {}
         }
 
-        // Keep hidden-cam1-video pinned to the live edge so it never accumulates playback buffer delay
         function startLiveEdgeCatchup(videoEl) {
             if (state.liveEdgeTimer) clearInterval(state.liveEdgeTimer);
             state.liveEdgeTimer = setInterval(() => {
@@ -905,7 +926,7 @@
         }
 
         // ============================================================================
-        // 5. CAMERA 1 AUDIO INPUTS & PHYSICAL LENSES (LOCKED 720p HD)
+        // 5. CAMERA 1 AUDIO INPUTS & PHYSICAL LENSES
         // ============================================================================
         async function refreshAudioInputs() {
             const select = document.getElementById('cam-audio-input-select');
@@ -1022,7 +1043,7 @@
         }
 
         // ============================================================================
-        // 6. SAMSUNG S24 COLOR BOOST
+        // 6. COLOR BOOST
         // ============================================================================
         function applyColorBoostUI(level) {
             state.colorBoostLevel = level % 3;
@@ -1270,30 +1291,53 @@
         }
 
         // ============================================================================
-        // 8. MQTT SIGNALING & AUTO-HEAL WATCHDOG
+        // 8. MULTI-BROKER MQTT SIGNALING & AUTO-FALLBACK
         // ============================================================================
-        function connectMqttSignaling(pin, onMessageCallback) {
+        function connectMqttSignaling(pin, onMessageCallback, brokerIdx = 0) {
+            if (state.mqttFallbackTimer) {
+                clearTimeout(state.mqttFallbackTimer);
+                state.mqttFallbackTimer = null;
+            }
             if (state.mqttClient) {
                 try { state.mqttClient.end(true); } catch (e) {}
             }
 
+            state.mqttCallback = onMessageCallback;
+            state.mqttBrokerIndex = brokerIdx % MQTT_BROKERS.length;
+            const broker = MQTT_BROKERS[state.mqttBrokerIndex];
+
             const dot = document.getElementById('mqtt-dot');
             const label = document.getElementById('mqtt-label');
-            const clientId = 'prism_v62_' + Math.random().toString(16).substring(2, 10);
-            const client = mqtt.connect('wss://broker.emqx.io:8084/mqtt', {
+            if (dot) dot.className = 'w-1.5 h-1.5 rounded-full bg-amber-400 animate-ping';
+            if (label) label.innerText = `${broker.name}...`;
+
+            const clientId = 'prism_v63_' + Math.random().toString(16).substring(2, 10);
+            const client = mqtt.connect(broker.url, {
                 clientId,
                 keepalive: 15,
-                reconnectPeriod: 1500,
-                connectTimeout: 10000
+                reconnectPeriod: 2000,
+                connectTimeout: 4000
             });
 
             state.mqttClient = client;
-            const baseTopic = `prismdeck_v62_ir/${pin}`;
+            state.mqttConnected = false;
+            const baseTopic = `prismdeck_v63_ir/${pin}`;
+
+            // If this broker doesn't connect within 4.5s, automatically switch to the next broker
+            state.mqttFallbackTimer = setTimeout(() => {
+                if (!state.mqttConnected && state.role !== 'launcher') {
+                    connectMqttSignaling(pin, onMessageCallback, state.mqttBrokerIndex + 1);
+                }
+            }, 4500);
 
             client.on('connect', () => {
+                if (state.mqttFallbackTimer) {
+                    clearTimeout(state.mqttFallbackTimer);
+                    state.mqttFallbackTimer = null;
+                }
                 state.mqttConnected = true;
                 if (dot) dot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-400';
-                if (label) label.innerText = 'MQTT: OK';
+                if (label) label.innerText = `${broker.name}: OK`;
                 client.subscribe(`${baseTopic}/#`, () => {
                     if (state.role === 'camera') {
                         updateConnectionBadge('ready', `آماده اتصال (${pin})`);
@@ -1304,9 +1348,18 @@
                 });
             });
 
+            client.on('error', () => {
+                if (!state.mqttConnected && state.role !== 'launcher') {
+                    if (state.mqttFallbackTimer) clearTimeout(state.mqttFallbackTimer);
+                    state.mqttFallbackTimer = setTimeout(() => {
+                        connectMqttSignaling(pin, onMessageCallback, state.mqttBrokerIndex + 1);
+                    }, 500);
+                }
+            });
+
             client.on('reconnect', () => {
                 if (dot) dot.className = 'w-1.5 h-1.5 rounded-full bg-amber-400 animate-ping';
-                if (label) label.innerText = 'MQTT...';
+                if (label) label.innerText = `${broker.name}...`;
             });
 
             client.on('message', (topic, payload) => {
@@ -1322,7 +1375,7 @@
 
         function publishMqttSignal(subTopic, payloadObj) {
             if (!state.mqttClient || !state.mqttConnected || !state.pinCode) return;
-            const topic = `prismdeck_v62_ir/${state.pinCode}/${subTopic}`;
+            const topic = `prismdeck_v63_ir/${state.pinCode}/${subTopic}`;
             const msg = JSON.stringify({
                 ...payloadObj,
                 senderId: state.mqttClient.options.clientId,
@@ -1392,6 +1445,7 @@
         }
 
         function cleanupConnections() {
+            if (state.mqttFallbackTimer) { clearTimeout(state.mqttFallbackTimer); state.mqttFallbackTimer = null; }
             if (state.liveEdgeTimer) { clearInterval(state.liveEdgeTimer); state.liveEdgeTimer = null; }
             if (state.heartbeatTimer) { clearInterval(state.heartbeatTimer); state.heartbeatTimer = null; }
             if (state.rtcPeerConn) { try { state.rtcPeerConn.close(); } catch (e) {} state.rtcPeerConn = null; }
@@ -1412,19 +1466,31 @@
         }
 
         // ============================================================================
-        // 10. ROLE 1: WIRELESS CAMERA NODE
+        // 10. ROLE 1: WIRELESS CAMERA NODE (Default PIN 0000, Editable)
         // ============================================================================
         async function initCameraNodeRole() {
             switchRole('camera');
-            const pin = Math.floor(1000 + Math.random() * 9000).toString();
+            const pin = DEFAULT_PIN;
             state.pinCode = pin;
-            document.getElementById('cam-pin-code').innerText = pin;
+            const pinInp = document.getElementById('cam-pin-input');
+            if (pinInp) pinInp.value = pin;
             document.getElementById('header-room-id').innerText = pin;
             document.getElementById('qr-pin-display').innerText = pin;
             generateQrCode(pin);
 
             await startHardwareCamera();
-            connectMqttSignaling(pin, handleCameraMqttMessage);
+            connectMqttSignaling(pin, handleCameraMqttMessage, 0);
+        }
+
+        function updateCameraPinCode(newPinRaw) {
+            const cleanPin = (newPinRaw || '').trim() || DEFAULT_PIN;
+            state.pinCode = cleanPin;
+            const pinInp = document.getElementById('cam-pin-input');
+            if (pinInp) pinInp.value = cleanPin;
+            document.getElementById('header-room-id').innerText = cleanPin;
+            document.getElementById('qr-pin-display').innerText = cleanPin;
+            generateQrCode(cleanPin);
+            connectMqttSignaling(cleanPin, handleCameraMqttMessage, 0);
         }
 
         async function retryCameraPermission() {
@@ -1600,11 +1666,12 @@
         }
 
         // ============================================================================
-        // 11. ROLE 2: DIRECTOR SWITCHER STUDIO (HOTSPOT P2P, LOCKED 720p)
+        // 11. ROLE 2: DIRECTOR SWITCHER STUDIO (Default PIN 0000)
         // ============================================================================
         async function initDirectorRole() {
             switchRole('director');
-            // Unlock local Hotspot IP (192.168.x.x) in Chrome and immediately close the dummy mic track so Director mic is 100% OFF
+            const inp = document.getElementById('dir-connect-input');
+            if (inp && !inp.value.trim()) inp.value = DEFAULT_PIN;
             await unlockHotspotLocalIpCandidates();
             initWebAudioMixer();
             startCanvasCompositorLoop();
@@ -1613,15 +1680,16 @@
         }
 
         async function connectToWirelessCamera() {
-            const pin = document.getElementById('dir-connect-input').value.trim();
-            if (!pin) return;
+            const inp = document.getElementById('dir-connect-input');
+            const pin = (inp ? inp.value.trim() : '') || DEFAULT_PIN;
+            if (inp) inp.value = pin;
             state.pinCode = pin;
             document.getElementById('header-room-id').innerText = pin;
             updateConnectionBadge('ready', `جستجوی دوربین ${pin}...`);
             requestScreenWakeLock();
             await unlockHotspotLocalIpCandidates();
 
-            connectMqttSignaling(pin, handleDirectorMqttMessage);
+            connectMqttSignaling(pin, handleDirectorMqttMessage, 0);
             setTimeout(() => publishMqttSignal('dir-join', { role: 'director' }), 300);
         }
 
@@ -1685,10 +1753,10 @@
             };
 
             pc.onconnectionstatechange = async () => {
+                const diag = document.getElementById('video-diagnostic-visible');
                 if (pc.connectionState === 'connected') {
                     configureReceiverPlayout(pc);
                     updateConnectionBadge('connected', 'دوربین ۱ متصل است');
-                    // Check if connected via direct Hotspot LAN (host -> host)
                     try {
                         const stats = await pc.getStats();
                         stats.forEach(s => {
@@ -1701,6 +1769,7 @@
                     } catch (e) {}
                 } else if (pc.connectionState === 'disconnected' || pc.connectionState === 'failed') {
                     updateConnectionBadge('ready', 'در حال بازیابی ارتباط…');
+                    if (diag) diag.textContent = `⚠️ وضعیت WebRTC: ${pc.connectionState} / ICE: ${pc.iceConnectionState}`;
                 }
             };
 
@@ -1784,7 +1853,6 @@
             syncPgmPlayPauseButtonUI();
         }
 
-        // Always controls the Media Video (Play/Pause) in ALL scenes; NEVER freezes the live camera!
         function togglePgmPlayPause() {
             const v = document.getElementById('hidden-media-video');
             const status = document.getElementById('pgm-playback-status');
@@ -1854,7 +1922,7 @@
         }
 
         // ============================================================================
-        // 13. GPU CANVAS COMPOSITOR (NATIVE 1280x720 PGM, ZERO BUFFER OVERHEAD)
+        // 13. GPU CANVAS COMPOSITOR
         // ============================================================================
         let compositorRunning = false;
 
@@ -2094,7 +2162,7 @@
         }
 
         // ============================================================================
-        // 14. MEDIA PLAYER (Auto-Stop & Return to Fullscreen Camera 1 in 'single' Mode)
+        // 14. MEDIA PLAYER
         // ============================================================================
         function handleMediaUpload(e) {
             const files = Array.from(e.target.files || []);
@@ -2358,7 +2426,7 @@
         }
 
         // ============================================================================
-        // 15. WEBAUDIO MIXER (Default: Media Video 135% High, Presenter 45% Low) & MP4 RECORDER
+        // 15. WEBAUDIO MIXER & MP4 RECORDER
         // ============================================================================
         function initWebAudioMixer() {
             if (state.audioCtx) return;
@@ -2410,7 +2478,6 @@
                 const audioOnlyStream = new MediaStream(stream.getAudioTracks());
                 const source = state.audioCtx.createMediaStreamSource(audioOnlyStream);
                 const gain = state.audioCtx.createGain();
-                // Default Presenter (cam1) volume is 45% (0.45) so it doesn't overpower the media video
                 gain.gain.value = state.gains[channel] ?? 0.45;
                 source.connect(gain);
                 gain.connect(state.destNode);
@@ -2427,7 +2494,6 @@
             try {
                 const src = state.audioCtx.createMediaElementSource(videoEl);
                 const gain = state.audioCtx.createGain();
-                // Default Media Video volume is boosted to 135% (1.35)
                 gain.gain.value = state.gains.media ?? 1.35;
                 src.connect(gain);
                 gain.connect(state.destNode);
