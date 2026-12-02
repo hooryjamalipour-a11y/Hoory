@@ -848,26 +848,19 @@
         // Fixed: Only applies bitrate hints to the VIDEO m-line section (never touches audio/RTX fmtp!)
         function boostSdpForHotspot720p(sdpStr) {
             if (!sdpStr) return sdpStr;
-            const lines = sdpStr.split('\r\n');
-            const out = [];
-            let inVideoSection = false;
+            let lines = sdpStr.split('\r\n');
+            let out = [];
             for (let i = 0; i < lines.length; i++) {
-                const line = lines[i];
-                if (line.startsWith('m=video')) {
-                    inVideoSection = true;
-                    out.push(line);
+                out.push(lines[i]);
+                if (lines[i].startsWith('m=video')) {
                     out.push('b=AS:4500');
-                    continue;
-                } else if (line.startsWith('m=')) {
-                    inVideoSection = false;
-                }
-                if (inVideoSection && line.startsWith('a=fmtp:') && !line.includes('apt=') && !line.includes('x-google-start-bitrate')) {
-                    out.push(line + ';x-google-min-bitrate=2500;x-google-start-bitrate=3500;x-google-max-bitrate=4500');
-                } else {
-                    out.push(line);
+                    out.push('b=TIAS:4500000');
+                } else if (lines[i].startsWith('a=fmtp:') && !lines[i].includes('x-google-start-bitrate')) {
+                    out[out.length - 1] = lines[i] + ';x-google-min-bitrate=2800;x-google-start-bitrate=3800;x-google-max-bitrate=4800';
                 }
             }
             return out.join('\r\n');
+        }
         }
 
         async function enforceLowLatencyWebRTC(pc) {
