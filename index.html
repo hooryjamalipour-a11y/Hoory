@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#05070b">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <title>استودیو کارگردانی زنده | PRISM LiveDeck Pro v6.4m Hotspot 720p</title>
+    <title>استودیو کارگردانی زنده | PRISM LiveDeck Pro v6.5 Hotspot 720p</title>
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -51,7 +51,7 @@
             -webkit-user-select: none;
             -webkit-tap-highlight-color: transparent;
         }
-        input {
+        input, select {
             user-select: text;
             -webkit-user-select: text;
         }
@@ -86,7 +86,7 @@
             <div class="flex items-center gap-1.5 bg-red-500/10 border border-red-500/30 px-2 py-0.5 rounded-md">
                 <span id="header-pulse" class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
                 <span class="font-mono font-bold text-[11px] tracking-wider text-red-400">PRISM<span class="text-slate-100">DECK</span></span>
-                <span class="text-[9px] bg-emerald-600 text-white px-1.5 rounded font-mono font-bold">v6.4m 720p</span>
+                <span class="text-[9px] bg-emerald-600 text-white px-1.5 rounded font-mono font-bold">v6.5 720p</span>
             </div>
             <button onclick="switchRole('launcher')" id="btn-back-home" class="hidden text-[11px] bg-slate-800 hover:bg-slate-700 text-slate-300 px-2 py-0.5 rounded border border-slate-700 transition">
                 ⇄ تغییر نقش
@@ -106,9 +106,14 @@
                 <span id="fps-counter">30 FPS</span>
             </div>
 
-            <div class="flex items-center gap-1 bg-slate-900 border border-slate-800 px-2 py-0.5 rounded font-mono text-[10px]">
+            <div class="flex items-center gap-1 bg-slate-900 border border-slate-800 px-1.5 py-0.5 rounded font-mono text-[10px]">
                 <span id="mqtt-dot" class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-ping"></span>
-                <span id="mqtt-label" class="text-slate-300">MQTT</span>
+                <select id="mqtt-broker-select" onchange="onBrokerSelectionChanged(this.value)" class="bg-transparent text-slate-200 outline-none text-[10px] font-mono cursor-pointer" title="انتخاب سرور سیگنالینگ MQTT (در هر دو گوشی یکسان باشد)">
+                    <option value="0" class="bg-slate-900">EMQX</option>
+                    <option value="1" class="bg-slate-900">HiveMQ</option>
+                    <option value="2" class="bg-slate-900">Mosquitto</option>
+                </select>
+                <span id="mqtt-label" class="text-slate-400 hidden sm:inline">...</span>
             </div>
 
             <div id="connection-badge" class="flex items-center gap-1 bg-slate-800/90 border border-slate-700 px-2 py-0.5 rounded-full">
@@ -131,13 +136,13 @@
         <div class="max-w-3xl w-full space-y-5 z-10 my-auto">
             <div class="text-center space-y-2">
                 <div class="inline-flex flex-wrap items-center justify-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-medium">
-                    <span>⚡ نسخه ۶.۳ • کد پیش‌فرض 0000 • سرور سیگنالینگ چندگانه (ضد قطعی) • قفل 720p HD</span>
+                    <span>⚡ نسخه ۶.۵ • رفع قطعی باگ اتصال WebRTC/SDP • کد پیش‌فرض 0000 • قفل 720p HD</span>
                 </div>
                 <h1 class="text-2xl md:text-3xl font-black tracking-tight text-white">
                     استودیوی کارگردانی و سوییچر زنده تلویزیونی
                 </h1>
                 <p class="text-slate-400 text-xs md:text-sm max-w-xl mx-auto leading-relaxed">
-                    اتصال مستقیم دو گوشی روی هات‌اسپات (LAN P2P) با سوئیچ خودکار سرور MQTT، چرخش پیش‌فرض ۲۷۰ درجه و ضبط مستقیم MP4.
+                    اتصال مستقیم دو گوشی روی هات‌اسپات (LAN P2P) با انتخاب همسان سرور MQTT، چرخش پیش‌فرض ۲۷۰ درجه و ضبط مستقیم MP4.
                 </p>
             </div>
 
@@ -224,9 +229,14 @@
             </div>
         </div>
 
+        <!-- Camera Diagnostic Strip -->
+        <div id="cam-diagnostic-visible" class="relative z-40 bg-slate-950/90 border border-slate-800 rounded-lg px-2.5 py-1 text-[10px] text-slate-300 truncate shrink-0">
+            وضعیت دوربین: در حال آماده‌سازی...
+        </div>
+
         <!-- Compact Viewfinder Container -->
         <div class="relative flex-1 min-h-0 flex items-center justify-center overflow-hidden">
-            <div class="relative w-[70%] max-w-[440px] h-full max-h-[38dvh] bg-studio-900/90 border-2 border-slate-800 rounded-2xl overflow-hidden flex items-center justify-center shadow-2xl">
+            <div class="relative w-[70%] max-w-[440px] h-full max-h-[36dvh] bg-studio-900/90 border-2 border-slate-800 rounded-2xl overflow-hidden flex items-center justify-center shadow-2xl">
                 <video id="cam-local-video" autoplay playsinline muted class="w-full h-full object-contain"></video>
 
                 <!-- Hardware Status Overlay Inside Compact Frame -->
@@ -595,11 +605,11 @@
         <img id="hidden-media-img" alt="" style="width:auto;height:auto">
     </div>
 
-    <!-- ================= APPLICATION LOGIC (v6.4m Multi-Broker Fallback & Default PIN 0000) ================= -->
+    <!-- ================= APPLICATION LOGIC (v6.5 Fixed WebRTC/SDP + Synced MQTT) ================= -->
     <script>
         const DEFAULT_PIN = '0000';
 
-        // Multi-Broker MQTT Fallback List (automatically switches if EMQX is down or blocked)
+        // MQTT Brokers (both phones should stay on the same broker; manual selector in header)
         const MQTT_BROKERS = [
             { name: 'EMQX', url: 'wss://broker.emqx.io:8084/mqtt' },
             { name: 'HiveMQ', url: 'wss://broker.hivemq.com:8884/mqtt' },
@@ -617,12 +627,13 @@
         };
 
         const state = {
-            appVersion: 6.3,
+            appVersion: 6.5,
             role: 'launcher',
             pinCode: DEFAULT_PIN,
             mqttClient: null,
             mqttConnected: false,
             mqttBrokerIndex: 0,
+            mqttManualLocked: false,
             mqttFallbackTimer: null,
             mqttCallback: null,
             rtcPeerConn: null,
@@ -692,6 +703,13 @@
             lastRecordedBlobUrl: null,
             lastMqttCmdTs: 0
         };
+
+        function setDiagnosticStatus(msg) {
+            const dirDiag = document.getElementById('video-diagnostic-visible');
+            if (dirDiag && state.role === 'director') dirDiag.textContent = msg;
+            const camDiag = document.getElementById('cam-diagnostic-visible');
+            if (camDiag && state.role === 'camera') camDiag.textContent = msg;
+        }
 
         // ============================================================================
         // 1. KEEP-AWAKE ENGINE
@@ -784,7 +802,7 @@
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = 'index.html';
+            a.download = 'prism_livedeck_v6.5.html';
             document.body.appendChild(a);
             a.click();
             document.body.removeChild(a);
@@ -835,7 +853,7 @@
         }
 
         // ============================================================================
-        // 4. HOTSPOT DIRECT P2P UNLOCK & SAFE 720p SDP BOOST
+        // 4. HOTSPOT DIRECT P2P UNLOCK & STANDARD BITRATE CONTROL (NO BROKEN SDP MUNGING)
         // ============================================================================
         async function unlockHotspotLocalIpCandidates() {
             if (!navigator.mediaDevices?.getUserMedia) return;
@@ -843,23 +861,6 @@
                 const tmp = await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
                 tmp.getTracks().forEach(t => t.stop());
             } catch (e) {}
-        }
-
-        // Fixed: Only applies bitrate hints to the VIDEO m-line section (never touches audio/RTX fmtp!)
-        function boostSdpForHotspot720p(sdpStr) {
-            if (!sdpStr) return sdpStr;
-            let lines = sdpStr.split('\r\n');
-            let out = [];
-            for (let i = 0; i < lines.length; i++) {
-                out.push(lines[i]);
-                if (lines[i].startsWith('m=video')) {
-                    out.push('b=AS:4500');
-                    out.push('b=TIAS:4500000');
-                } else if (lines[i].startsWith('a=fmtp:') && !lines[i].includes('x-google-start-bitrate')) {
-                    out[out.length - 1] = lines[i] + ';x-google-min-bitrate=2800;x-google-start-bitrate=3800;x-google-max-bitrate=4800';
-                }
-            }
-            return out.join('\r\n');
         }
 
         async function enforceLowLatencyWebRTC(pc) {
@@ -1187,6 +1188,7 @@
 
                 document.getElementById('cam-permission-overlay').classList.add('hidden');
                 document.getElementById('cam-res-indicator').innerText = `RES: ${vid.videoWidth || 1280}x${vid.videoHeight || 720}`;
+                setDiagnosticStatus(`✅ دوربین فعال شد (${vid.videoWidth || 1280}×${vid.videoHeight || 720}) • در انتظار اتصال کارگردان...`);
 
                 await enumeratePhysicalLenses();
                 await refreshAudioInputs().catch(() => {});
@@ -1195,6 +1197,7 @@
             } catch (err) {
                 document.getElementById('cam-permission-overlay').classList.remove('hidden');
                 document.getElementById('cam-error-reason').innerText = `خطای دسترسی دوربین/میکروفون: ${err.message}`;
+                setDiagnosticStatus(`❌ خطای دوربین/میکروفون: ${err.message}`);
                 return false;
             }
         }
@@ -1283,9 +1286,18 @@
         }
 
         // ============================================================================
-        // 8. MULTI-BROKER MQTT SIGNALING & AUTO-FALLBACK
+        // 8. SYNCHRONIZED MQTT SIGNALING (NO SPLIT-BRAIN)
         // ============================================================================
-        function connectMqttSignaling(pin, onMessageCallback, brokerIdx = 0) {
+        function onBrokerSelectionChanged(idxStr) {
+            const idx = parseInt(idxStr, 10) || 0;
+            state.mqttBrokerIndex = idx % MQTT_BROKERS.length;
+            state.mqttManualLocked = true;
+            if (state.role !== 'launcher' && state.pinCode && state.mqttCallback) {
+                connectMqttSignaling(state.pinCode, state.mqttCallback, state.mqttBrokerIndex);
+            }
+        }
+
+        function connectMqttSignaling(pin, onMessageCallback, brokerIdx = state.mqttBrokerIndex) {
             if (state.mqttFallbackTimer) {
                 clearTimeout(state.mqttFallbackTimer);
                 state.mqttFallbackTimer = null;
@@ -1298,29 +1310,35 @@
             state.mqttBrokerIndex = brokerIdx % MQTT_BROKERS.length;
             const broker = MQTT_BROKERS[state.mqttBrokerIndex];
 
+            const brokerSelect = document.getElementById('mqtt-broker-select');
+            if (brokerSelect) brokerSelect.value = String(state.mqttBrokerIndex);
+
             const dot = document.getElementById('mqtt-dot');
             const label = document.getElementById('mqtt-label');
             if (dot) dot.className = 'w-1.5 h-1.5 rounded-full bg-amber-400 animate-ping';
-            if (label) label.innerText = `${broker.name}...`;
+            if (label) label.innerText = 'در حال اتصال...';
 
-            const clientId = 'prism_v63_' + Math.random().toString(16).substring(2, 10);
+            const clientId = 'prism_v65_' + Math.random().toString(16).substring(2, 10);
             const client = mqtt.connect(broker.url, {
                 clientId,
-                keepalive: 15,
-                reconnectPeriod: 2000,
-                connectTimeout: 4000
+                keepalive: 20,
+                reconnectPeriod: 3000,
+                connectTimeout: 9000
             });
 
             state.mqttClient = client;
             state.mqttConnected = false;
-            const baseTopic = `prismdeck_v63_ir/${pin}`;
+            const baseTopic = `prismdeck_v65_ir/${pin}`;
 
-            // If this broker doesn't connect within 4.5s, automatically switch to the next broker
-            state.mqttFallbackTimer = setTimeout(() => {
-                if (!state.mqttConnected && state.role !== 'launcher') {
-                    connectMqttSignaling(pin, onMessageCallback, state.mqttBrokerIndex + 1);
-                }
-            }, 4500);
+            // Generous 10s timeout before fallback (and never auto-switch if user manually picked a broker)
+            if (!state.mqttManualLocked) {
+                state.mqttFallbackTimer = setTimeout(() => {
+                    if (!state.mqttConnected && state.role !== 'launcher') {
+                        setDiagnosticStatus(`⚠️ سرور ${broker.name} پاسخ نداد؛ تلاش برای اتصال به سرور بعدی...`);
+                        connectMqttSignaling(pin, onMessageCallback, state.mqttBrokerIndex + 1);
+                    }
+                }, 10000);
+            }
 
             client.on('connect', () => {
                 if (state.mqttFallbackTimer) {
@@ -1329,29 +1347,28 @@
                 }
                 state.mqttConnected = true;
                 if (dot) dot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-400';
-                if (label) label.innerText = `${broker.name}: OK`;
+                if (label) label.innerText = 'OK';
                 client.subscribe(`${baseTopic}/#`, () => {
                     if (state.role === 'camera') {
                         updateConnectionBadge('ready', `آماده اتصال (${pin})`);
+                        setDiagnosticStatus(`✅ متصل به سرور ${broker.name} (کد ${pin}) • منتظر کارگردان...`);
                         publishMqttSignal('cam-online', { pin, lenses: state.availableLenses, current: state.currentDeviceId });
                     } else if (state.role === 'director') {
-                        publishMqttSignal('dir-join', { role: 'director' });
+                        setDiagnosticStatus(`✅ متصل به سرور ${broker.name} • ارسال درخواست اتصال به دوربین ${pin}...`);
+                        publishMqttSignal('dir-join', { role: 'director', reconnect: true });
                     }
                 });
             });
 
-            client.on('error', () => {
+            client.on('error', (err) => {
                 if (!state.mqttConnected && state.role !== 'launcher') {
-                    if (state.mqttFallbackTimer) clearTimeout(state.mqttFallbackTimer);
-                    state.mqttFallbackTimer = setTimeout(() => {
-                        connectMqttSignaling(pin, onMessageCallback, state.mqttBrokerIndex + 1);
-                    }, 500);
+                    setDiagnosticStatus(`⚠️ خطای سرور ${broker.name}: ${err?.message || 'عدم دسترسی به اینترنت یا سرور'}`);
                 }
             });
 
             client.on('reconnect', () => {
                 if (dot) dot.className = 'w-1.5 h-1.5 rounded-full bg-amber-400 animate-ping';
-                if (label) label.innerText = `${broker.name}...`;
+                if (label) label.innerText = 'تلاش مجدد...';
             });
 
             client.on('message', (topic, payload) => {
@@ -1367,7 +1384,7 @@
 
         function publishMqttSignal(subTopic, payloadObj) {
             if (!state.mqttClient || !state.mqttConnected || !state.pinCode) return;
-            const topic = `prismdeck_v63_ir/${state.pinCode}/${subTopic}`;
+            const topic = `prismdeck_v65_ir/${state.pinCode}/${subTopic}`;
             const msg = JSON.stringify({
                 ...payloadObj,
                 senderId: state.mqttClient.options.clientId,
@@ -1442,6 +1459,7 @@
             if (state.heartbeatTimer) { clearInterval(state.heartbeatTimer); state.heartbeatTimer = null; }
             if (state.rtcPeerConn) { try { state.rtcPeerConn.close(); } catch (e) {} state.rtcPeerConn = null; }
             if (state.mqttClient) { try { state.mqttClient.end(true); } catch (e) {} state.mqttClient = null; }
+            state.mqttConnected = false;
             if (state.localCamStream) { state.localCamStream.getTracks().forEach(t => t.stop()); state.localCamStream = null; }
             disconnectMixerChannel('cam1');
             state.remoteCam1Stream = null;
@@ -1471,7 +1489,7 @@
             generateQrCode(pin);
 
             await startHardwareCamera();
-            connectMqttSignaling(pin, handleCameraMqttMessage, 0);
+            connectMqttSignaling(pin, handleCameraMqttMessage, state.mqttBrokerIndex);
         }
 
         function updateCameraPinCode(newPinRaw) {
@@ -1482,7 +1500,7 @@
             document.getElementById('header-room-id').innerText = cleanPin;
             document.getElementById('qr-pin-display').innerText = cleanPin;
             generateQrCode(cleanPin);
-            connectMqttSignaling(cleanPin, handleCameraMqttMessage, 0);
+            connectMqttSignaling(cleanPin, handleCameraMqttMessage, state.mqttBrokerIndex);
         }
 
         async function retryCameraPermission() {
@@ -1493,7 +1511,7 @@
             if (topic.endsWith('/dir-join')) {
                 publishMqttSignal('lenses', { lenses: state.availableLenses, current: state.currentDeviceId });
                 const existing = state.rtcPeerConn;
-                const healthy = existing && ['connected', 'connecting'].includes(existing.connectionState);
+                const healthy = existing && existing.connectionState === 'connected' && existing.iceConnectionState === 'connected';
                 const mustRestart = Boolean(data.reconnect);
                 if (!mustRestart && healthy) return;
                 if (mustRestart) state.lastOfferAt = 0;
@@ -1501,12 +1519,15 @@
             } else if (topic.endsWith('/webrtc-answer')) {
                 if (state.rtcPeerConn && data.sdp) {
                     try {
+                        setDiagnosticStatus('📡 پاسخ کارگردان دریافت شد؛ در حال تکمیل اتصال P2P...');
                         await state.rtcPeerConn.setRemoteDescription(new RTCSessionDescription(data.sdp));
                         state.remoteDescReady = true;
                         await flushPendingIceCandidates();
                         await enforceLowLatencyWebRTC(state.rtcPeerConn);
                         updateConnectionBadge('connected', 'متصل به کارگردان');
-                    } catch (e) {}
+                    } catch (e) {
+                        setDiagnosticStatus(`❌ خطا در ثبت Answer کارگردان: ${e?.message || e}`);
+                    }
                 }
             } else if (topic.endsWith('/ice-dir')) {
                 if (data.candidate) {
@@ -1541,54 +1562,72 @@
         }
 
         async function startCameraWebRTCOffer(forceReconnect = false) {
-            const now = Date.now();
-            const existing = state.rtcPeerConn;
-            if (existing && ['connected', 'connecting'].includes(existing.connectionState) && !forceReconnect) return;
-            if (!forceReconnect && now - state.lastOfferAt < 4000) return;
-            state.lastOfferAt = now;
-            if (existing) { try { existing.close(); } catch (e) {} }
-            state.pendingIceCandidates = [];
-            state.remoteDescReady = false;
-            const pc = new RTCPeerConnection(RTC_CONFIG);
-            state.rtcPeerConn = pc;
+            try {
+                const now = Date.now();
+                const existing = state.rtcPeerConn;
+                if (existing && existing.connectionState === 'connected' && !forceReconnect) return;
+                if (!forceReconnect && now - state.lastOfferAt < 3000) return;
+                state.lastOfferAt = now;
+                if (existing) { try { existing.close(); } catch (e) {} }
+                state.pendingIceCandidates = [];
+                state.remoteDescReady = false;
+                const pc = new RTCPeerConnection(RTC_CONFIG);
+                state.rtcPeerConn = pc;
 
-            if (!state.localCamStream || !state.localCamStream.getVideoTracks().some(t => t.readyState === 'live')) {
-                await startHardwareCamera();
-            }
-
-            state.activeVideoSender = null;
-            state.activeAudioSender = null;
-
-            const videoTrack = state.localCamStream?.getVideoTracks().find(t => t.readyState === 'live');
-            if (videoTrack && state.localCamStream) {
-                state.activeVideoSender = pc.addTrack(videoTrack, state.localCamStream);
-            }
-
-            const cameraAudioTrack = state.localCamStream?.getAudioTracks?.().find(t => t.readyState === 'live');
-            if (cameraAudioTrack) {
-                state.activeAudioSender = pc.addTrack(cameraAudioTrack, state.localCamStream);
-            }
-
-            pc.onicecandidate = (e) => {
-                if (e.candidate) publishMqttSignal('ice-cam', { candidate: e.candidate });
-            };
-
-            pc.onconnectionstatechange = () => {
-                if (pc.connectionState === 'connected') {
-                    enforceLowLatencyWebRTC(pc);
-                    updateConnectionBadge('connected', 'روی آنتن • متصل');
-                } else if (pc.connectionState === 'disconnected' || pc.connectionState === 'failed') {
-                    updateConnectionBadge('ready', 'در حال بازیابی…');
+                if (!state.localCamStream || !state.localCamStream.getVideoTracks().some(t => t.readyState === 'live')) {
+                    await startHardwareCamera();
                 }
-            };
 
-            const offer = await pc.createOffer({
-                offerToReceiveAudio: false,
-                offerToReceiveVideo: false
-            });
-            offer.sdp = boostSdpForHotspot720p(offer.sdp);
-            await pc.setLocalDescription(offer);
-            publishMqttSignal('webrtc-offer', { sdp: pc.localDescription });
+                state.activeVideoSender = null;
+                state.activeAudioSender = null;
+
+                const videoTrack = state.localCamStream?.getVideoTracks().find(t => t.readyState === 'live');
+                if (videoTrack && state.localCamStream) {
+                    state.activeVideoSender = pc.addTrack(videoTrack, state.localCamStream);
+                } else {
+                    setDiagnosticStatus('❌ ترک ویدیو فعال نیست؛ لطفاً مجوز دوربین را بررسی کنید.');
+                    return;
+                }
+
+                const cameraAudioTrack = state.localCamStream?.getAudioTracks?.().find(t => t.readyState === 'live');
+                if (cameraAudioTrack) {
+                    state.activeAudioSender = pc.addTrack(cameraAudioTrack, state.localCamStream);
+                }
+
+                pc.onicecandidate = (e) => {
+                    if (e.candidate) publishMqttSignal('ice-cam', { candidate: e.candidate });
+                };
+
+                pc.oniceconnectionstatechange = () => {
+                    if (pc.iceConnectionState === 'checking') {
+                        setDiagnosticStatus('🔄 در حال یافتن مسیر مستقیم هات‌اسپات (ICE checking)...');
+                    } else if (pc.iceConnectionState === 'connected' || pc.iceConnectionState === 'completed') {
+                        setDiagnosticStatus('✅ اتصال مستقیم WebRTC برقرار شد • ارسال زنده 720p فعال است.');
+                    } else if (pc.iceConnectionState === 'failed') {
+                        setDiagnosticStatus('❌ اتصال شبکه (ICE) ناموفق بود • مطمئن شوید هر دو گوشی روی یک هات‌اسپات هستند.');
+                    }
+                };
+
+                pc.onconnectionstatechange = () => {
+                    if (pc.connectionState === 'connected') {
+                        enforceLowLatencyWebRTC(pc);
+                        updateConnectionBadge('connected', 'روی آنتن • متصل');
+                    } else if (pc.connectionState === 'disconnected' || pc.connectionState === 'failed') {
+                        updateConnectionBadge('ready', 'در حال بازیابی…');
+                    }
+                };
+
+                const offer = await pc.createOffer({
+                    offerToReceiveAudio: false,
+                    offerToReceiveVideo: false
+                });
+                await pc.setLocalDescription(offer);
+                setDiagnosticStatus('📤 درخواست تصویر (Offer) به کارگردان ارسال شد...');
+                publishMqttSignal('webrtc-offer', { sdp: pc.localDescription });
+            } catch (err) {
+                setDiagnosticStatus(`❌ خطا در ساخت اتصال WebRTC دوربین: ${err?.message || err}`);
+                updateConnectionBadge('ready', 'خطای WebRTC');
+            }
         }
 
         function handleIncomingControlCommand(data) {
@@ -1675,20 +1714,25 @@
             const inp = document.getElementById('dir-connect-input');
             const pin = (inp ? inp.value.trim() : '') || DEFAULT_PIN;
             if (inp) inp.value = pin;
+            const samePin = state.pinCode === pin;
             state.pinCode = pin;
             document.getElementById('header-room-id').innerText = pin;
             updateConnectionBadge('ready', `جستجوی دوربین ${pin}...`);
             requestScreenWakeLock();
             await unlockHotspotLocalIpCandidates();
 
-            connectMqttSignaling(pin, handleDirectorMqttMessage, 0);
-            setTimeout(() => publishMqttSignal('dir-join', { role: 'director' }), 300);
+            if (samePin && state.mqttClient && state.mqttConnected) {
+                setDiagnosticStatus(`🔄 ارسال مجدد درخواست اتصال به دوربین ${pin}...`);
+                publishMqttSignal('dir-join', { role: 'director', reconnect: true });
+            } else {
+                connectMqttSignaling(pin, handleDirectorMqttMessage, state.mqttBrokerIndex);
+            }
         }
 
         async function handleDirectorMqttMessage(topic, data) {
             if (topic.endsWith('/cam-online')) {
                 if (data.lenses) populateRemoteLensesDropdown(data.lenses, data.current);
-                publishMqttSignal('dir-join', { role: 'director' });
+                publishMqttSignal('dir-join', { role: 'director', reconnect: true });
             } else if (topic.endsWith('/lenses')) {
                 populateRemoteLensesDropdown(data.lenses, data.current);
             } else if (topic.endsWith('/cam-rotate')) {
@@ -1713,65 +1757,78 @@
         }
 
         async function handleIncomingCameraOffer(offerSdp) {
-            if (state.rtcPeerConn) { try { state.rtcPeerConn.close(); } catch (e) {} }
-            state.pendingIceCandidates = [];
-            state.remoteDescReady = false;
-            const pc = new RTCPeerConnection(RTC_CONFIG);
-            state.rtcPeerConn = pc;
+            try {
+                if (state.rtcPeerConn) { try { state.rtcPeerConn.close(); } catch (e) {} }
+                state.pendingIceCandidates = [];
+                state.remoteDescReady = false;
+                const pc = new RTCPeerConnection(RTC_CONFIG);
+                state.rtcPeerConn = pc;
 
-            const receiverStream = new MediaStream();
-            pc.ontrack = (event) => {
-                configureReceiverPlayout(pc);
-                const suppliedStream = event.streams && event.streams[0];
-                const tracksToAdd = suppliedStream ? suppliedStream.getTracks() : [event.track];
-                tracksToAdd.forEach(track => {
-                    if (!receiverStream.getTracks().some(t => t.id === track.id)) {
-                        try { receiverStream.addTrack(track); } catch (e) {}
-                    }
-                });
-                if (event.track && !receiverStream.getTracks().some(t => t.id === event.track.id)) {
-                    try { receiverStream.addTrack(event.track); } catch (e) {}
-                }
-                attachRemoteCamera1Stream(receiverStream);
-                if (event.track) {
-                    event.track.onunmute = () => {
-                        try { v1PlayRemoteCamera(); } catch (e) {}
-                    };
-                }
-            };
+                setDiagnosticStatus('📥 Offer دوربین ۱ دریافت شد؛ در حال برقراری اتصال P2P...');
 
-            pc.onicecandidate = (e) => {
-                if (e.candidate) publishMqttSignal('ice-dir', { candidate: e.candidate });
-            };
-
-            pc.onconnectionstatechange = async () => {
-                const diag = document.getElementById('video-diagnostic-visible');
-                if (pc.connectionState === 'connected') {
+                const receiverStream = new MediaStream();
+                pc.ontrack = (event) => {
                     configureReceiverPlayout(pc);
-                    updateConnectionBadge('connected', 'دوربین ۱ متصل است');
-                    try {
-                        const stats = await pc.getStats();
-                        stats.forEach(s => {
-                            if (s.type === 'candidate-pair' && s.state === 'succeeded' && s.nominated) {
-                                const rttMs = typeof s.currentRoundTripTime === 'number' ? Math.round(s.currentRoundTripTime * 1000) : 5;
-                                const badge = document.getElementById('p2p-route-badge');
-                                if (badge) badge.textContent = `⚡ اتصال مستقیم هات‌اسپات فعال (پینگ: ${rttMs}ms)`;
-                            }
-                        });
-                    } catch (e) {}
-                } else if (pc.connectionState === 'disconnected' || pc.connectionState === 'failed') {
-                    updateConnectionBadge('ready', 'در حال بازیابی ارتباط…');
-                    if (diag) diag.textContent = `⚠️ وضعیت WebRTC: ${pc.connectionState} / ICE: ${pc.iceConnectionState}`;
-                }
-            };
+                    const suppliedStream = event.streams && event.streams[0];
+                    const tracksToAdd = suppliedStream ? suppliedStream.getTracks() : [event.track];
+                    tracksToAdd.forEach(track => {
+                        if (!receiverStream.getTracks().some(t => t.id === track.id)) {
+                            try { receiverStream.addTrack(track); } catch (e) {}
+                        }
+                    });
+                    if (event.track && !receiverStream.getTracks().some(t => t.id === event.track.id)) {
+                        try { receiverStream.addTrack(event.track); } catch (e) {}
+                    }
+                    attachRemoteCamera1Stream(receiverStream);
+                    if (event.track) {
+                        event.track.onunmute = () => {
+                            try { v1PlayRemoteCamera(); } catch (e) {}
+                        };
+                    }
+                };
 
-            await pc.setRemoteDescription(new RTCSessionDescription(offerSdp));
-            state.remoteDescReady = true;
-            await flushPendingIceCandidates();
-            const answer = await pc.createAnswer();
-            answer.sdp = boostSdpForHotspot720p(answer.sdp);
-            await pc.setLocalDescription(answer);
-            publishMqttSignal('webrtc-answer', { sdp: pc.localDescription });
+                pc.onicecandidate = (e) => {
+                    if (e.candidate) publishMqttSignal('ice-dir', { candidate: e.candidate });
+                };
+
+                pc.oniceconnectionstatechange = () => {
+                    if (pc.iceConnectionState === 'checking') {
+                        setDiagnosticStatus('🔄 در حال جستجوی مسیر مستقیم هات‌اسپات (ICE checking)...');
+                    } else if (pc.iceConnectionState === 'failed') {
+                        setDiagnosticStatus('❌ اتصال شبکه (ICE) ناموفق بود • مطمئن شوید هر دو گوشی روی یک هات‌اسپات هستند و روی «🔄 بازخوانی تصویر» بزنید.');
+                    }
+                };
+
+                pc.onconnectionstatechange = async () => {
+                    if (pc.connectionState === 'connected') {
+                        configureReceiverPlayout(pc);
+                        updateConnectionBadge('connected', 'دوربین ۱ متصل است');
+                        try {
+                            const stats = await pc.getStats();
+                            stats.forEach(s => {
+                                if (s.type === 'candidate-pair' && s.state === 'succeeded' && s.nominated) {
+                                    const rttMs = typeof s.currentRoundTripTime === 'number' ? Math.round(s.currentRoundTripTime * 1000) : 5;
+                                    const badge = document.getElementById('p2p-route-badge');
+                                    if (badge) badge.textContent = `⚡ اتصال مستقیم هات‌اسپات فعال (پینگ: ${rttMs}ms)`;
+                                }
+                            });
+                        } catch (e) {}
+                    } else if (pc.connectionState === 'disconnected' || pc.connectionState === 'failed') {
+                        updateConnectionBadge('ready', 'در حال بازیابی ارتباط…');
+                        setDiagnosticStatus(`⚠️ وضعیت WebRTC: ${pc.connectionState} / ICE: ${pc.iceConnectionState}`);
+                    }
+                };
+
+                await pc.setRemoteDescription(new RTCSessionDescription(offerSdp));
+                state.remoteDescReady = true;
+                await flushPendingIceCandidates();
+                const answer = await pc.createAnswer();
+                await pc.setLocalDescription(answer);
+                publishMqttSignal('webrtc-answer', { sdp: pc.localDescription });
+            } catch (err) {
+                setDiagnosticStatus(`❌ خطا در اتصال WebRTC کارگردان: ${err?.message || err}`);
+                updateConnectionBadge('ready', 'خطای WebRTC');
+            }
         }
 
         function v1PlayRemoteCamera() {
@@ -1793,13 +1850,12 @@
             if (v1.srcObject !== stream) v1.srcObject = stream;
 
             const report = () => {
-                const visibleDiag = document.getElementById('video-diagnostic-visible');
                 const tracks = stream.getTracks().map(t => `${t.kind}:${t.readyState}`).join(', ');
-                if (visibleDiag) {
-                    visibleDiag.textContent = (v1.videoWidth > 0 && v1.videoHeight > 0)
+                setDiagnosticStatus(
+                    (v1.videoWidth > 0 && v1.videoHeight > 0)
                         ? `✅ تصویر و صدای دوربین ۱ فعال: ${v1.videoWidth}×${v1.videoHeight} • چرخش: ${state.cam1Rotation}° • (${tracks})`
-                        : `دریافت ترک دوربین ۱ (${tracks})...`;
-                }
+                        : `دریافت ترک دوربین ۱ (${tracks})...`
+                );
             };
             v1.onloadedmetadata = () => { v1PlayRemoteCamera(); report(); };
             v1.onloadeddata = report;
@@ -1814,15 +1870,18 @@
         }
 
         async function forceRefreshVideoStreams() {
-            const diag = document.getElementById('video-diagnostic-visible');
-            if (diag) diag.textContent = 'در حال بازخوانی استریم دوربین ۱…';
+            setDiagnosticStatus('در حال بازخوانی استریم دوربین ۱…');
             const v1 = document.getElementById('hidden-cam1-video');
             if (v1 && v1.srcObject) {
                 v1.muted = true;
                 await v1.play().catch(() => {});
             }
             if (state.pinCode) {
-                publishMqttSignal('dir-join', { role: 'director', reconnect: true });
+                if (state.mqttClient && state.mqttConnected) {
+                    publishMqttSignal('dir-join', { role: 'director', reconnect: true });
+                } else {
+                    connectToWirelessCamera();
+                }
             }
         }
 
