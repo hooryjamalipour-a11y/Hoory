@@ -5,7 +5,7 @@
     <meta name="theme-color" content="#05070b">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <title>استودیو کارگردانی زنده | PRISM LiveDeck Pro v6.6 Hotspot 720p</title>
+    <title>استودیو کارگردانی زنده | PRISM LiveDeck Pro v6.7 Hotspot 720p</title>
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -85,7 +85,7 @@
             <div class="flex items-center gap-1.5 bg-red-500/10 border border-red-500/30 px-2 py-0.5 rounded-md">
                 <span id="header-pulse" class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
                 <span class="font-mono font-bold text-[11px] tracking-wider text-red-400">PRISM<span class="text-slate-100">DECK</span></span>
-                <span class="text-[9px] bg-emerald-600 text-white px-1.5 rounded font-mono font-bold">v6.6 720p</span>
+                <span class="text-[9px] bg-emerald-600 text-white px-1.5 rounded font-mono font-bold">v6.7 720p</span>
             </div>
             <button onclick="switchRole('launcher')" id="btn-back-home" class="hidden text-[11px] bg-slate-800 hover:bg-slate-700 text-slate-300 px-2 py-0.5 rounded border border-slate-700 transition">
                 ⇄ تغییر نقش
@@ -135,7 +135,7 @@
         <div class="max-w-3xl w-full space-y-5 z-10 my-auto">
             <div class="text-center space-y-2">
                 <div class="inline-flex flex-wrap items-center justify-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-medium">
-                    <span>⚡ نسخه ۶.۶ • رفع قطعی باگ اتصال WebRTC/SDP • کد پیش‌فرض 0000 • قفل 720p HD</span>
+                    <span>⚡ نسخه ۶.۷ • رفع قطعی باگ اتصال WebRTC/SDP • کد پیش‌فرض 0000 • قفل 720p HD</span>
                 </div>
                 <h1 class="text-2xl md:text-3xl font-black tracking-tight text-white">
                     استودیوی کارگردانی و سوییچر زنده تلویزیونی
@@ -598,7 +598,7 @@
     </div>
 
     <!-- Hidden Media Elements for Mixing Engine -->
-    <div aria-hidden="true" style="position:fixed;left:-9999px;top:0;width:1280px;height:720px;opacity:0.001;overflow:hidden;pointer-events:none;z-index:-1">
+    <div aria-hidden="true" style="position:fixed;left:0;top:0;width:2px;height:2px;opacity:0.01;overflow:hidden;pointer-events:none;z-index:-1">
         <video id="hidden-cam1-video" width="1280" height="720" autoplay="" playsinline="" muted="" style="width:1280px;height:720px;object-fit:contain;pointer-events:none"></video>
         <video id="hidden-media-video" width="1280" height="720" playsinline="" preload="metadata" crossorigin="anonymous" style="width:1280px;height:720px"></video>
         <img id="hidden-media-img" alt="" style="width:auto;height:auto">
@@ -619,14 +619,23 @@
             iceServers: [
                 { urls: 'stun:stun.l.google.com:19302' },
                 { urls: 'stun:stun1.l.google.com:19302' },
-                { urls: 'stun:stun.cloudflare.com:3478' }
+                { urls: 'stun:stun.cloudflare.com:3478' },
+                {
+                    urls: [
+                        'turn:openrelay.metered.ca:80',
+                        'turn:openrelay.metered.ca:443',
+                        'turn:openrelay.metered.ca:443?transport=tcp'
+                    ],
+                    username: 'openrelayproject',
+                    credential: 'openrelayproject'
+                }
             ],
             bundlePolicy: 'max-bundle',
             rtcpMuxPolicy: 'require'
         };
 
         const state = {
-            appVersion: 6.6,
+            appVersion: 6.7,
             rtcSessionId: '',
             role: 'launcher',
             pinCode: DEFAULT_PIN,
@@ -809,7 +818,7 @@
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = 'prism_livedeck_v6.6_camera-fixed.html';
+            a.download = 'prism_livedeck_v6.7_fixed.html';
             document.body.appendChild(a);
             a.click();
             document.body.removeChild(a);
@@ -911,18 +920,11 @@
         }
 
         function startLiveEdgeCatchup(videoEl) {
-            if (state.liveEdgeTimer) clearInterval(state.liveEdgeTimer);
-            state.liveEdgeTimer = setInterval(() => {
-                if (!videoEl || !videoEl.srcObject || videoEl.paused) return;
-                try {
-                    if (videoEl.buffered && videoEl.buffered.length > 0) {
-                        const end = videoEl.buffered.end(videoEl.buffered.length - 1);
-                        if (end - videoEl.currentTime > 0.12) {
-                            videoEl.currentTime = end - 0.01;
-                        }
-                    }
-                } catch (e) {}
-            }, 1000);
+            // Disabled: mutating currentTime on a live WebRTC MediaStream stalls decoding in Chrome Android.
+            if (state.liveEdgeTimer) {
+                clearInterval(state.liveEdgeTimer);
+                state.liveEdgeTimer = null;
+            }
         }
 
         // ============================================================================
@@ -1318,12 +1320,7 @@
                 await refreshAudioInputs().catch(() => {});
                 await syncActiveStreamTrackToWebRTC();
 
-                // If video negotiation already completed before mic permission
-                // was granted, rebuild the camera offer so the director receives
-                // the newly added audio track too.
-                if (state.role === 'camera' && state.rtcPeerConn && !state.activeAudioSender && state.pinCode) {
-                    await startCameraWebRTCOffer(true).catch(e => console.warn('Audio renegotiation failed:', e));
-                }
+                // Audio track is attached via activeAudioSender.replaceTrack() without tearing down WebRTC.
 
                 setDiagnosticStatus('✅ تصویر و میکروفون دوربین فعال هستند.');
                 return true;
@@ -1745,6 +1742,11 @@
                 const cameraAudioTrack = state.localCamStream?.getAudioTracks?.().find(t => t.readyState === 'live');
                 if (cameraAudioTrack) {
                     state.activeAudioSender = pc.addTrack(cameraAudioTrack, state.localCamStream);
+                } else {
+                    try {
+                        const audioTransceiver = pc.addTransceiver('audio', { direction: 'sendonly' });
+                        state.activeAudioSender = audioTransceiver.sender;
+                    } catch (e) {}
                 }
 
                 pc.onicecandidate = (e) => {
