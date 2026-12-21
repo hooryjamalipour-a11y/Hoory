@@ -76,6 +76,63 @@
             background-image: radial-gradient(#1e293b 1px, transparent 1px);
             background-size: 16px 16px;
         }
+
+        /* Firefox Android: use native video rendering for gallery videos.
+           Keep the original PGM canvas alive underneath for existing controls/recording. */
+        #firefox-native-pgm {
+            position: absolute; inset: 0; z-index: 10; overflow: hidden;
+            background: #000; direction: ltr; touch-action: manipulation;
+            pointer-events: none;
+        }
+        #firefox-native-pgm .native-pgm-slot {
+            position: absolute; overflow: hidden; background: #000;
+        }
+        #firefox-native-pgm #native-pgm-media-slot {
+            left: 0; top: 0; width: 100%; height: 100%;
+        }
+        #firefox-native-pgm video {
+            display: block; width: 100%; height: 100%; background: #000;
+        }
+        #firefox-native-pgm #hidden-media-video {
+            object-fit: contain !important; position: absolute !important; inset: 0 !important;
+        }
+        #firefox-native-pgm #hidden-cam1-video {
+            object-fit: cover !important; position: absolute !important; inset: 0 !important;
+            transform-origin: center center;
+        }
+        #firefox-native-pgm.native-layout-split #native-pgm-camera-slot {
+            left: 0; top: 0; width: calc(50% - 4px); height: 100%;
+        }
+        #firefox-native-pgm.native-layout-split #native-pgm-media-slot {
+            left: calc(50% + 4px); top: 0; width: calc(50% - 4px); height: 100%;
+        }
+        #firefox-native-pgm.native-layout-split23 #native-pgm-camera-slot {
+            left: 0; top: 0; width: calc(66.6667% - 3px); height: 100%;
+        }
+        #firefox-native-pgm.native-layout-split23 #native-pgm-media-slot {
+            left: calc(66.6667% + 6px); top: 0; width: calc(33.3333% - 6px); height: 100%;
+        }
+        #firefox-native-pgm.native-layout-portrait #native-pgm-camera-slot {
+            left: 0; top: 0; width: 50%; height: 100%;
+        }
+        #firefox-native-pgm.native-layout-portrait #native-pgm-media-slot {
+            left: 50%; top: 0; width: 50%; height: 100%;
+        }
+        #firefox-native-pgm.native-layout-pip #native-pgm-camera-slot {
+            width: 20%; aspect-ratio: 1 / 1; height: auto;
+        }
+        #firefox-native-pgm.native-layout-pip-lg #native-pgm-camera-slot {
+            width: 25%; aspect-ratio: 1 / 1; height: auto;
+        }
+        #firefox-native-pgm .native-camera-frame {
+            border: 3px solid #e2e8f0; box-sizing: border-box; border-radius: 2px;
+        }
+        #firefox-native-pgm.native-layout-pip-lg .native-camera-frame { border-color: #38bdf8; }
+        #firefox-native-pgm .native-pgm-hint {
+            position: absolute; left: 8px; bottom: 8px; z-index: 20;
+            padding: 3px 7px; border-radius: 6px; font: 10px sans-serif;
+            color: #e2e8f0; background: rgba(0,0,0,.62); pointer-events: none;
+        }
     </style>
 </head>
 <body class="h-[100dvh] flex flex-col justify-between bg-studio-950 text-slate-100 overflow-hidden">
@@ -380,6 +437,11 @@
                 </div>
                 <div class="relative aspect-video checkerboard flex items-center justify-center overflow-hidden tally-pgm">
                     <canvas id="canvas-pgm" width="1280" height="720" class="w-full h-full object-contain"></canvas>
+                    <div id="firefox-native-pgm" class="hidden" aria-label="Firefox Android native media renderer">
+                        <div id="native-pgm-media-slot" class="native-pgm-slot"></div>
+                        <div id="native-pgm-camera-slot" class="native-pgm-slot native-camera-frame"></div>
+                        <div class="native-pgm-hint">پخش مستقیم Firefox • نمایش بومی ویدیو</div>
+                    </div>
                 </div>
                 <!-- Play / Pause Control Bar + Quick Audio Balance Under PGM -->
                 <div class="bg-slate-950/95 border-t border-slate-800 px-3 py-2 flex flex-wrap items-center justify-between gap-2">
@@ -589,7 +651,7 @@
     </div>
 
     <!-- Hidden Media Elements for Mixing Engine -->
-    <div aria-hidden="true" style="position:fixed;left:-9999px;top:0;width:1280px;height:720px;opacity:0.001;overflow:hidden;pointer-events:none;z-index:-1">
+    <div id="hidden-media-elements" aria-hidden="true" style="position:fixed;left:0;top:0;width:2px;height:2px;opacity:0.01;overflow:hidden;pointer-events:none;z-index:-1">
         <video id="hidden-cam1-video" width="1280" height="720" autoplay playsinline muted style="width:1280px;height:720px;object-fit:contain;pointer-events:none"></video>
         <video id="hidden-media-video" width="1280" height="720" playsinline preload="metadata" crossorigin="anonymous" style="width:1280px;height:720px"></video>
         <img id="hidden-media-img" alt="" style="width:auto;height:auto">
@@ -674,6 +736,7 @@
             mediaObjectUrls: [],
             imageAdvanceTimer: null,
             reactionOverlay: { x: 0.025, y: 0.66, size: 0.20 },
+            firefoxNativePgmActive: false,
 
             // WebAudio Mixer & MP4 Recording
             audioCtx: null,
@@ -813,6 +876,7 @@
                         : 'py-1.5 rounded bg-slate-800 text-slate-300 font-mono font-bold text-xs';
                 }
             });
+            syncFirefoxNativePgmRenderer();
         }
 
         function cycleCam1Rotation() {
@@ -832,6 +896,7 @@
             if (btn) {
                 btn.innerText = state.cam1Mirror ? '↔️ قرینه: روشن' : '↔️ قرینه: خاموش';
             }
+            syncFirefoxNativePgmRenderer();
         }
 
         // ============================================================================
@@ -1829,6 +1894,96 @@
         // ============================================================================
         // 12. DIRECT PROGRAM SWITCHER & REMOTE COMMANDS
         // ============================================================================
+
+        function isFirefoxAndroidBrowser() {
+            const ua = navigator.userAgent || '';
+            return /Android/i.test(ua) && /Firefox\/|Fennec|GeckoView/i.test(ua);
+        }
+
+
+        function syncFirefoxNativePgmRenderer() {
+            const canvas = document.getElementById('canvas-pgm');
+            const layer = document.getElementById('firefox-native-pgm');
+            const mediaSlot = document.getElementById('native-pgm-media-slot');
+            const cameraSlot = document.getElementById('native-pgm-camera-slot');
+            const hiddenRoot = document.getElementById('hidden-media-elements');
+            const mediaVideo = document.getElementById('hidden-media-video');
+            const cameraVideo = document.getElementById('hidden-cam1-video');
+            if (!canvas || !layer || !mediaSlot || !cameraSlot || !hiddenRoot || !mediaVideo || !cameraVideo) return false;
+
+            const layouts = ['media', 'pip', 'pip_lg', 'split', 'split23'];
+            const wantsNative = isFirefoxAndroidBrowser() &&
+                state.mediaType === 'video' &&
+                layouts.includes(state.pgmSource) &&
+                mediaVideo.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA &&
+                mediaVideo.videoWidth > 0 && mediaVideo.videoHeight > 0;
+
+            if (!wantsNative) {
+                if (mediaVideo.parentElement !== hiddenRoot) hiddenRoot.appendChild(mediaVideo);
+                if (cameraVideo.parentElement !== hiddenRoot) hiddenRoot.appendChild(cameraVideo);
+                layer.classList.add('hidden');
+                canvas.classList.remove('hidden');
+                state.firefoxNativePgmActive = false;
+                return false;
+            }
+
+            // Reparent the existing media elements; their playback and WebAudio connections stay intact.
+            if (mediaVideo.parentElement !== mediaSlot) mediaSlot.appendChild(mediaVideo);
+            if (cameraVideo.parentElement !== cameraSlot) cameraSlot.appendChild(cameraVideo);
+
+            layer.className = 'absolute inset-0 z-10 bg-black overflow-hidden';
+            mediaSlot.style.cssText = '';
+            cameraSlot.style.cssText = '';
+
+            const mediaIsPortrait = mediaVideo.videoHeight > mediaVideo.videoWidth * 1.08;
+            if (state.pgmSource === 'split') {
+                layer.classList.add('native-layout-split');
+            } else if (state.pgmSource === 'split23') {
+                layer.classList.add('native-layout-split23');
+            } else if (state.pgmSource === 'media' && mediaIsPortrait) {
+                layer.classList.add('native-layout-portrait');
+            } else if (state.pgmSource === 'pip_lg') {
+                layer.classList.add('native-layout-pip-lg');
+            } else {
+                layer.classList.add('native-layout-pip');
+            }
+
+            if (['media', 'pip', 'pip_lg'].includes(state.pgmSource) &&
+                !(state.pgmSource === 'media' && mediaIsPortrait)) {
+                const wide = 1280, high = 720;
+                const ratio = state.pgmSource === 'pip_lg' ? 0.25 : 0.20;
+                const heightRatio = state.pgmSource === 'pip_lg' ? 0.45 : 0.36;
+                const boxW = Math.min(wide * ratio, high * heightRatio);
+                const x = Math.max(0, Math.min(wide - boxW, wide * (state.reactionOverlay?.x ?? 0.025)));
+                const y = Math.max(0, Math.min(high - boxW, high * (state.reactionOverlay?.y ?? 0.66)));
+                cameraSlot.style.left = (x / wide * 100) + '%';
+                cameraSlot.style.top = (y / high * 100) + '%';
+                cameraSlot.style.width = (boxW / wide * 100) + '%';
+                cameraSlot.style.height = (boxW / high * 100) + '%';
+            }
+
+            const rotation = Number(state.cam1Rotation || 0);
+            const mirror = state.cam1Mirror ? ' scaleX(-1)' : '';
+            cameraVideo.style.width = '100%';
+            cameraVideo.style.height = '100%';
+            cameraVideo.style.transform = `rotate(${rotation}deg)${mirror}`;
+            cameraVideo.style.objectFit = 'cover';
+            mediaVideo.style.width = '100%';
+            mediaVideo.style.height = '100%';
+            mediaVideo.style.objectFit = 'contain';
+            mediaVideo.style.display = 'block';
+            cameraVideo.style.display = 'block';
+
+            // Keep the original PGM canvas visible and running underneath.
+            // Its captureStream remains the original recorder source; native video is a preview fallback.
+            layer.classList.remove('hidden');
+            state.firefoxNativePgmActive = true;
+
+            if (state.mediaPlaylistRunning && mediaVideo.paused) mediaVideo.play().catch(() => {});
+            if (cameraVideo.srcObject && cameraVideo.paused) cameraVideo.play().catch(() => {});
+            return true;
+        }
+
         function directCutToProgram(src) {
             state.pgmSource = src;
             const lbl = document.getElementById('pgm-source-label');
@@ -1843,6 +1998,7 @@
             });
             syncRemoteTallyState();
             syncPgmPlayPauseButtonUI();
+            syncFirefoxNativePgmRenderer();
         }
 
         function togglePgmPlayPause() {
@@ -1942,6 +2098,7 @@
                 state.reactionOverlay.x = Math.max(0, Math.min(1 - size, state.reactionOverlay.x + (e.clientX - last.x) / r.width));
                 state.reactionOverlay.y = Math.max(0, Math.min(1 - size, state.reactionOverlay.y + (e.clientY - last.y) / r.height));
                 last = { x: e.clientX, y: e.clientY };
+                syncFirefoxNativePgmRenderer();
             });
             const end = () => { dragging = false; last = null; };
             canvas.addEventListener('pointerup', end);
@@ -2153,20 +2310,6 @@
             }
         }
 
-        // Firefox Android workaround for hardware-decoded local videos.
-        // A visible/painted HTMLVideoElement can keep its SurfaceTexture attached
-        // to Firefox's compositor; Canvas drawImage() then receives black frames.
-        // Keep only this media source out of the paint/compositor tree while it
-        // continues decoding for the existing Canvas compositor and audio mixer.
-        function applyFirefoxAndroidMediaCanvasWorkaround(videoEl) {
-            if (!videoEl) return;
-            const ua = navigator.userAgent || '';
-            if (/Android/i.test(ua) && /Firefox\//i.test(ua)) {
-                videoEl.style.visibility = 'hidden';
-                videoEl.style.opacity = '0';
-            }
-        }
-
         // ============================================================================
         // 14. MEDIA PLAYER
         // ============================================================================
@@ -2292,7 +2435,6 @@
             const img = document.getElementById('hidden-media-img');
 
             if (item.type === 'video') {
-                applyFirefoxAndroidMediaCanvasWorkaround(video);
                 video.pause();
                 state.mediaPlaylistRunning = Boolean(autoplay);
                 if (video.src !== item.url) {
@@ -2302,7 +2444,9 @@
                 img.removeAttribute('src');
                 connectMediaElementToAudioMixer(video);
 
+                video.onloadedmetadata = () => { syncFirefoxNativePgmRenderer(); };
                 video.onloadeddata = () => {
+                    syncFirefoxNativePgmRenderer();
                     if (!autoplay && video.paused && video.currentTime === 0) {
                         try { video.currentTime = 0.01; } catch (e) {}
                     }
@@ -2371,6 +2515,7 @@
                 : `آماده روی تصویر • برای پخش دکمه Play را بزنید`;
             renderMediaPlaylist();
             syncPgmPlayPauseButtonUI();
+            syncFirefoxNativePgmRenderer();
         }
 
         function playPlaylist() {
