@@ -5,7 +5,7 @@
     <meta name="theme-color" content="#05070b">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <title>استودیو کارگردانی زنده | PRISM LiveDeck Pro v7.1 LAN Hotspot 720p</title>
+    <title>استودیو کارگردانی زنده | PRISM LiveDeck Pro v8.0 PRO Hotspot 720p</title>
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -85,7 +85,7 @@
             <div class="flex items-center gap-1.5 bg-red-500/10 border border-red-500/30 px-2 py-0.5 rounded-md">
                 <span id="header-pulse" class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
                 <span class="font-mono font-bold text-[11px] tracking-wider text-red-400">PRISM<span class="text-slate-100">DECK</span></span>
-                <span class="text-[9px] bg-emerald-600 text-white px-1.5 rounded font-mono font-bold">v7.1 LAN</span>
+                <span class="text-[9px] bg-emerald-600 text-white px-1.5 rounded font-mono font-bold">v8.0 PRO</span>
             </div>
             <button onclick="switchRole('launcher')" id="btn-back-home" class="hidden text-[11px] bg-slate-800 hover:bg-slate-700 text-slate-300 px-2 py-0.5 rounded border border-slate-700 transition">
                 ⇄ تغییر نقش
@@ -103,6 +103,15 @@
 
             <div id="fps-badge" class="hidden sm:flex items-center gap-1 bg-slate-900 border border-slate-800 px-2 py-0.5 rounded font-mono text-[10px] text-cyan-400">
                 <span id="fps-counter">30 FPS</span>
+            </div>
+
+            <div class="flex items-center gap-1 bg-slate-900 border border-cyan-500/40 px-1.5 py-0.5 rounded font-mono text-[10px]" title="حالت مسیر شبکه WebRTC">
+                <span class="text-cyan-400">🌐</span>
+                <select id="net-mode-select" onchange="onNetworkModeChanged(this.value)" class="bg-transparent text-cyan-200 outline-none text-[10px] font-sans font-bold cursor-pointer">
+                    <option value="auto" class="bg-slate-900">خودکار (هات‌اسپات+STUN)</option>
+                    <option value="lan" class="bg-slate-900">فقط LAN (بدون STUN)</option>
+                    <option value="relay" class="bg-slate-900">رله TURN (ضد محدودیت)</option>
+                </select>
             </div>
 
             <div class="flex items-center gap-1 bg-slate-900 border border-slate-800 px-1.5 py-0.5 rounded font-mono text-[10px]">
@@ -135,7 +144,7 @@
         <div class="max-w-3xl w-full space-y-5 z-10 my-auto">
             <div class="text-center space-y-2">
                 <div class="inline-flex flex-wrap items-center justify-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-medium">
-                    <span>⚡ نسخه ۷.۱ مخصوص هات‌اسپات (Zero-STUN) • اتصال ۱۰۰٪ محلی بدون عبور از سیم‌کارت • کد 0000</span>
+                    <span>⚡ نسخه ۸.۰ مهندسی مجدد • Baked-ICE + QoS 1 + Keepalive + انتخاب حالت شبکه (هات‌اسپات / LAN / رله TURN)</span>
                 </div>
                 <h1 class="text-2xl md:text-3xl font-black tracking-tight text-white">
                     استودیوی کارگردانی و سوییچر زنده تلویزیونی
@@ -598,16 +607,16 @@
     </div>
 
     <!-- Hidden Media Elements for Mixing Engine -->
-    <div aria-hidden="true" style="position:fixed;left:0;top:0;width:2px;height:2px;opacity:0.01;overflow:hidden;pointer-events:none;z-index:-1">
+    <div aria-hidden="true" style="position:fixed;left:0;top:0;width:4px;height:4px;opacity:0.02;overflow:hidden;pointer-events:none;z-index:1">
         <video id="hidden-cam1-video" width="1280" height="720" autoplay="" playsinline="" muted="" style="width:1280px;height:720px;object-fit:contain;pointer-events:none"></video>
         <video id="hidden-media-video" width="1280" height="720" playsinline="" preload="metadata" crossorigin="anonymous" style="width:1280px;height:720px"></video>
         <img id="hidden-media-img" alt="" style="width:auto;height:auto">
     </div>
 
-    <!-- ================= APPLICATION LOGIC (v7.1 LAN - Bulletproof WebRTC + H.264 + Anti-Collision Signaling) ================= -->
+    <!-- ================= APPLICATION LOGIC (v8.0 PRO - Baked-ICE + QoS1 + Keepalive + Live Telemetry) ================= -->
     <script>
         const DEFAULT_PIN = '0000';
-        const TOPIC_PREFIX = 'prismdeck_v71_lan';
+        const TOPIC_PREFIX = 'prismdeck_v80_pro';
 
         const MQTT_BROKERS = [
             { name: 'EMQX', url: 'wss://broker.emqx.io:8084/mqtt' },
@@ -615,23 +624,68 @@
             { name: 'Mosquitto', url: 'wss://test.mosquitto.org:8081/mqtt' }
         ];
 
-        // ZERO-STUN Pure LAN/Hotspot Mode: forces Chrome to ONLY use direct local 192.168.x.x hotspot IPs
-        // and NEVER route video/audio packets through cellular 4G/5G NAT.
-        const RTC_CONFIG = {
-            iceServers: [],
-            bundlePolicy: 'max-bundle',
-            rtcpMuxPolicy: 'require'
-        };
+        function getActiveRtcConfig() {
+            const mode = state.networkMode || 'auto';
+            if (mode === 'lan') {
+                return {
+                    iceServers: [],
+                    bundlePolicy: 'max-bundle',
+                    rtcpMuxPolicy: 'require'
+                };
+            }
+            if (mode === 'relay') {
+                return {
+                    iceServers: [
+                        { urls: 'stun:stun.l.google.com:19302' },
+                        { urls: 'stun:stun.cloudflare.com:3478' },
+                        {
+                            urls: [
+                                'turn:openrelay.metered.ca:80',
+                                'turn:openrelay.metered.ca:443',
+                                'turn:openrelay.metered.ca:443?transport=tcp'
+                            ],
+                            username: 'openrelayproject',
+                            credential: 'openrelayproject'
+                        },
+                        {
+                            urls: [
+                                'turn:standard.relay.metered.ca:80',
+                                'turn:standard.relay.metered.ca:443',
+                                'turn:standard.relay.metered.ca:443?transport=tcp'
+                            ],
+                            username: 'e8dd65b92f6dde644e4a5202',
+                            credential: 'uWdWNmkhvyqTEAcO'
+                        }
+                    ],
+                    iceTransportPolicy: 'all',
+                    iceCandidatePoolSize: 4,
+                    bundlePolicy: 'max-bundle',
+                    rtcpMuxPolicy: 'require'
+                };
+            }
+            // Default: 'auto' (LAN Host priority + fast STUN)
+            return {
+                iceServers: [
+                    { urls: 'stun:stun.l.google.com:19302' },
+                    { urls: 'stun:stun1.l.google.com:19302' },
+                    { urls: 'stun:stun.cloudflare.com:3478' }
+                ],
+                iceCandidatePoolSize: 4,
+                bundlePolicy: 'max-bundle',
+                rtcpMuxPolicy: 'require'
+            };
+        }
 
         const MY_PEER_ID = 'p_' + Math.random().toString(36).slice(2, 10);
 
         const state = {
-            appVersion: 7.1,
+            appVersion: 8.0,
             peerId: MY_PEER_ID,
             remotePeerId: '',
             rtcSessionId: '',
             role: 'launcher',
             pinCode: DEFAULT_PIN,
+            networkMode: 'auto',
 
             // MQTT Signaling
             mqttClient: null,
@@ -643,12 +697,18 @@
 
             // WebRTC Engine
             rtcPeerConn: null,
+            keepaliveChannel: null,
+            keepalivePingTimer: null,
+            statsPollTimer: null,
+            bitrateRampTimer: null,
+            lastStatsBytes: 0,
+            lastStatsTime: 0,
+            zeroByteStreak: 0,
             pendingIceCandidates: [],
             remoteDescReady: false,
             activeVideoSender: null,
             activeAudioSender: null,
             heartbeatTimer: null,
-            iceDisconnectTimer: null,
             webrtcDisconnectedSince: 0,
             lastRecoveryAt: 0,
             lastOfferAt: 0,
@@ -721,6 +781,49 @@
         function isWebRtcHealthy(pc) {
             if (!pc) return false;
             return (pc.connectionState === 'connected' || pc.iceConnectionState === 'connected' || pc.iceConnectionState === 'completed');
+        }
+
+        function onNetworkModeChanged(newMode) {
+            state.networkMode = newMode || 'auto';
+            const sel = document.getElementById('net-mode-select');
+            if (sel) sel.value = state.networkMode;
+            const modeName = state.networkMode === 'lan' ? 'فقط LAN' : (state.networkMode === 'relay' ? 'رله TURN' : 'خودکار (هات‌اسپات+STUN)');
+            setDiagnosticStatus(`🌐 حالت شبکه تغییر کرد به: ${modeName} • در حال اتصال مجدد...`);
+            if (state.role === 'director' && state.mqttConnected) {
+                publishMqttSignal('dir-join', { role: 'director', force: true, netMode: state.networkMode }, 1);
+            } else if (state.role === 'camera' && state.mqttConnected) {
+                publishMqttSignal('cam-online', { pin: state.pinCode, lenses: state.availableLenses, current: state.currentDeviceId, netMode: state.networkMode }, 1);
+            }
+        }
+
+        // Wait up to maxWaitMs for local host/srflx ICE candidates to bake directly into SDP
+        function waitForIceGathering(pc, maxWaitMs = 650) {
+            return new Promise((resolve) => {
+                if (!pc || pc.iceGatheringState === 'complete') {
+                    resolve();
+                    return;
+                }
+                let done = false;
+                const finish = () => {
+                    if (done) return;
+                    done = true;
+                    clearTimeout(timer);
+                    pc.removeEventListener('icegatheringstatechange', onState);
+                    resolve();
+                };
+                const onState = () => {
+                    if (pc.iceGatheringState === 'complete') finish();
+                };
+                pc.addEventListener('icegatheringstatechange', onState);
+                const timer = setTimeout(finish, maxWaitMs);
+            });
+        }
+
+        function clearRtcTimers() {
+            if (state.keepalivePingTimer) { clearInterval(state.keepalivePingTimer); state.keepalivePingTimer = null; }
+            if (state.statsPollTimer) { clearInterval(state.statsPollTimer); state.statsPollTimer = null; }
+            if (state.bitrateRampTimer) { clearTimeout(state.bitrateRampTimer); state.bitrateRampTimer = null; }
+            if (state.keepaliveChannel) { try { state.keepaliveChannel.close(); } catch (e) {} state.keepaliveChannel = null; }
         }
 
         // ============================================================================
@@ -819,7 +922,7 @@
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = 'prism_livedeck_v7.1_lan_only.html';
+            a.download = 'prism_livedeck_v8.0_pro.html';
             document.body.appendChild(a);
             a.click();
             document.body.removeChild(a);
@@ -858,7 +961,7 @@
         function rotateCameraFeedFromNode() {
             const next = (state.cam1Rotation + 90) % 360;
             setCam1Rotation(next);
-            publishMqttSignal('cam-rotate', { rotation: next });
+            publishMqttSignal('cam-rotate', { rotation: next }, 1);
         }
 
         function toggleCam1Mirror() {
@@ -870,7 +973,7 @@
         }
 
         // ============================================================================
-        // 4. HOTSPOT DIRECT P2P UNLOCK, H.264 HARDWARE CODEC & STABLE BITRATE
+        // 4. HOTSPOT DIRECT P2P UNLOCK, H.264 HARDWARE CODEC & ADAPTIVE BITRATE RAMP
         // ============================================================================
         async function unlockHotspotLocalIpCandidates() {
             if (!navigator.mediaDevices?.getUserMedia) return;
@@ -897,8 +1000,8 @@
             } catch (e) {}
         }
 
-        async function enforceStableHotspotBitrate(pc) {
-            if (!pc) return;
+        async function applyBitrateTarget(pc, videoBps) {
+            if (!pc || pc.signalingState === 'closed') return;
             for (const sender of pc.getSenders()) {
                 if (!sender.track) continue;
                 if (sender.track.kind === 'video') {
@@ -907,8 +1010,7 @@
                         if ('contentHint' in sender.track) sender.track.contentHint = 'motion';
                         const params = sender.getParameters() || {};
                         if (!params.encodings || !params.encodings.length) params.encodings = [{}];
-                        // 2.5 Mbps is the sweet spot for crisp 720p30 without saturating mobile hotspot UDP buffers
-                        params.encodings[0].maxBitrate = 2500000;
+                        params.encodings[0].maxBitrate = videoBps;
                         params.encodings[0].maxFramerate = 30;
                         params.encodings[0].scaleResolutionDownBy = 1.0;
                         params.degradationPreference = 'balanced';
@@ -926,16 +1028,104 @@
             }
         }
 
+        async function startAdaptiveBitrateRamp(pc) {
+            // Start gently at 1.2 Mbps so mobile hotspot UDP buffers never overflow on frame 1
+            await applyBitrateTarget(pc, 1200000);
+            if (state.bitrateRampTimer) clearTimeout(state.bitrateRampTimer);
+            state.bitrateRampTimer = setTimeout(async () => {
+                if (state.rtcPeerConn === pc && isWebRtcHealthy(pc)) {
+                    await applyBitrateTarget(pc, 2400000);
+                }
+            }, 3500);
+        }
+
         function configureReceiverPlayout(pc) {
             if (!pc || !pc.getReceivers) return;
             try {
                 pc.getReceivers().forEach(receiver => {
                     if (receiver.track && (receiver.track.kind === 'audio' || receiver.track.kind === 'video')) {
-                        // 60ms playout hint: ultra-low latency without stalling on mobile Wi-Fi jitter
-                        if ('playoutDelayHint' in receiver) receiver.playoutDelayHint = 0.06;
+                        if ('playoutDelayHint' in receiver) receiver.playoutDelayHint = 0.08;
                     }
                 });
             } catch (e) {}
+        }
+
+        // Live WebRTC Stats Telemetry (Runs every 2s on Director)
+        function startDirectorTelemetry(pc) {
+            if (state.statsPollTimer) clearInterval(state.statsPollTimer);
+            state.lastStatsBytes = 0;
+            state.lastStatsTime = Date.now();
+            state.zeroByteStreak = 0;
+
+            state.statsPollTimer = setInterval(async () => {
+                if (state.rtcPeerConn !== pc || pc.signalingState === 'closed') {
+                    clearInterval(state.statsPollTimer);
+                    state.statsPollTimer = null;
+                    return;
+                }
+                try {
+                    const stats = await pc.getStats();
+                    let bytesRecv = 0;
+                    let packetsLost = 0;
+                    let fps = 0;
+                    let frameW = 0, frameH = 0;
+                    let rttMs = null;
+                    let localCand = null, remoteCand = null;
+                    let nominatedPair = null;
+                    const candMap = new Map();
+
+                    stats.forEach(s => {
+                        if (s.type === 'local-candidate' || s.type === 'remote-candidate') {
+                            candMap.set(s.id, s);
+                        }
+                        if (s.type === 'inbound-rtp' && s.kind === 'video') {
+                            bytesRecv = s.bytesReceived || 0;
+                            packetsLost = s.packetsLost || 0;
+                            fps = Math.round(s.framesPerSecond || 0);
+                            frameW = s.frameWidth || 0;
+                            frameH = s.frameHeight || 0;
+                        }
+                        if (s.type === 'candidate-pair' && s.state === 'succeeded' && (s.nominated || s.selected)) {
+                            nominatedPair = s;
+                        }
+                    });
+
+                    const now = Date.now();
+                    const dtSec = Math.max(0.5, (now - state.lastStatsTime) / 1000);
+                    const deltaBytes = Math.max(0, bytesRecv - state.lastStatsBytes);
+                    const kbps = Math.round((deltaBytes * 8) / (dtSec * 1000));
+                    state.lastStatsBytes = bytesRecv;
+                    state.lastStatsTime = now;
+
+                    let routeInfo = 'در حال بررسی مسیر';
+                    if (nominatedPair) {
+                        rttMs = typeof nominatedPair.currentRoundTripTime === 'number'
+                            ? Math.round(nominatedPair.currentRoundTripTime * 1000) : 0;
+                        localCand = candMap.get(nominatedPair.localCandidateId);
+                        remoteCand = candMap.get(nominatedPair.remoteCandidateId);
+                        const lType = localCand?.candidateType || '?';
+                        const rType = remoteCand?.candidateType || '?';
+                        const proto = (localCand?.protocol || 'udp').toUpperCase();
+                        const rIp = remoteCand?.address || remoteCand?.ip || '';
+                        routeInfo = `${lType}↔${rType} (${proto}${rIp ? ' • ' + rIp : ''}) | پینگ: ${rttMs}ms`;
+                        const badge = document.getElementById('p2p-route-badge');
+                        if (badge) badge.textContent = `⚡ ${routeInfo}`;
+                    }
+
+                    if (pc.connectionState === 'connected') {
+                        if (deltaBytes === 0) {
+                            state.zeroByteStreak++;
+                            if (state.zeroByteStreak >= 3) {
+                                setDiagnosticStatus(`⚠️ تصویر متوقف شد (0 kbps) • مسیر: ${routeInfo} • اگر روی هات‌اسپات سامسونگ هستید حالت شبکه بالا را روی «رله TURN» بگذارید یا فیلترشکن را ببندید.`);
+                            }
+                        } else {
+                            state.zeroByteStreak = 0;
+                            const resTxt = (frameW && frameH) ? `${frameW}×${frameH}` : '720p';
+                            setDiagnosticStatus(`✅ زنده: ${resTxt} @ ${fps}fps | ${kbps} kbps | افت پکت: ${packetsLost} | ${routeInfo}`);
+                        }
+                    }
+                } catch (e) {}
+            }, 2000);
         }
 
         // ============================================================================
@@ -1015,7 +1205,7 @@
                         `<option value="${l.deviceId}" ${l.deviceId === state.currentDeviceId ? 'selected' : ''}>${l.label}</option>`
                     ).join('');
                 }
-                publishMqttSignal('lenses', { lenses: state.availableLenses, current: state.currentDeviceId });
+                publishMqttSignal('lenses', { lenses: state.availableLenses, current: state.currentDeviceId }, 0);
             } catch (e) {}
         }
 
@@ -1109,7 +1299,7 @@
             const next = (state.colorBoostLevel + 1) % 3;
             applyColorBoostUI(next);
             applyHardwareSensorSaturation(next);
-            publishMqttSignal('cam-color', { level: next });
+            publishMqttSignal('cam-color', { level: next }, 0);
         }
 
         function cycleDirectorColorBoost() {
@@ -1119,11 +1309,9 @@
         }
 
         // ============================================================================
-        // 7. HARDWARE CAMERA CAPTURE (LOCKED TO NATIVE 1280x720 30FPS)
+        // 7. HARDWARE CAMERA CAPTURE (SINGLE-STEP VIDEO+AUDIO WITH FALLBACK)
         // ============================================================================
         async function startHardwareCamera(options = {}) {
-            let videoCandidate = null;
-            let combinedStream = null;
             const permissionOverlay = document.getElementById('cam-permission-overlay');
             const errorReason = document.getElementById('cam-error-reason');
 
@@ -1170,45 +1358,53 @@
                     preferredVideo.facingMode = { ideal: state.currentFacingMode || 'environment' };
                 }
 
-                const videoAttempts = [preferredVideo];
-                if (options.deviceId) videoAttempts.push({ deviceId: { exact: options.deviceId } });
-                videoAttempts.push(
-                    { facingMode: { ideal: state.currentFacingMode || 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 } },
-                    true
-                );
+                const audioConstraints = {
+                    echoCancellation: { ideal: false },
+                    noiseSuppression: { ideal: false },
+                    autoGainControl: { ideal: false }
+                };
+                const reqAudioId = options.audioDeviceId || state.currentAudioDeviceId;
+                if (reqAudioId) audioConstraints.deviceId = { ideal: reqAudioId };
 
-                let lastVideoError = null;
-                for (const videoConstraint of videoAttempts) {
+                // Try Video+Audio together first (eliminates late renegotiation bugs), fall back to video-only if mic fails
+                let stream = null;
+                const attempts = [
+                    { video: preferredVideo, audio: audioConstraints },
+                    { video: { facingMode: { ideal: state.currentFacingMode || 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 } }, audio: true },
+                    { video: preferredVideo, audio: false },
+                    { video: true, audio: false }
+                ];
+
+                let lastErr = null;
+                for (const cfg of attempts) {
                     try {
-                        videoCandidate = await navigator.mediaDevices.getUserMedia({
-                            video: videoConstraint,
-                            audio: false
-                        });
-                        if (videoCandidate.getVideoTracks().some(track => track.readyState === 'live')) break;
-                        videoCandidate.getTracks().forEach(track => track.stop());
-                        videoCandidate = null;
-                    } catch (err) {
-                        lastVideoError = err;
-                        videoCandidate = null;
-                        if (['NotAllowedError', 'SecurityError', 'NotReadableError', 'AbortError'].includes(err && err.name)) {
-                            break;
-                        }
+                        stream = await navigator.mediaDevices.getUserMedia(cfg);
+                        if (stream && stream.getVideoTracks().some(t => t.readyState === 'live')) break;
+                        if (stream) stream.getTracks().forEach(t => t.stop());
+                        stream = null;
+                    } catch (e) {
+                        lastErr = e;
+                        stream = null;
                     }
                 }
 
-                const videoTrack = videoCandidate && videoCandidate.getVideoTracks()[0];
+                const videoTrack = stream && stream.getVideoTracks()[0];
                 if (!videoTrack || videoTrack.readyState !== 'live') {
-                    throw lastVideoError || new Error('ترک تصویر دوربین ساخته نشد.');
+                    throw lastErr || new Error('ترک تصویر دوربین ساخته نشد.');
                 }
 
-                combinedStream = new MediaStream([videoTrack]);
-                state.localCamStream = combinedStream;
+                const audioTrack = stream.getAudioTracks()[0] || null;
+                state.localCamStream = stream;
                 state.rawVideoTrack = videoTrack;
-                state.rawAudioTrack = null;
+                state.rawAudioTrack = audioTrack;
 
                 if ('contentHint' in videoTrack) videoTrack.contentHint = 'motion';
                 const settings = videoTrack.getSettings ? videoTrack.getSettings() : {};
                 if (settings.deviceId) state.currentDeviceId = settings.deviceId;
+                if (audioTrack) {
+                    const aSet = audioTrack.getSettings ? audioTrack.getSettings() : {};
+                    if (aSet.deviceId) state.currentAudioDeviceId = aSet.deviceId;
+                }
 
                 const videoElement = document.getElementById('cam-local-video');
                 if (videoElement) {
@@ -1216,7 +1412,7 @@
                     videoElement.defaultMuted = true;
                     videoElement.autoplay = true;
                     videoElement.playsInline = true;
-                    videoElement.srcObject = combinedStream;
+                    videoElement.srcObject = stream;
                     await videoElement.play().catch(() => {});
                 }
 
@@ -1244,64 +1440,17 @@
                 const height = videoElement?.videoHeight || settings.height || 720;
                 const resolutionLabel = document.getElementById('cam-res-indicator');
                 if (resolutionLabel) resolutionLabel.innerText = `RES: ${width}x${height}`;
-                setDiagnosticStatus(`✅ تصویر دوربین فعال شد (${width}×${height}) • آماده اتصال...`);
-
-                attachOptionalCameraAudio(options, combinedStream, videoTrack).catch(() => {});
+                setDiagnosticStatus(`✅ دوربین فعال شد (${width}×${height}${audioTrack ? ' + صدا' : ' • بدون میکروفون'}) • آماده اتصال...`);
 
                 await enumeratePhysicalLenses();
                 await refreshAudioInputs().catch(() => {});
                 await syncActiveStreamTrackToWebRTC();
                 return true;
             } catch (err) {
-                if (combinedStream) combinedStream.getTracks().forEach(track => track.stop());
-                else if (videoCandidate) videoCandidate.getTracks().forEach(track => track.stop());
-                if (state.localCamStream === combinedStream) state.localCamStream = null;
-                state.rawVideoTrack = null;
-                state.rawAudioTrack = null;
-
                 const reason = friendlyCameraError(err);
                 if (permissionOverlay) permissionOverlay.classList.remove('hidden');
                 if (errorReason) errorReason.innerText = reason;
                 setDiagnosticStatus(`❌ دوربین باز نشد: ${reason}`);
-                return false;
-            }
-        }
-
-        async function attachOptionalCameraAudio(options, targetStream, videoTrack) {
-            let audioCandidate = null;
-            try {
-                const audioConstraints = {
-                    echoCancellation: { ideal: false },
-                    noiseSuppression: { ideal: false },
-                    autoGainControl: { ideal: false }
-                };
-                const requestedAudioDeviceId = options.audioDeviceId || state.currentAudioDeviceId;
-                if (requestedAudioDeviceId) audioConstraints.deviceId = { ideal: requestedAudioDeviceId };
-
-                audioCandidate = await navigator.mediaDevices.getUserMedia({ video: false, audio: audioConstraints });
-                const audioTrack = audioCandidate.getAudioTracks()[0] || null;
-                if (!audioTrack) return false;
-
-                if (state.localCamStream !== targetStream || videoTrack.readyState !== 'live') {
-                    audioCandidate.getTracks().forEach(track => track.stop());
-                    return false;
-                }
-
-                const previousAudioTrack = state.rawAudioTrack;
-                if (previousAudioTrack) {
-                    try { targetStream.removeTrack(previousAudioTrack); } catch (e) {}
-                    previousAudioTrack.stop();
-                }
-                targetStream.addTrack(audioTrack);
-                state.rawAudioTrack = audioTrack;
-                const audioSettings = audioTrack.getSettings ? audioTrack.getSettings() : {};
-                if (audioSettings.deviceId) state.currentAudioDeviceId = audioSettings.deviceId;
-
-                await refreshAudioInputs().catch(() => {});
-                await syncActiveStreamTrackToWebRTC();
-                return true;
-            } catch (audioError) {
-                if (audioCandidate) audioCandidate.getTracks().forEach(track => track.stop());
                 return false;
             }
         }
@@ -1386,7 +1535,7 @@
         }
 
         // ============================================================================
-        // 8. SYNCHRONIZED MQTT SIGNALING (ANTI-COLLISION v7.0)
+        // 8. SYNCHRONIZED MQTT SIGNALING (QoS 1 + ANTI-COLLISION v8.0)
         // ============================================================================
         function onBrokerSelectionChanged(idxStr) {
             const idx = parseInt(idxStr, 10) || 0;
@@ -1422,7 +1571,7 @@
             if (dot) dot.className = 'w-1.5 h-1.5 rounded-full bg-amber-400 animate-ping';
             if (label) label.innerText = 'در حال اتصال...';
 
-            const clientId = 'prism_v71_' + state.peerId;
+            const clientId = 'prism_v80_' + state.peerId;
             const client = mqtt.connect(broker.url, {
                 clientId,
                 keepalive: 25,
@@ -1451,17 +1600,17 @@
                 state.mqttConnected = true;
                 if (dot) dot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-400';
                 if (label) label.innerText = 'OK';
-                client.subscribe(`${baseTopic}/#`, () => {
+                client.subscribe(`${baseTopic}/#`, { qos: 1 }, () => {
                     if (state.role === 'camera') {
                         if (!isWebRtcHealthy(state.rtcPeerConn)) {
                             updateConnectionBadge('ready', `آماده اتصال (${pin})`);
-                            setDiagnosticStatus(`✅ متصل به سرور ${broker.name} (کد ${pin}) • منتظر کارگردان...`);
+                            setDiagnosticStatus(`✅ متصل به ${broker.name} (کد ${pin}) • منتظر کارگردان...`);
                         }
-                        publishMqttSignal('cam-online', { pin, lenses: state.availableLenses, current: state.currentDeviceId });
+                        publishMqttSignal('cam-online', { pin, lenses: state.availableLenses, current: state.currentDeviceId }, 1);
                     } else if (state.role === 'director') {
                         if (!isWebRtcHealthy(state.rtcPeerConn)) {
-                            setDiagnosticStatus(`✅ متصل به سرور ${broker.name} • جستجوی دوربین ${pin}...`);
-                            publishMqttSignal('dir-join', { role: 'director', force: false });
+                            setDiagnosticStatus(`✅ متصل به ${broker.name} • جستجوی دوربین ${pin}...`);
+                            publishMqttSignal('dir-join', { role: 'director', force: false, netMode: state.networkMode }, 1);
                         }
                     }
                 });
@@ -1490,7 +1639,7 @@
             startConnectionWatchdog();
         }
 
-        function publishMqttSignal(subTopic, payloadObj) {
+        function publishMqttSignal(subTopic, payloadObj, qosLevel = 0) {
             if (!state.mqttClient || !state.mqttConnected || !state.pinCode) return;
             const topic = `${TOPIC_PREFIX}/${state.pinCode}/${subTopic}`;
             const msg = JSON.stringify({
@@ -1498,14 +1647,14 @@
                 from: state.peerId,
                 ts: Date.now()
             });
-            state.mqttClient.publish(topic, msg, { qos: 0 });
+            state.mqttClient.publish(topic, msg, { qos: qosLevel });
         }
 
         function startConnectionWatchdog() {
             if (state.heartbeatTimer) clearInterval(state.heartbeatTimer);
             state.heartbeatTimer = setInterval(() => {
                 if (state.role === 'launcher' || !state.pinCode) return;
-                publishMqttSignal('ping', { role: state.role });
+                publishMqttSignal('ping', { role: state.role }, 0);
 
                 const pc = state.rtcPeerConn;
                 if (!pc) return;
@@ -1523,20 +1672,44 @@
                 if (disconnected || failed) {
                     if (!state.webrtcDisconnectedSince) state.webrtcDisconnectedSince = now;
                     const outageMs = now - state.webrtcDisconnectedSince;
-                    const cooldownPassed = (now - state.lastRecoveryAt) >= 10000;
-                    if ((failed || outageMs >= 7000) && cooldownPassed) {
+                    const cooldownPassed = (now - state.lastRecoveryAt) >= 8000;
+
+                    // First try gentle ICE restart at 4s before full rebuild
+                    if (state.role === 'camera' && outageMs >= 4000 && outageMs < 8000 && typeof pc.restartIce === 'function' && cooldownPassed) {
+                        state.lastRecoveryAt = now;
+                        try {
+                            pc.restartIce();
+                            performCameraIceRestart(pc);
+                        } catch (e) {}
+                    } else if ((failed || outageMs >= 9000) && cooldownPassed) {
                         state.lastRecoveryAt = now;
                         verifyAndHealConnections(true);
                     }
                 }
-            }, 3500);
+            }, 3000);
+        }
+
+        async function performCameraIceRestart(pc) {
+            if (!pc || pc.signalingState !== 'stable') return;
+            try {
+                const offer = await pc.createOffer({ iceRestart: true });
+                await pc.setLocalDescription(offer);
+                await waitForIceGathering(pc, 650);
+                publishMqttSignal('webrtc-offer', {
+                    sdp: pc.localDescription,
+                    sid: state.rtcSessionId,
+                    iceRestart: true,
+                    to: state.remotePeerId || undefined
+                }, 1);
+                setDiagnosticStatus('🔄 بازنشانی نرم مسیر شبکه (ICE Restart)...');
+            } catch (e) {}
         }
 
         function verifyAndHealConnections(force = false) {
             if (state.role === 'director' && state.pinCode) {
-                publishMqttSignal('dir-join', { role: 'director', force });
+                publishMqttSignal('dir-join', { role: 'director', force, netMode: state.networkMode }, 1);
             } else if (state.role === 'camera' && state.pinCode) {
-                publishMqttSignal('cam-online', { pin: state.pinCode, lenses: state.availableLenses, current: state.currentDeviceId });
+                publishMqttSignal('cam-online', { pin: state.pinCode, lenses: state.availableLenses, current: state.currentDeviceId }, 1);
             }
         }
 
@@ -1566,9 +1739,9 @@
         }
 
         function cleanupConnections() {
+            clearRtcTimers();
             if (state.mqttFallbackTimer) { clearTimeout(state.mqttFallbackTimer); state.mqttFallbackTimer = null; }
             if (state.heartbeatTimer) { clearInterval(state.heartbeatTimer); state.heartbeatTimer = null; }
-            if (state.iceDisconnectTimer) { clearTimeout(state.iceDisconnectTimer); state.iceDisconnectTimer = null; }
             if (state.rtcPeerConn) { try { state.rtcPeerConn.close(); } catch (e) {} state.rtcPeerConn = null; }
             if (state.mqttClient) { try { state.mqttClient.end(true); } catch (e) {} state.mqttClient = null; }
             state.mqttConnected = false;
@@ -1632,10 +1805,15 @@
 
         async function handleCameraMqttMessage(topic, data) {
             if (topic.endsWith('/dir-join')) {
-                publishMqttSignal('lenses', { lenses: state.availableLenses, current: state.currentDeviceId, to: data.from });
+                // Sync network mode from Director so both devices always use the exact same ICE policy
+                if (data.netMode && data.netMode !== state.networkMode) {
+                    state.networkMode = data.netMode;
+                    const sel = document.getElementById('net-mode-select');
+                    if (sel) sel.value = state.networkMode;
+                }
+                publishMqttSignal('lenses', { lenses: state.availableLenses, current: state.currentDeviceId, to: data.from }, 0);
                 const healthy = isWebRtcHealthy(state.rtcPeerConn);
                 const sameDirector = state.remotePeerId && state.remotePeerId === data.from;
-                // Do NOT tear down a healthy connection unless explicitly forced
                 if (healthy && sameDirector && !data.force) return;
                 if (state.isNegotiating && sameDirector && !data.force) return;
                 state.remotePeerId = data.from || '';
@@ -1646,12 +1824,12 @@
                 if (data.sid && state.rtcSessionId && data.sid !== state.rtcSessionId) return;
                 if (pc.signalingState !== 'have-local-offer') return;
                 try {
-                    setDiagnosticStatus('📡 پاسخ کارگردان دریافت شد؛ تکمیل اتصال مستقیم P2P...');
+                    setDiagnosticStatus('📡 پاسخ کارگردان دریافت شد؛ تکمیل اتصال P2P...');
                     await pc.setRemoteDescription(new RTCSessionDescription(data.sdp));
                     state.remoteDescReady = true;
                     state.isNegotiating = false;
                     await flushPendingIceCandidates();
-                    await enforceStableHotspotBitrate(pc);
+                    await startAdaptiveBitrateRamp(pc);
                     updateConnectionBadge('connected', 'متصل به کارگردان');
                 } catch (e) {
                     state.isNegotiating = false;
@@ -1698,16 +1876,30 @@
                 state.lastOfferAt = now;
                 state.isNegotiating = true;
 
+                clearRtcTimers();
                 if (state.rtcPeerConn) { try { state.rtcPeerConn.close(); } catch (e) {} }
                 const sid = 's_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
                 state.rtcSessionId = sid;
                 state.pendingIceCandidates = [];
                 state.remoteDescReady = false;
                 let offerPublished = false;
-                const earlyLocalIce = [];
 
-                const pc = new RTCPeerConnection(RTC_CONFIG);
+                const pc = new RTCPeerConnection(getActiveRtcConfig());
                 state.rtcPeerConn = pc;
+
+                // Keepalive DataChannel: keeps UDP NAT pinhole & Android Wi-Fi radio awake
+                try {
+                    const dc = pc.createDataChannel('keepalive', { ordered: false, maxRetransmits: 0 });
+                    state.keepaliveChannel = dc;
+                    dc.onopen = () => {
+                        if (state.keepalivePingTimer) clearInterval(state.keepalivePingTimer);
+                        state.keepalivePingTimer = setInterval(() => {
+                            if (dc.readyState === 'open') {
+                                try { dc.send('k'); } catch (e) {}
+                            }
+                        }, 1000);
+                    };
+                } catch (e) {}
 
                 if (!state.localCamStream || !state.localCamStream.getVideoTracks().some(t => t.readyState === 'live')) {
                     await startHardwareCamera();
@@ -1735,39 +1927,33 @@
                     } catch (e) {}
                 }
 
-                // Prefer hardware H.264 encoder on Android/iOS for cool, stable 720p30
                 preferHardwareH264Codec(pc);
 
                 pc.onicecandidate = (e) => {
-                    if (e.candidate) {
-                        const payload = { candidate: e.candidate, sid, to: targetDirectorId || undefined };
-                        if (offerPublished) {
-                            publishMqttSignal('ice-cam', payload);
-                        } else {
-                            earlyLocalIce.push(payload);
-                        }
+                    // Only trickle candidates that arrive AFTER the baked-in SDP was published
+                    if (e.candidate && offerPublished) {
+                        publishMqttSignal('ice-cam', { candidate: e.candidate, sid, to: targetDirectorId || undefined }, 1);
                     }
                 };
 
                 pc.oniceconnectionstatechange = () => {
                     if (state.rtcPeerConn !== pc) return;
                     if (pc.iceConnectionState === 'checking') {
-                        setDiagnosticStatus('🔄 یافتن مسیر مستقیم هات‌اسپات (ICE)...');
+                        setDiagnosticStatus('🔄 یافتن مسیر مستقیم شبکه (ICE)...');
                     } else if (pc.iceConnectionState === 'connected' || pc.iceConnectionState === 'completed') {
-                        if (state.iceDisconnectTimer) { clearTimeout(state.iceDisconnectTimer); state.iceDisconnectTimer = null; }
                         state.webrtcDisconnectedSince = 0;
-                        setDiagnosticStatus('✅ اتصال مستقیم WebRTC پایدار است (H.264 720p HD).');
+                        setDiagnosticStatus('✅ اتصال زنده برقرار و پایدار است (H.264 720p HD).');
                     } else if (pc.iceConnectionState === 'disconnected') {
-                        setDiagnosticStatus('⚠️ نوسان لحظه‌ای شبکه؛ در حال تثبیت مجدد...');
+                        setDiagnosticStatus('⚠️ نوسان لحظه‌ای شبکه؛ تلاش برای تثبیت مجدد...');
                     } else if (pc.iceConnectionState === 'failed') {
-                        setDiagnosticStatus('❌ قطع مسیر شبکه؛ تلاش برای بازیابی خودکار...');
+                        setDiagnosticStatus('❌ مسیر شبکه بسته شد؛ بازیابی خودکار...');
                     }
                 };
 
                 pc.onconnectionstatechange = () => {
                     if (state.rtcPeerConn !== pc) return;
                     if (pc.connectionState === 'connected') {
-                        enforceStableHotspotBitrate(pc);
+                        startAdaptiveBitrateRamp(pc);
                         updateConnectionBadge('connected', 'روی آنتن • متصل');
                     } else if (pc.connectionState === 'disconnected' || pc.connectionState === 'failed') {
                         updateConnectionBadge('ready', 'در حال بازیابی…');
@@ -1776,12 +1962,13 @@
 
                 const offer = await pc.createOffer({ offerToReceiveAudio: false, offerToReceiveVideo: false });
                 await pc.setLocalDescription(offer);
-                setDiagnosticStatus('📤 ارسال تصویر (Offer) به کارگردان...');
-                publishMqttSignal('webrtc-offer', { sdp: pc.localDescription, sid, to: targetDirectorId || undefined });
+
+                // Bake local LAN & STUN ICE candidates directly into the SDP before sending!
+                setDiagnosticStatus('🔎 جمع‌آوری آدرس‌های هات‌اسپات و ارسال Offer...');
+                await waitForIceGathering(pc, 650);
+
+                publishMqttSignal('webrtc-offer', { sdp: pc.localDescription, sid, to: targetDirectorId || undefined }, 1);
                 offerPublished = true;
-                while (earlyLocalIce.length > 0) {
-                    publishMqttSignal('ice-cam', earlyLocalIce.shift());
-                }
             } catch (err) {
                 state.isNegotiating = false;
                 setDiagnosticStatus(`❌ خطا در اتصال WebRTC دوربین: ${err?.message || err}`);
@@ -1871,7 +2058,7 @@
 
             if (samePin && state.mqttClient && state.mqttConnected) {
                 setDiagnosticStatus(`🔄 ارسال درخواست اتصال به دوربین ${pin}...`);
-                publishMqttSignal('dir-join', { role: 'director', force: true });
+                publishMqttSignal('dir-join', { role: 'director', force: true, netMode: state.networkMode }, 1);
             } else {
                 connectMqttSignaling(pin, handleDirectorMqttMessage, state.mqttBrokerIndex);
             }
@@ -1880,9 +2067,8 @@
         async function handleDirectorMqttMessage(topic, data) {
             if (topic.endsWith('/cam-online')) {
                 if (data.lenses) populateRemoteLensesDropdown(data.lenses, data.current);
-                // CRITICAL FIX: Do NOT force reconnect if we already have a healthy video stream!
                 if (!isWebRtcHealthy(state.rtcPeerConn)) {
-                    publishMqttSignal('dir-join', { role: 'director', force: false, to: data.from });
+                    publishMqttSignal('dir-join', { role: 'director', force: false, netMode: state.networkMode, to: data.from }, 1);
                 }
             } else if (topic.endsWith('/lenses')) {
                 populateRemoteLensesDropdown(data.lenses, data.current);
@@ -1891,7 +2077,7 @@
             } else if (topic.endsWith('/cam-color')) {
                 applyColorBoostUI(data.level || 0);
             } else if (topic.endsWith('/webrtc-offer')) {
-                await handleIncomingCameraOffer(data.sdp, data.sid || '', data.from || '');
+                await handleIncomingCameraOffer(data.sdp, data.sid || '', data.from || '', Boolean(data.iceRestart));
             } else if (topic.endsWith('/ice-cam')) {
                 if (data.candidate) {
                     await queueOrAddIceCandidate(data.candidate, data.sid || '');
@@ -1907,8 +2093,21 @@
             ).join('');
         }
 
-        async function handleIncomingCameraOffer(offerSdp, sid = '', camPeerId = '') {
+        async function handleIncomingCameraOffer(offerSdp, sid = '', camPeerId = '', isIceRestart = false) {
             try {
+                // Handle seamless ICE restart on existing PeerConnection without tearing down video!
+                if (isIceRestart && state.rtcPeerConn && state.rtcSessionId === sid && state.rtcPeerConn.signalingState !== 'closed') {
+                    const pc = state.rtcPeerConn;
+                    await pc.setRemoteDescription(new RTCSessionDescription(offerSdp));
+                    const answer = await pc.createAnswer();
+                    await pc.setLocalDescription(answer);
+                    await waitForIceGathering(pc, 650);
+                    publishMqttSignal('webrtc-answer', { sdp: pc.localDescription, sid, to: camPeerId || undefined }, 1);
+                    setDiagnosticStatus('🔄 مسیر شبکه (ICE Restart) پاسخ داده شد...');
+                    return;
+                }
+
+                clearRtcTimers();
                 if (state.rtcPeerConn) { try { state.rtcPeerConn.close(); } catch (e) {} }
                 state.remotePeerId = camPeerId;
                 state.rtcSessionId = sid;
@@ -1917,12 +2116,17 @@
                     : [];
                 state.remoteDescReady = false;
                 let answerPublished = false;
-                const earlyLocalIce = [];
 
-                const pc = new RTCPeerConnection(RTC_CONFIG);
+                const pc = new RTCPeerConnection(getActiveRtcConfig());
                 state.rtcPeerConn = pc;
 
-                setDiagnosticStatus('📥 Offer دوربین ۱ دریافت شد؛ برقراری اتصال مستقیم P2P...');
+                pc.ondatachannel = (ev) => {
+                    const dc = ev.channel;
+                    state.keepaliveChannel = dc;
+                    dc.onmessage = () => {};
+                };
+
+                setDiagnosticStatus('📥 Offer دوربین ۱ دریافت شد؛ جمع‌آوری آدرس هات‌اسپات...');
 
                 const receiverStream = new MediaStream();
                 pc.ontrack = (event) => {
@@ -1946,24 +2150,19 @@
                 };
 
                 pc.onicecandidate = (e) => {
-                    if (e.candidate) {
-                        const payload = { candidate: e.candidate, sid, to: camPeerId || undefined };
-                        if (answerPublished) {
-                            publishMqttSignal('ice-dir', payload);
-                        } else {
-                            earlyLocalIce.push(payload);
-                        }
+                    if (e.candidate && answerPublished) {
+                        publishMqttSignal('ice-dir', { candidate: e.candidate, sid, to: camPeerId || undefined }, 1);
                     }
                 };
 
                 pc.oniceconnectionstatechange = () => {
                     if (state.rtcPeerConn !== pc) return;
                     if (pc.iceConnectionState === 'checking') {
-                        setDiagnosticStatus('🔄 در حال جستجوی مسیر مستقیم هات‌اسپات (ICE)...');
+                        setDiagnosticStatus('🔄 یافتن مسیر مستقیم هات‌اسپات (ICE)...');
                     } else if (pc.iceConnectionState === 'connected' || pc.iceConnectionState === 'completed') {
                         state.webrtcDisconnectedSince = 0;
                     } else if (pc.iceConnectionState === 'failed') {
-                        setDiagnosticStatus('❌ اتصال شبکه (ICE) قطع شد • بازیابی خودکار در حال انجام است...');
+                        setDiagnosticStatus('❌ اتصال شبکه (ICE) ناموفق بود • حالت شبکه در نوار بالا را روی «رله TURN» بگذارید یا فیلترشکن را خاموش کنید.');
                     }
                 };
 
@@ -1973,19 +2172,10 @@
                         configureReceiverPlayout(pc);
                         state.webrtcDisconnectedSince = 0;
                         updateConnectionBadge('connected', 'دوربین ۱ متصل است');
-                        try {
-                            const stats = await pc.getStats();
-                            stats.forEach(s => {
-                                if (s.type === 'candidate-pair' && s.state === 'succeeded' && s.nominated) {
-                                    const rttMs = typeof s.currentRoundTripTime === 'number' ? Math.round(s.currentRoundTripTime * 1000) : 5;
-                                    const badge = document.getElementById('p2p-route-badge');
-                                    if (badge) badge.textContent = `⚡ اتصال مستقیم هات‌اسپات فعال (پینگ: ${rttMs}ms)`;
-                                }
-                            });
-                        } catch (e) {}
+                        startDirectorTelemetry(pc);
                     } else if (pc.connectionState === 'disconnected' || pc.connectionState === 'failed') {
                         updateConnectionBadge('ready', 'در حال بازیابی ارتباط…');
-                        setDiagnosticStatus(`⚠️ وضعیت WebRTC: ${pc.connectionState} / ICE: ${pc.iceConnectionState}`);
+                        setDiagnosticStatus(`⚠️ وضعیت WebRTC: ${pc.connectionState} / ICE: ${pc.iceConnectionState} • اگر ادامه داشت حالت شبکه را روی «رله TURN» بگذارید.`);
                     }
                 };
 
@@ -1994,11 +2184,12 @@
                 await flushPendingIceCandidates();
                 const answer = await pc.createAnswer();
                 await pc.setLocalDescription(answer);
-                publishMqttSignal('webrtc-answer', { sdp: pc.localDescription, sid, to: camPeerId || undefined });
+
+                // Bake local LAN & STUN ICE candidates directly into the Answer SDP!
+                await waitForIceGathering(pc, 650);
+
+                publishMqttSignal('webrtc-answer', { sdp: pc.localDescription, sid, to: camPeerId || undefined }, 1);
                 answerPublished = true;
-                while (earlyLocalIce.length > 0) {
-                    publishMqttSignal('ice-dir', earlyLocalIce.shift());
-                }
             } catch (err) {
                 setDiagnosticStatus(`❌ خطا در اتصال WebRTC کارگردان: ${err?.message || err}`);
                 updateConnectionBadge('ready', 'خطای WebRTC');
@@ -2051,7 +2242,7 @@
             }
             if (state.pinCode) {
                 if (state.mqttClient && state.mqttConnected) {
-                    publishMqttSignal('dir-join', { role: 'director', force: true });
+                    publishMqttSignal('dir-join', { role: 'director', force: true, netMode: state.networkMode }, 1);
                 } else {
                     connectToWirelessCamera();
                 }
@@ -2120,7 +2311,7 @@
                 if (now - state.lastMqttCmdTs < 80) return;
                 state.lastMqttCmdTs = now;
             }
-            publishMqttSignal('cmd', { ...cmdObj, to: state.remotePeerId || undefined });
+            publishMqttSignal('cmd', { ...cmdObj, to: state.remotePeerId || undefined }, 0);
         }
 
         function sendRemoteZoom(val) {
