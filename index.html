@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#05070b">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <title>استودیو کارگردانی زنده | PRISM LiveDeck Pro v6.4m Hotspot 720p</title>
+    <title>استودیو کارگردانی زنده | PRISM LiveDeck Pro v6.4m Firefox-Fix v2 720p</title>
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -76,63 +76,6 @@
             background-image: radial-gradient(#1e293b 1px, transparent 1px);
             background-size: 16px 16px;
         }
-
-        /* Firefox Android: use native video rendering for gallery videos.
-           Keep the original PGM canvas alive underneath for existing controls/recording. */
-        #firefox-native-pgm {
-            position: absolute; inset: 0; z-index: 10; overflow: hidden;
-            background: #000; direction: ltr; touch-action: manipulation;
-            pointer-events: none;
-        }
-        #firefox-native-pgm .native-pgm-slot {
-            position: absolute; overflow: hidden; background: #000;
-        }
-        #firefox-native-pgm #native-pgm-media-slot {
-            left: 0; top: 0; width: 100%; height: 100%;
-        }
-        #firefox-native-pgm video {
-            display: block; width: 100%; height: 100%; background: #000;
-        }
-        #firefox-native-pgm #hidden-media-video {
-            object-fit: contain !important; position: absolute !important; inset: 0 !important;
-        }
-        #firefox-native-pgm #hidden-cam1-video {
-            object-fit: cover !important; position: absolute !important; inset: 0 !important;
-            transform-origin: center center;
-        }
-        #firefox-native-pgm.native-layout-split #native-pgm-camera-slot {
-            left: 0; top: 0; width: calc(50% - 4px); height: 100%;
-        }
-        #firefox-native-pgm.native-layout-split #native-pgm-media-slot {
-            left: calc(50% + 4px); top: 0; width: calc(50% - 4px); height: 100%;
-        }
-        #firefox-native-pgm.native-layout-split23 #native-pgm-camera-slot {
-            left: 0; top: 0; width: calc(66.6667% - 3px); height: 100%;
-        }
-        #firefox-native-pgm.native-layout-split23 #native-pgm-media-slot {
-            left: calc(66.6667% + 6px); top: 0; width: calc(33.3333% - 6px); height: 100%;
-        }
-        #firefox-native-pgm.native-layout-portrait #native-pgm-camera-slot {
-            left: 0; top: 0; width: 50%; height: 100%;
-        }
-        #firefox-native-pgm.native-layout-portrait #native-pgm-media-slot {
-            left: 50%; top: 0; width: 50%; height: 100%;
-        }
-        #firefox-native-pgm.native-layout-pip #native-pgm-camera-slot {
-            width: 20%; aspect-ratio: 1 / 1; height: auto;
-        }
-        #firefox-native-pgm.native-layout-pip-lg #native-pgm-camera-slot {
-            width: 25%; aspect-ratio: 1 / 1; height: auto;
-        }
-        #firefox-native-pgm .native-camera-frame {
-            border: 3px solid #e2e8f0; box-sizing: border-box; border-radius: 2px;
-        }
-        #firefox-native-pgm.native-layout-pip-lg .native-camera-frame { border-color: #38bdf8; }
-        #firefox-native-pgm .native-pgm-hint {
-            position: absolute; left: 8px; bottom: 8px; z-index: 20;
-            padding: 3px 7px; border-radius: 6px; font: 10px sans-serif;
-            color: #e2e8f0; background: rgba(0,0,0,.62); pointer-events: none;
-        }
     </style>
 </head>
 <body class="h-[100dvh] flex flex-col justify-between bg-studio-950 text-slate-100 overflow-hidden">
@@ -143,7 +86,7 @@
             <div class="flex items-center gap-1.5 bg-red-500/10 border border-red-500/30 px-2 py-0.5 rounded-md">
                 <span id="header-pulse" class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
                 <span class="font-mono font-bold text-[11px] tracking-wider text-red-400">PRISM<span class="text-slate-100">DECK</span></span>
-                <span class="text-[9px] bg-emerald-600 text-white px-1.5 rounded font-mono font-bold">v6.4m 720p</span>
+                <span class="text-[9px] bg-emerald-600 text-white px-1.5 rounded font-mono font-bold">v6.4m FF-v2</span>
             </div>
             <button onclick="switchRole('launcher')" id="btn-back-home" class="hidden text-[11px] bg-slate-800 hover:bg-slate-700 text-slate-300 px-2 py-0.5 rounded border border-slate-700 transition">
                 ⇄ تغییر نقش
@@ -188,7 +131,7 @@
         <div class="max-w-3xl w-full space-y-5 z-10 my-auto">
             <div class="text-center space-y-2">
                 <div class="inline-flex flex-wrap items-center justify-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-medium">
-                    <span>⚡ نسخه ۶.۳ • کد پیش‌فرض 0000 • سرور سیگنالینگ چندگانه (ضد قطعی) • قفل 720p HD</span>
+                    <span>⚡ نسخه ۶.۴m (اصلاح فایرفاکس) • کد پیش‌فرض 0000 • قفل 720p HD</span>
                 </div>
                 <h1 class="text-2xl md:text-3xl font-black tracking-tight text-white">
                     استودیوی کارگردانی و سوییچر زنده تلویزیونی
@@ -437,11 +380,6 @@
                 </div>
                 <div class="relative aspect-video checkerboard flex items-center justify-center overflow-hidden tally-pgm">
                     <canvas id="canvas-pgm" width="1280" height="720" class="w-full h-full object-contain"></canvas>
-                    <div id="firefox-native-pgm" class="hidden" aria-label="Firefox Android native media renderer">
-                        <div id="native-pgm-media-slot" class="native-pgm-slot"></div>
-                        <div id="native-pgm-camera-slot" class="native-pgm-slot native-camera-frame"></div>
-                        <div class="native-pgm-hint">پخش مستقیم Firefox • نمایش بومی ویدیو</div>
-                    </div>
                 </div>
                 <!-- Play / Pause Control Bar + Quick Audio Balance Under PGM -->
                 <div class="bg-slate-950/95 border-t border-slate-800 px-3 py-2 flex flex-wrap items-center justify-between gap-2">
@@ -470,6 +408,22 @@
                     </div>
 
                     <span id="pgm-playback-status" class="text-[11px] font-mono text-emerald-400">▶ LIVE • دوربین زنده فعال است</span>
+                </div>
+                <!-- Always-Visible (opacity: 1) Live Source Monitors so Firefox Android NEVER suspends video decoding -->
+                <div class="bg-black/90 border-t border-slate-800/80 px-3 py-1.5 flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                        <div class="relative w-24 h-[54px] bg-slate-950 rounded border border-slate-700 overflow-hidden shrink-0">
+                            <video id="hidden-cam1-video" width="1280" height="720" autoplay playsinline muted class="w-full h-full object-contain bg-black"></video>
+                            <span class="absolute top-0.5 right-0.5 bg-black/75 text-[8px] font-mono text-emerald-300 px-1 rounded pointer-events-none">CAM 1</span>
+                        </div>
+                        <div class="relative w-24 h-[54px] bg-slate-950 rounded border border-blue-500/40 overflow-hidden shrink-0">
+                            <video id="hidden-media-video" width="1280" height="720" playsinline preload="auto" class="w-full h-full object-contain bg-black"></video>
+                            <span class="absolute top-0.5 right-0.5 bg-black/75 text-[8px] font-mono text-blue-300 px-1 rounded pointer-events-none">MEDIA</span>
+                        </div>
+                    </div>
+                    <div id="media-decode-info" class="text-[10px] font-mono text-slate-400 text-left leading-4">
+                        مانیتور منابع زنده (فعال برای فایرفاکس)
+                    </div>
                 </div>
             </div>
         </div>
@@ -650,14 +604,12 @@
         </div>
     </div>
 
-    <!-- Hidden Media Elements for Mixing Engine -->
-    <div id="hidden-media-elements" aria-hidden="true" style="position:fixed;left:0;top:0;width:2px;height:2px;opacity:0.01;overflow:hidden;pointer-events:none;z-index:-1">
-        <video id="hidden-cam1-video" width="1280" height="720" autoplay playsinline muted style="width:1280px;height:720px;object-fit:contain;pointer-events:none"></video>
-        <video id="hidden-media-video" width="1280" height="720" playsinline preload="metadata" crossorigin="anonymous" style="width:1280px;height:720px"></video>
+    <!-- Hidden Image Element for Mixing Engine -->
+    <div aria-hidden="true" style="position:fixed;left:-9999px;top:0;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none;z-index:-1">
         <img id="hidden-media-img" alt="" style="width:auto;height:auto">
     </div>
 
-    <!-- ================= APPLICATION LOGIC (v6.4m Multi-Broker Fallback & Default PIN 0000) ================= -->
+    <!-- ================= APPLICATION LOGIC (v6.4m Firefox Media Video Fix) ================= -->
     <script>
         const DEFAULT_PIN = '0000';
 
@@ -679,7 +631,7 @@
         };
 
         const state = {
-            appVersion: 6.3,
+            appVersion: 6.4,
             role: 'launcher',
             pinCode: DEFAULT_PIN,
             mqttClient: null,
@@ -736,7 +688,6 @@
             mediaObjectUrls: [],
             imageAdvanceTimer: null,
             reactionOverlay: { x: 0.025, y: 0.66, size: 0.20 },
-            firefoxNativePgmActive: false,
 
             // WebAudio Mixer & MP4 Recording
             audioCtx: null,
@@ -847,7 +798,7 @@
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = 'index.html';
+            a.download = 'prism_livedeck_v6.4m_firefox_fixed-v2.html';
             document.body.appendChild(a);
             a.click();
             document.body.removeChild(a);
@@ -876,7 +827,6 @@
                         : 'py-1.5 rounded bg-slate-800 text-slate-300 font-mono font-bold text-xs';
                 }
             });
-            syncFirefoxNativePgmRenderer();
         }
 
         function cycleCam1Rotation() {
@@ -896,7 +846,6 @@
             if (btn) {
                 btn.innerText = state.cam1Mirror ? '↔️ قرینه: روشن' : '↔️ قرینه: خاموش';
             }
-            syncFirefoxNativePgmRenderer();
         }
 
         // ============================================================================
@@ -910,7 +859,6 @@
             } catch (e) {}
         }
 
-        // Fixed: Only applies bitrate hints to the VIDEO m-line section (never touches audio/RTX fmtp!)
         function boostSdpForHotspot720p(sdpStr) {
             if (!sdpStr) return sdpStr;
             let lines = sdpStr.split('\r\n');
@@ -1380,7 +1328,6 @@
             state.mqttConnected = false;
             const baseTopic = `prismdeck_v63_ir/${pin}`;
 
-            // If this broker doesn't connect within 4.5s, automatically switch to the next broker
             state.mqttFallbackTimer = setTimeout(() => {
                 if (!state.mqttConnected && state.role !== 'launcher') {
                     connectMqttSignaling(pin, onMessageCallback, state.mqttBrokerIndex + 1);
@@ -1894,96 +1841,6 @@
         // ============================================================================
         // 12. DIRECT PROGRAM SWITCHER & REMOTE COMMANDS
         // ============================================================================
-
-        function isFirefoxAndroidBrowser() {
-            const ua = navigator.userAgent || '';
-            return /Android/i.test(ua) && /Firefox\/|Fennec|GeckoView/i.test(ua);
-        }
-
-
-        function syncFirefoxNativePgmRenderer() {
-            const canvas = document.getElementById('canvas-pgm');
-            const layer = document.getElementById('firefox-native-pgm');
-            const mediaSlot = document.getElementById('native-pgm-media-slot');
-            const cameraSlot = document.getElementById('native-pgm-camera-slot');
-            const hiddenRoot = document.getElementById('hidden-media-elements');
-            const mediaVideo = document.getElementById('hidden-media-video');
-            const cameraVideo = document.getElementById('hidden-cam1-video');
-            if (!canvas || !layer || !mediaSlot || !cameraSlot || !hiddenRoot || !mediaVideo || !cameraVideo) return false;
-
-            const layouts = ['media', 'pip', 'pip_lg', 'split', 'split23'];
-            const wantsNative = isFirefoxAndroidBrowser() &&
-                state.mediaType === 'video' &&
-                layouts.includes(state.pgmSource) &&
-                mediaVideo.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA &&
-                mediaVideo.videoWidth > 0 && mediaVideo.videoHeight > 0;
-
-            if (!wantsNative) {
-                if (mediaVideo.parentElement !== hiddenRoot) hiddenRoot.appendChild(mediaVideo);
-                if (cameraVideo.parentElement !== hiddenRoot) hiddenRoot.appendChild(cameraVideo);
-                layer.classList.add('hidden');
-                canvas.classList.remove('hidden');
-                state.firefoxNativePgmActive = false;
-                return false;
-            }
-
-            // Reparent the existing media elements; their playback and WebAudio connections stay intact.
-            if (mediaVideo.parentElement !== mediaSlot) mediaSlot.appendChild(mediaVideo);
-            if (cameraVideo.parentElement !== cameraSlot) cameraSlot.appendChild(cameraVideo);
-
-            layer.className = 'absolute inset-0 z-10 bg-black overflow-hidden';
-            mediaSlot.style.cssText = '';
-            cameraSlot.style.cssText = '';
-
-            const mediaIsPortrait = mediaVideo.videoHeight > mediaVideo.videoWidth * 1.08;
-            if (state.pgmSource === 'split') {
-                layer.classList.add('native-layout-split');
-            } else if (state.pgmSource === 'split23') {
-                layer.classList.add('native-layout-split23');
-            } else if (state.pgmSource === 'media' && mediaIsPortrait) {
-                layer.classList.add('native-layout-portrait');
-            } else if (state.pgmSource === 'pip_lg') {
-                layer.classList.add('native-layout-pip-lg');
-            } else {
-                layer.classList.add('native-layout-pip');
-            }
-
-            if (['media', 'pip', 'pip_lg'].includes(state.pgmSource) &&
-                !(state.pgmSource === 'media' && mediaIsPortrait)) {
-                const wide = 1280, high = 720;
-                const ratio = state.pgmSource === 'pip_lg' ? 0.25 : 0.20;
-                const heightRatio = state.pgmSource === 'pip_lg' ? 0.45 : 0.36;
-                const boxW = Math.min(wide * ratio, high * heightRatio);
-                const x = Math.max(0, Math.min(wide - boxW, wide * (state.reactionOverlay?.x ?? 0.025)));
-                const y = Math.max(0, Math.min(high - boxW, high * (state.reactionOverlay?.y ?? 0.66)));
-                cameraSlot.style.left = (x / wide * 100) + '%';
-                cameraSlot.style.top = (y / high * 100) + '%';
-                cameraSlot.style.width = (boxW / wide * 100) + '%';
-                cameraSlot.style.height = (boxW / high * 100) + '%';
-            }
-
-            const rotation = Number(state.cam1Rotation || 0);
-            const mirror = state.cam1Mirror ? ' scaleX(-1)' : '';
-            cameraVideo.style.width = '100%';
-            cameraVideo.style.height = '100%';
-            cameraVideo.style.transform = `rotate(${rotation}deg)${mirror}`;
-            cameraVideo.style.objectFit = 'cover';
-            mediaVideo.style.width = '100%';
-            mediaVideo.style.height = '100%';
-            mediaVideo.style.objectFit = 'contain';
-            mediaVideo.style.display = 'block';
-            cameraVideo.style.display = 'block';
-
-            // Keep the original PGM canvas visible and running underneath.
-            // Its captureStream remains the original recorder source; native video is a preview fallback.
-            layer.classList.remove('hidden');
-            state.firefoxNativePgmActive = true;
-
-            if (state.mediaPlaylistRunning && mediaVideo.paused) mediaVideo.play().catch(() => {});
-            if (cameraVideo.srcObject && cameraVideo.paused) cameraVideo.play().catch(() => {});
-            return true;
-        }
-
         function directCutToProgram(src) {
             state.pgmSource = src;
             const lbl = document.getElementById('pgm-source-label');
@@ -1998,7 +1855,6 @@
             });
             syncRemoteTallyState();
             syncPgmPlayPauseButtonUI();
-            syncFirefoxNativePgmRenderer();
         }
 
         function togglePgmPlayPause() {
@@ -2098,7 +1954,6 @@
                 state.reactionOverlay.x = Math.max(0, Math.min(1 - size, state.reactionOverlay.x + (e.clientX - last.x) / r.width));
                 state.reactionOverlay.y = Math.max(0, Math.min(1 - size, state.reactionOverlay.y + (e.clientY - last.y) / r.height));
                 last = { x: e.clientX, y: e.clientY };
-                syncFirefoxNativePgmRenderer();
             });
             const end = () => { dragging = false; last = null; };
             canvas.addEventListener('pointerup', end);
@@ -2110,7 +1965,7 @@
             compositorRunning = true;
 
             const cPgm = document.getElementById('canvas-pgm');
-            const ctxPgm = cPgm.getContext('2d', { alpha: false });
+            const ctxPgm = cPgm.getContext('2d');
 
             let frameCount = 0;
             let lastFpsTime = performance.now();
@@ -2226,7 +2081,7 @@
                 videoEl.muted = true;
                 videoEl.play().catch(() => {});
             }
-            if (videoEl && videoEl.videoWidth > 0 && videoEl.videoHeight > 0) {
+            if (videoEl && videoEl.readyState >= 2 && videoEl.videoWidth > 0 && videoEl.videoHeight > 0) {
                 const rawW = videoEl.videoWidth;
                 const rawH = videoEl.videoHeight;
                 const isRotated90 = (rotationDeg === 90 || rotationDeg === 270);
@@ -2274,7 +2129,9 @@
                         ? 'saturate(1.42) contrast(1.08) brightness(1.03)'
                         : 'saturate(1.65) contrast(1.12) brightness(1.04)';
                 }
-                ctx.drawImage(videoEl, -drawW / 2, -drawH / 2, drawW, drawH);
+                try {
+                    ctx.drawImage(videoEl, -drawW / 2, -drawH / 2, drawW, drawH);
+                } catch (e) {}
                 if (isCam1 && state.colorBoostLevel > 0) {
                     ctx.filter = 'none';
                 }
@@ -2438,15 +2295,20 @@
                 video.pause();
                 state.mediaPlaylistRunning = Boolean(autoplay);
                 if (video.src !== item.url) {
+                    video.removeAttribute('crossorigin');
                     video.src = item.url;
                     video.load();
                 }
                 img.removeAttribute('src');
                 connectMediaElementToAudioMixer(video);
 
-                video.onloadedmetadata = () => { syncFirefoxNativePgmRenderer(); };
                 video.onloadeddata = () => {
-                    syncFirefoxNativePgmRenderer();
+                    const info = document.getElementById('media-decode-info');
+                    if (info) {
+                        info.textContent = (video.videoWidth > 0)
+                            ? `MEDIA: ${video.videoWidth}×${video.videoHeight} (OK)`
+                            : `⚠️ کدک تصویر ویدیو در فایرفاکس پشتیبانی نمی‌شود (احتمالاً H.265)`;
+                    }
                     if (!autoplay && video.paused && video.currentTime === 0) {
                         try { video.currentTime = 0.01; } catch (e) {}
                     }
@@ -2515,7 +2377,6 @@
                 : `آماده روی تصویر • برای پخش دکمه Play را بزنید`;
             renderMediaPlaylist();
             syncPgmPlayPauseButtonUI();
-            syncFirefoxNativePgmRenderer();
         }
 
         function playPlaylist() {
@@ -2734,7 +2595,7 @@
                 if (!compositorRunning && state.role === 'director') {
                     startCanvasCompositorLoop();
                 }
-                const ctxPgm = cPgm.getContext('2d', { alpha: false });
+                const ctxPgm = cPgm.getContext('2d');
                 if (ctxPgm) {
                     drawSourceScene(ctxPgm, state.pgmSource, cPgm.width, cPgm.height);
                 }
