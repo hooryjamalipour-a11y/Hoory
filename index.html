@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#05070b">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <title>استودیو کارگردانی زنده | PRISM LiveDeck Pro v6.4m Hotspot 720p</title>
+    <title>استودیو کارگردانی زنده | PRISM LiveDeck Pro v6.4m Firefox-Fix 720p</title>
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -86,7 +86,7 @@
             <div class="flex items-center gap-1.5 bg-red-500/10 border border-red-500/30 px-2 py-0.5 rounded-md">
                 <span id="header-pulse" class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
                 <span class="font-mono font-bold text-[11px] tracking-wider text-red-400">PRISM<span class="text-slate-100">DECK</span></span>
-                <span class="text-[9px] bg-emerald-600 text-white px-1.5 rounded font-mono font-bold">v6.4m 720p</span>
+                <span class="text-[9px] bg-emerald-600 text-white px-1.5 rounded font-mono font-bold">v6.4m FF-Fix</span>
             </div>
             <button onclick="switchRole('launcher')" id="btn-back-home" class="hidden text-[11px] bg-slate-800 hover:bg-slate-700 text-slate-300 px-2 py-0.5 rounded border border-slate-700 transition">
                 ⇄ تغییر نقش
@@ -131,7 +131,7 @@
         <div class="max-w-3xl w-full space-y-5 z-10 my-auto">
             <div class="text-center space-y-2">
                 <div class="inline-flex flex-wrap items-center justify-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-medium">
-                    <span>⚡ نسخه ۶.۳ • کد پیش‌فرض 0000 • سرور سیگنالینگ چندگانه (ضد قطعی) • قفل 720p HD</span>
+                    <span>⚡ نسخه ۶.۴m (اصلاح فایرفاکس) • کد پیش‌فرض 0000 • قفل 720p HD</span>
                 </div>
                 <h1 class="text-2xl md:text-3xl font-black tracking-tight text-white">
                     استودیوی کارگردانی و سوییچر زنده تلویزیونی
@@ -378,7 +378,7 @@
                         <span id="pgm-res-badge" class="font-mono text-[10px] text-emerald-400">720p HD NATIVE</span>
                     </div>
                 </div>
-                <div id="program-video-stage" class="relative aspect-video checkerboard flex items-center justify-center overflow-hidden tally-pgm">
+                <div class="relative aspect-video checkerboard flex items-center justify-center overflow-hidden tally-pgm">
                     <canvas id="canvas-pgm" width="1280" height="720" class="w-full h-full object-contain"></canvas>
                 </div>
                 <!-- Play / Pause Control Bar + Quick Audio Balance Under PGM -->
@@ -588,15 +588,14 @@
         </div>
     </div>
 
-    <!-- Hidden Media Elements for Mixing Engine -->
-    <div id="hidden-media-elements" aria-hidden="true" style="position:fixed;left:-9999px;top:0;width:1280px;height:720px;opacity:0.001;overflow:hidden;pointer-events:none;z-index:-1">
-        <video id="hidden-cam1-video" width="1280" height="720" autoplay playsinline muted style="width:1280px;height:720px;object-fit:contain;pointer-events:none"></video>
-        <video id="hidden-media-video" width="1280" height="720" playsinline preload="metadata" crossorigin="anonymous" style="width:1280px;height:720px"></video>
-        <video id="firefox-media-canvas-feed" width="1280" height="720" autoplay playsinline muted style="width:1280px;height:720px"></video>
+    <!-- Hidden Media Elements (On-screen, non-occluded, no crossorigin on blob URLs so Firefox never suspends video decoding) -->
+    <div aria-hidden="true" style="position:fixed;right:0;bottom:0;width:64px;height:36px;opacity:0.02;overflow:hidden;pointer-events:none;z-index:5">
+        <video id="hidden-cam1-video" width="1280" height="720" autoplay playsinline muted style="position:absolute;inset:0;width:64px;height:36px;object-fit:contain;pointer-events:none"></video>
+        <video id="hidden-media-video" width="1280" height="720" playsinline preload="auto" style="position:absolute;inset:0;width:64px;height:36px;object-fit:contain;pointer-events:none"></video>
         <img id="hidden-media-img" alt="" style="width:auto;height:auto">
     </div>
 
-    <!-- ================= APPLICATION LOGIC (v6.4m Multi-Broker Fallback & Default PIN 0000) ================= -->
+    <!-- ================= APPLICATION LOGIC (v6.4m Firefox Media Video Fix) ================= -->
     <script>
         const DEFAULT_PIN = '0000';
 
@@ -618,7 +617,7 @@
         };
 
         const state = {
-            appVersion: 6.3,
+            appVersion: 6.4,
             role: 'launcher',
             pinCode: DEFAULT_PIN,
             mqttClient: null,
@@ -673,8 +672,6 @@
             mediaPlaylistMode: 'sequence',
             mediaPlaylistRunning: false,
             mediaObjectUrls: [],
-            mediaCanvasStream: null,
-            mediaCanvasSourceUrl: '',
             imageAdvanceTimer: null,
             reactionOverlay: { x: 0.025, y: 0.66, size: 0.20 },
 
@@ -787,7 +784,7 @@
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = 'index.html';
+            a.download = 'prism_livedeck_v6.4m_firefox_fixed.html';
             document.body.appendChild(a);
             a.click();
             document.body.removeChild(a);
@@ -848,7 +845,6 @@
             } catch (e) {}
         }
 
-        // Fixed: Only applies bitrate hints to the VIDEO m-line section (never touches audio/RTX fmtp!)
         function boostSdpForHotspot720p(sdpStr) {
             if (!sdpStr) return sdpStr;
             let lines = sdpStr.split('\r\n');
@@ -1318,7 +1314,6 @@
             state.mqttConnected = false;
             const baseTopic = `prismdeck_v63_ir/${pin}`;
 
-            // If this broker doesn't connect within 4.5s, automatically switch to the next broker
             state.mqttFallbackTimer = setTimeout(() => {
                 if (!state.mqttConnected && state.role !== 'launcher') {
                     connectMqttSignaling(pin, onMessageCallback, state.mqttBrokerIndex + 1);
@@ -1999,7 +1994,7 @@
             if (sourceType === 'cam1') {
                 drawVideoSmart(ctx, v1, 0, 0, w, h, 'CAM 1 (در انتظار تصویر دوربین ۱)', state.cam1Rotation, 'cover', state.cam1Mirror);
             } else if (sourceType === 'media') {
-                const mediaEl = state.mediaType === 'video' ? getMediaVideoCanvasSource() : document.getElementById('hidden-media-img');
+                const mediaEl = state.mediaType === 'video' ? document.getElementById('hidden-media-video') : document.getElementById('hidden-media-img');
                 const mw = state.mediaType === 'video' ? mediaEl.videoWidth : mediaEl.naturalWidth;
                 const mh = state.mediaType === 'video' ? mediaEl.videoHeight : mediaEl.naturalHeight;
                 const isPortraitMedia = mw > 0 && mh > mw * 1.08;
@@ -2072,7 +2067,7 @@
                 videoEl.muted = true;
                 videoEl.play().catch(() => {});
             }
-            if (videoEl && videoEl.videoWidth > 0 && videoEl.videoHeight > 0) {
+            if (videoEl && videoEl.readyState >= 2 && videoEl.videoWidth > 0 && videoEl.videoHeight > 0) {
                 const rawW = videoEl.videoWidth;
                 const rawH = videoEl.videoHeight;
                 const isRotated90 = (rotationDeg === 90 || rotationDeg === 270);
@@ -2120,7 +2115,9 @@
                         ? 'saturate(1.42) contrast(1.08) brightness(1.03)'
                         : 'saturate(1.65) contrast(1.12) brightness(1.04)';
                 }
-                ctx.drawImage(videoEl, -drawW / 2, -drawH / 2, drawW, drawH);
+                try {
+                    ctx.drawImage(videoEl, -drawW / 2, -drawH / 2, drawW, drawH);
+                } catch (e) {}
                 if (isCam1 && state.colorBoostLevel > 0) {
                     ctx.filter = 'none';
                 }
@@ -2135,150 +2132,9 @@
             }
         }
 
-        // Firefox Android can play a local video while returning black frames
-        // when that hardware-decoded HTMLVideoElement is copied to Canvas.
-        // Capture only its video track and feed that track through a second
-        // video element; keep the original element as the sole audio source.
-        function isFirefoxAndroidMediaPath() {
-            const ua = navigator.userAgent || '';
-            return /Android/i.test(ua) && /Firefox\//i.test(ua);
-        }
-
-        function prepareFirefoxMediaVideoStage() {
-            if (!isFirefoxAndroidMediaPath()) return;
-
-            const stage = document.getElementById('program-video-stage');
-            const original = document.getElementById('hidden-media-video');
-            const feed = document.getElementById('firefox-media-canvas-feed');
-            const canvas = document.getElementById('canvas-pgm');
-            if (!stage || !original || !feed || !canvas) return;
-
-            // Firefox Android may suspend the decoder of an off-screen video.
-            // Keep both media video elements in the visible program stage,
-            // underneath the opaque canvas. They remain visually hidden but
-            // are no longer off-screen/invisible to the browser's decoder.
-            [original, feed].forEach(video => {
-                if (video.parentElement !== stage) stage.appendChild(video);
-                video.style.position = 'absolute';
-                video.style.inset = '0';
-                video.style.width = '100%';
-                video.style.height = '100%';
-                video.style.maxWidth = 'none';
-                video.style.opacity = '0.02';
-                video.style.visibility = 'visible';
-                video.style.pointerEvents = 'none';
-                video.style.zIndex = '0';
-                video.style.objectFit = 'contain';
-            });
-
-            canvas.style.position = 'relative';
-            canvas.style.zIndex = '1';
-        }
-
-        function restoreFirefoxMediaVideoStage() {
-            const hidden = document.getElementById('hidden-media-elements');
-            const stage = document.getElementById('program-video-stage');
-            const original = document.getElementById('hidden-media-video');
-            const feed = document.getElementById('firefox-media-canvas-feed');
-            const canvas = document.getElementById('canvas-pgm');
-            if (!hidden || !stage || !original || !feed) return;
-
-            if (original.parentElement !== hidden) hidden.appendChild(original);
-            if (feed.parentElement !== hidden) hidden.appendChild(feed);
-            original.removeAttribute('style');
-            original.style.width = '1280px';
-            original.style.height = '720px';
-            feed.removeAttribute('style');
-            feed.style.width = '1280px';
-            feed.style.height = '720px';
-            if (canvas) {
-                canvas.style.removeProperty('position');
-                canvas.style.removeProperty('z-index');
-            }
-        }
-
-        function stopFirefoxMediaCanvasCapture() {
-            const feed = document.getElementById('firefox-media-canvas-feed');
-            if (feed) {
-                try { feed.pause(); } catch (e) {}
-                try { feed.srcObject = null; } catch (e) {}
-            }
-            if (state.mediaCanvasStream) {
-                state.mediaCanvasStream.getTracks().forEach(track => {
-                    try { track.stop(); } catch (e) {}
-                });
-            }
-            state.mediaCanvasStream = null;
-            state.mediaCanvasSourceUrl = '';
-        }
-
-        function startFirefoxMediaCanvasCapture(sourceVideo) {
-            if (!isFirefoxAndroidMediaPath() || !sourceVideo) return false;
-
-            const feed = document.getElementById('firefox-media-canvas-feed');
-            if (!feed) return false;
-
-            const sourceUrl = sourceVideo.currentSrc || sourceVideo.src || '';
-            const existingTrack = state.mediaCanvasStream?.getVideoTracks?.().find(track => track.readyState === 'live');
-            if (existingTrack && state.mediaCanvasSourceUrl === sourceUrl && feed.srcObject === state.mediaCanvasStream) {
-                return true;
-            }
-
-            stopFirefoxMediaCanvasCapture();
-
-            const capture = sourceVideo.captureStream || sourceVideo.mozCaptureStream;
-            if (typeof capture !== 'function') return false;
-
-            try {
-                const capturedStream = capture.call(sourceVideo);
-                const videoTrack = capturedStream.getVideoTracks().find(track => track.readyState === 'live');
-                if (!videoTrack) {
-                    capturedStream.getTracks().forEach(track => { try { track.stop(); } catch (e) {} });
-                    return false;
-                }
-
-                // Do not create a second audio path: audio stays on the original
-                // media element and continues through connectMediaElementToAudioMixer().
-                capturedStream.getTracks().forEach(track => {
-                    if (track !== videoTrack) { try { track.stop(); } catch (e) {} }
-                });
-
-                state.mediaCanvasStream = new MediaStream([videoTrack]);
-                state.mediaCanvasSourceUrl = sourceUrl;
-                feed.muted = true;
-                feed.defaultMuted = true;
-                feed.autoplay = true;
-                feed.playsInline = true;
-                feed.srcObject = state.mediaCanvasStream;
-
-                const playFeed = () => {
-                    if (feed.srcObject === state.mediaCanvasStream) {
-                        feed.play().catch(() => {});
-                    }
-                };
-                feed.onloadedmetadata = playFeed;
-                playFeed();
-                return true;
-            } catch (err) {
-                stopFirefoxMediaCanvasCapture();
-                return false;
-            }
-        }
-
-        function getMediaVideoCanvasSource() {
-            const originalVideo = document.getElementById('hidden-media-video');
-            if (!isFirefoxAndroidMediaPath()) return originalVideo;
-
-            const feed = document.getElementById('firefox-media-canvas-feed');
-            if (feed && feed.srcObject && feed.readyState >= 2 && feed.videoWidth > 0 && feed.videoHeight > 0) {
-                return feed;
-            }
-            return originalVideo;
-        }
-
         function drawMediaLayer(ctx, x, y, w, h) {
             if (state.mediaType === 'video') {
-                drawVideoSmart(ctx, getMediaVideoCanvasSource(), x, y, w, h, 'MEDIA', 0, 'contain', false);
+                drawVideoSmart(ctx, document.getElementById('hidden-media-video'), x, y, w, h, 'MEDIA', 0, 'contain', false);
             } else if (state.mediaType === 'image') {
                 const img = document.getElementById('hidden-media-img');
                 if (img && img.complete && img.naturalWidth > 0) {
@@ -2422,11 +2278,10 @@
             const img = document.getElementById('hidden-media-img');
 
             if (item.type === 'video') {
-                prepareFirefoxMediaVideoStage();
-                stopFirefoxMediaCanvasCapture();
                 video.pause();
                 state.mediaPlaylistRunning = Boolean(autoplay);
                 if (video.src !== item.url) {
+                    video.removeAttribute('crossorigin');
                     video.src = item.url;
                     video.load();
                 }
@@ -2437,16 +2292,8 @@
                     if (!autoplay && video.paused && video.currentTime === 0) {
                         try { video.currentTime = 0.01; } catch (e) {}
                     }
-                    startFirefoxMediaCanvasCapture(video);
                     syncPgmPlayPauseButtonUI();
                 };
-                // Re-cueing the same item may not fire loadeddata again.
-                if (video.readyState >= 2) {
-                    if (!autoplay && video.paused && video.currentTime === 0) {
-                        try { video.currentTime = 0.01; } catch (e) {}
-                    }
-                    startFirefoxMediaCanvasCapture(video);
-                }
 
                 video.onended = () => {
                     const mode = document.getElementById('playlist-mode')?.value || state.mediaPlaylistMode || 'sequence';
@@ -2481,8 +2328,6 @@
                     video.pause();
                 }
             } else {
-                stopFirefoxMediaCanvasCapture();
-                restoreFirefoxMediaVideoStage();
                 video.pause();
                 video.removeAttribute('src');
                 video.load();
