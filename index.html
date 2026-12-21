@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#05070b">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <title>استودیو کارگردانی زنده | PRISM LiveDeck Pro v6.4m Firefox-Fix v2 720p</title>
+    <title>استودیو کارگردانی زنده | PRISM LiveDeck Pro v6.4m Hotspot 720p</title>
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -86,7 +86,7 @@
             <div class="flex items-center gap-1.5 bg-red-500/10 border border-red-500/30 px-2 py-0.5 rounded-md">
                 <span id="header-pulse" class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
                 <span class="font-mono font-bold text-[11px] tracking-wider text-red-400">PRISM<span class="text-slate-100">DECK</span></span>
-                <span class="text-[9px] bg-emerald-600 text-white px-1.5 rounded font-mono font-bold">v6.4m FF-v2</span>
+                <span class="text-[9px] bg-emerald-600 text-white px-1.5 rounded font-mono font-bold">v6.4m 720p</span>
             </div>
             <button onclick="switchRole('launcher')" id="btn-back-home" class="hidden text-[11px] bg-slate-800 hover:bg-slate-700 text-slate-300 px-2 py-0.5 rounded border border-slate-700 transition">
                 ⇄ تغییر نقش
@@ -131,7 +131,7 @@
         <div class="max-w-3xl w-full space-y-5 z-10 my-auto">
             <div class="text-center space-y-2">
                 <div class="inline-flex flex-wrap items-center justify-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-medium">
-                    <span>⚡ نسخه ۶.۴m (اصلاح فایرفاکس) • کد پیش‌فرض 0000 • قفل 720p HD</span>
+                    <span>⚡ نسخه ۶.۳ • کد پیش‌فرض 0000 • سرور سیگنالینگ چندگانه (ضد قطعی) • قفل 720p HD</span>
                 </div>
                 <h1 class="text-2xl md:text-3xl font-black tracking-tight text-white">
                     استودیوی کارگردانی و سوییچر زنده تلویزیونی
@@ -409,22 +409,6 @@
 
                     <span id="pgm-playback-status" class="text-[11px] font-mono text-emerald-400">▶ LIVE • دوربین زنده فعال است</span>
                 </div>
-                <!-- Always-Visible (opacity: 1) Live Source Monitors so Firefox Android NEVER suspends video decoding -->
-                <div class="bg-black/90 border-t border-slate-800/80 px-3 py-1.5 flex items-center justify-between gap-2">
-                    <div class="flex items-center gap-2">
-                        <div class="relative w-24 h-[54px] bg-slate-950 rounded border border-slate-700 overflow-hidden shrink-0">
-                            <video id="hidden-cam1-video" width="1280" height="720" autoplay playsinline muted class="w-full h-full object-contain bg-black"></video>
-                            <span class="absolute top-0.5 right-0.5 bg-black/75 text-[8px] font-mono text-emerald-300 px-1 rounded pointer-events-none">CAM 1</span>
-                        </div>
-                        <div class="relative w-24 h-[54px] bg-slate-950 rounded border border-blue-500/40 overflow-hidden shrink-0">
-                            <video id="hidden-media-video" width="1280" height="720" playsinline preload="auto" class="w-full h-full object-contain bg-black"></video>
-                            <span class="absolute top-0.5 right-0.5 bg-black/75 text-[8px] font-mono text-blue-300 px-1 rounded pointer-events-none">MEDIA</span>
-                        </div>
-                    </div>
-                    <div id="media-decode-info" class="text-[10px] font-mono text-slate-400 text-left leading-4">
-                        مانیتور منابع زنده (فعال برای فایرفاکس)
-                    </div>
-                </div>
             </div>
         </div>
 
@@ -604,12 +588,14 @@
         </div>
     </div>
 
-    <!-- Hidden Image Element for Mixing Engine -->
-    <div aria-hidden="true" style="position:fixed;left:-9999px;top:0;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none;z-index:-1">
+    <!-- Hidden Media Elements for Mixing Engine -->
+    <div aria-hidden="true" style="position:fixed;left:-9999px;top:0;width:1280px;height:720px;opacity:0.001;overflow:hidden;pointer-events:none;z-index:-1">
+        <video id="hidden-cam1-video" width="1280" height="720" autoplay playsinline muted style="width:1280px;height:720px;object-fit:contain;pointer-events:none"></video>
+        <video id="hidden-media-video" width="1280" height="720" playsinline preload="metadata" crossorigin="anonymous" style="width:1280px;height:720px"></video>
         <img id="hidden-media-img" alt="" style="width:auto;height:auto">
     </div>
 
-    <!-- ================= APPLICATION LOGIC (v6.4m Firefox Media Video Fix) ================= -->
+    <!-- ================= APPLICATION LOGIC (v6.4m Multi-Broker Fallback & Default PIN 0000) ================= -->
     <script>
         const DEFAULT_PIN = '0000';
 
@@ -631,7 +617,7 @@
         };
 
         const state = {
-            appVersion: 6.4,
+            appVersion: 6.3,
             role: 'launcher',
             pinCode: DEFAULT_PIN,
             mqttClient: null,
@@ -798,7 +784,7 @@
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = 'prism_livedeck_v6.4m_firefox_fixed-v2.html';
+            a.download = 'index.html';
             document.body.appendChild(a);
             a.click();
             document.body.removeChild(a);
@@ -859,6 +845,7 @@
             } catch (e) {}
         }
 
+        // Fixed: Only applies bitrate hints to the VIDEO m-line section (never touches audio/RTX fmtp!)
         function boostSdpForHotspot720p(sdpStr) {
             if (!sdpStr) return sdpStr;
             let lines = sdpStr.split('\r\n');
@@ -1328,6 +1315,7 @@
             state.mqttConnected = false;
             const baseTopic = `prismdeck_v63_ir/${pin}`;
 
+            // If this broker doesn't connect within 4.5s, automatically switch to the next broker
             state.mqttFallbackTimer = setTimeout(() => {
                 if (!state.mqttConnected && state.role !== 'launcher') {
                     connectMqttSignaling(pin, onMessageCallback, state.mqttBrokerIndex + 1);
@@ -1965,7 +1953,7 @@
             compositorRunning = true;
 
             const cPgm = document.getElementById('canvas-pgm');
-            const ctxPgm = cPgm.getContext('2d');
+            const ctxPgm = cPgm.getContext('2d', { alpha: false });
 
             let frameCount = 0;
             let lastFpsTime = performance.now();
@@ -2081,7 +2069,7 @@
                 videoEl.muted = true;
                 videoEl.play().catch(() => {});
             }
-            if (videoEl && videoEl.readyState >= 2 && videoEl.videoWidth > 0 && videoEl.videoHeight > 0) {
+            if (videoEl && videoEl.videoWidth > 0 && videoEl.videoHeight > 0) {
                 const rawW = videoEl.videoWidth;
                 const rawH = videoEl.videoHeight;
                 const isRotated90 = (rotationDeg === 90 || rotationDeg === 270);
@@ -2129,9 +2117,7 @@
                         ? 'saturate(1.42) contrast(1.08) brightness(1.03)'
                         : 'saturate(1.65) contrast(1.12) brightness(1.04)';
                 }
-                try {
-                    ctx.drawImage(videoEl, -drawW / 2, -drawH / 2, drawW, drawH);
-                } catch (e) {}
+                ctx.drawImage(videoEl, -drawW / 2, -drawH / 2, drawW, drawH);
                 if (isCam1 && state.colorBoostLevel > 0) {
                     ctx.filter = 'none';
                 }
@@ -2295,7 +2281,6 @@
                 video.pause();
                 state.mediaPlaylistRunning = Boolean(autoplay);
                 if (video.src !== item.url) {
-                    video.removeAttribute('crossorigin');
                     video.src = item.url;
                     video.load();
                 }
@@ -2303,12 +2288,6 @@
                 connectMediaElementToAudioMixer(video);
 
                 video.onloadeddata = () => {
-                    const info = document.getElementById('media-decode-info');
-                    if (info) {
-                        info.textContent = (video.videoWidth > 0)
-                            ? `MEDIA: ${video.videoWidth}×${video.videoHeight} (OK)`
-                            : `⚠️ کدک تصویر ویدیو در فایرفاکس پشتیبانی نمی‌شود (احتمالاً H.265)`;
-                    }
                     if (!autoplay && video.paused && video.currentTime === 0) {
                         try { video.currentTime = 0.01; } catch (e) {}
                     }
@@ -2595,7 +2574,7 @@
                 if (!compositorRunning && state.role === 'director') {
                     startCanvasCompositorLoop();
                 }
-                const ctxPgm = cPgm.getContext('2d');
+                const ctxPgm = cPgm.getContext('2d', { alpha: false });
                 if (ctxPgm) {
                     drawSourceScene(ctxPgm, state.pgmSource, cPgm.width, cPgm.height);
                 }
