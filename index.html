@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#05070b">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <title>استودیو کارگردانی زنده | PRISM LiveDeck Pro v6.4m Xiaomi Cam Fix</title>
+    <title>استودیو کارگردانی زنده | PRISM LiveDeck Pro v6.6 Xiaomi CleanAudio</title>
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -21,7 +21,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
     <script>
-        tailwind.config = {
+        if (typeof tailwind !== 'undefined') tailwind.config = {
             darkMode: 'class',
             theme: {
                 extend: {
@@ -86,7 +86,7 @@
             <div class="flex items-center gap-1.5 bg-red-500/10 border border-red-500/30 px-2 py-0.5 rounded-md">
                 <span id="header-pulse" class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
                 <span class="font-mono font-bold text-[11px] tracking-wider text-red-400">PRISM<span class="text-slate-100">DECK</span></span>
-                <span class="text-[9px] bg-emerald-600 text-white px-1.5 rounded font-mono font-bold">v6.4m Xiaomi</span>
+                <span class="text-[9px] bg-purple-600 text-white px-1.5 rounded font-mono font-bold">v6.6 Xiaomi</span>
             </div>
             <button onclick="switchRole('launcher')" id="btn-back-home" class="hidden text-[11px] bg-slate-800 hover:bg-slate-700 text-slate-300 px-2 py-0.5 rounded border border-slate-700 transition">
                 ⇄ تغییر نقش
@@ -126,18 +126,18 @@
     <!-- ================= 1. ROLE LAUNCHER VIEW ================= -->
     <main id="view-launcher" class="flex-1 flex flex-col items-center justify-center p-4 relative overflow-y-auto">
         <div class="absolute -top-32 -right-32 w-96 h-96 bg-blue-600/10 rounded-full blur-3xl pointer-events-none"></div>
-        <div class="absolute -bottom-32 -left-32 w-96 h-96 bg-emerald-600/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-32 -left-32 w-96 h-96 bg-purple-600/10 rounded-full blur-3xl pointer-events-none"></div>
 
         <div class="max-w-3xl w-full space-y-5 z-10 my-auto">
             <div class="text-center space-y-2">
-                <div class="inline-flex flex-wrap items-center justify-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-medium">
-                    <span>⚡ نسخه ۶.۳ • کد پیش‌فرض 0000 • سرور سیگنالینگ چندگانه (ضد قطعی) • قفل 720p HD</span>
+                <div class="inline-flex flex-wrap items-center justify-center gap-2 px-3 py-1 rounded-full bg-purple-500/15 border border-purple-500/40 text-purple-200 text-xs font-medium">
+                    <span>⚡ نسخه ۶.۶ (ویژه شیائومی) • صدای کاملاً شفاف بدون خش‌خش • سوییچ واقعی لنز تله • اصلاح رنگ Camera2</span>
                 </div>
                 <h1 class="text-2xl md:text-3xl font-black tracking-tight text-white">
                     استودیوی کارگردانی و سوییچر زنده تلویزیونی
                 </h1>
                 <p class="text-slate-400 text-xs md:text-sm max-w-xl mx-auto leading-relaxed">
-                    اتصال مستقیم دو گوشی روی هات‌اسپات (LAN P2P) با سوئیچ خودکار سرور MQTT، چرخش پیش‌فرض ۲۷۰ درجه و ضبط مستقیم MP4.
+                    اتصال مستقیم دو گوشی شیائومی روی هات‌اسپات (LAN P2P) با دکمه اختصاصی لنز تله، کالیبراسیون رنگ استودیویی و همگام‌سازی میلی‌ثانیه‌ای صدا و تصویر.
                 </p>
             </div>
 
@@ -149,11 +149,11 @@
                             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
                         </div>
                         <div>
-                            <span class="text-[11px] font-mono uppercase tracking-wider text-emerald-400 font-semibold">گوشی اول • CAMERA 1 UNIT</span>
+                            <span class="text-[11px] font-mono uppercase tracking-wider text-emerald-400 font-semibold">گوشی اول • CAMERA 1 UNIT (XIAOMI)</span>
                             <h2 class="text-lg font-bold text-white mt-0.5">۱. واحد دوربین فیلم‌بردار (720p HD)</h2>
                         </div>
                         <p class="text-xs text-slate-400 leading-relaxed">
-                            شروع خودکار با کد 0000 (قابل تغییر)، ارسال تصویر 720p واقعی با شفافیت کامل و بدون پیکسلی شدن روی هات‌اسپات.
+                            موتور جدید Camera2 شیائومی: سوییچ بدون افت کیفیت روی لنز تله فیزیکی، حفظ میکروفون هنگام تعویض لنز و ارسال تصویر شفاف 720p.
                         </p>
                     </div>
                     <div class="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between text-xs font-semibold text-emerald-400">
@@ -169,11 +169,11 @@
                             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
                         </div>
                         <div>
-                            <span class="text-[11px] font-mono uppercase tracking-wider text-blue-400 font-semibold">گوشی دوم • DIRECTOR DESK</span>
+                            <span class="text-[11px] font-mono uppercase tracking-wider text-blue-400 font-semibold">گوشی دوم • DIRECTOR DESK (v6.6)</span>
                             <h2 class="text-lg font-bold text-white mt-0.5">۲. میز کارگردانی و ضبط مستر (720p HD)</h2>
                         </div>
                         <p class="text-xs text-slate-400 leading-relaxed">
-                            کد پیش‌فرض 0000، دریافت مستقیم LAN روی هات‌اسپات بدون تاخیر، صدای ویدیو بلند (۱۳۵٪) و صدای مجری متعادل (۴۵٪).
+                            کنترل مستقیم لنز تله از راه دور، پروفایل رنگ زنده شیائومی، اسلایدر سینک دقیق صدا و تصویر مجری (Audio Delay) و ضبط MP4.
                         </p>
                     </div>
                     <div class="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between text-xs font-semibold text-blue-400">
@@ -217,21 +217,22 @@
             </div>
 
             <div class="flex items-center gap-1.5">
-                <select id="cam-lens-select" onchange="changePhysicalLens(this.value)" class="bg-slate-950 border border-slate-700 text-white text-[10px] rounded-lg px-2 py-1 outline-none max-w-[160px]">
+                <select id="cam-lens-select" onchange="changePhysicalLens(this.value)" class="bg-slate-950 border border-slate-700 text-white text-[10px] rounded-lg px-2 py-1 outline-none max-w-[175px]">
                     <option value="">شناسایی لنزها...</option>
                 </select>
-                <span class="bg-emerald-950/90 border border-emerald-500/40 text-emerald-300 font-mono text-[10px] rounded-lg px-2 py-1 font-bold">720p HD</span>
+                <span class="bg-emerald-950/90 border border-emerald-500/40 text-emerald-300 font-mono text-[10px] rounded-lg px-2 py-1 font-bold">720p</span>
             </div>
         </div>
 
         <!-- Compact Viewfinder Container -->
         <div class="relative flex-1 min-h-0 flex items-center justify-center overflow-hidden">
-            <div class="relative w-[70%] max-w-[440px] h-full max-h-[38dvh] bg-studio-900/90 border-2 border-slate-800 rounded-2xl overflow-hidden flex items-center justify-center shadow-2xl">
+            <div class="relative w-[74%] max-w-[440px] h-full max-h-[34dvh] bg-studio-900/90 border-2 border-slate-800 rounded-2xl overflow-hidden flex items-center justify-center shadow-2xl">
                 <video id="cam-local-video" autoplay playsinline muted class="w-full h-full object-contain"></video>
 
                 <!-- Hardware Status Overlay Inside Compact Frame -->
-                <div class="absolute top-1.5 left-1.5 z-30 bg-black/75 backdrop-blur px-2 py-1 rounded-md border border-white/10 font-mono text-[9px] text-slate-300 space-y-0.5 pointer-events-none">
+                <div class="absolute top-1.5 left-1.5 z-30 bg-black/80 backdrop-blur px-2 py-1 rounded-md border border-white/10 font-mono text-[9px] text-slate-300 space-y-0.5 pointer-events-none">
                     <div id="cam-res-indicator">RES: 1280x720</div>
+                    <div id="cam-lens-indicator" class="text-purple-300 font-bold">LENS: شناسایی...</div>
                     <div id="cam-rot-indicator" class="text-amber-400">ROT: 270°</div>
                     <div id="cam-zoom-indicator" class="text-emerald-400">ZOOM: 1.0x</div>
                 </div>
@@ -240,6 +241,9 @@
                 <div id="cam-intercom-toast" class="hidden absolute inset-x-2 top-2 z-50 bg-amber-500 text-black font-black px-3 py-1.5 rounded-xl shadow-2xl border border-white text-xs text-center animate-bounce">
                     فرمان کارگردان: <span id="cam-intercom-text">آماده باشید!</span>
                 </div>
+
+                <!-- Camera Info Toast -->
+                <div id="cam-info-toast" class="hidden absolute inset-x-2 bottom-2 z-50 bg-purple-600/95 text-white font-bold px-3 py-1 rounded-lg shadow-xl text-[10px] text-center"></div>
 
                 <!-- Permission Overlay -->
                 <div id="cam-permission-overlay" class="hidden absolute inset-0 z-40 bg-slate-950/95 flex flex-col items-center justify-center p-3 text-center">
@@ -252,42 +256,45 @@
         </div>
 
         <!-- Bottom Hardware Controls -->
-        <div class="relative z-40 bg-studio-900/95 border border-slate-800 rounded-xl p-2.5 flex flex-col gap-2 shrink-0">
+        <div class="relative z-40 bg-studio-900/95 border border-slate-800 rounded-xl p-2 flex flex-col gap-1.5 shrink-0">
 
-            <!-- Row 1: Optical Lenses & Hardware Zoom -->
-            <div class="bg-slate-950/90 border border-slate-800 rounded-lg px-2.5 py-1.5 space-y-1">
-                <div class="flex items-center justify-between gap-1">
-                    <span class="text-[10px] font-bold text-emerald-400">🔭 لنزهای اپتیکال و زوم سخت‌افزاری:</span>
-                    <div class="flex items-center gap-1">
-                        <button type="button" onclick="switchOpticalStep(0.6)" class="px-2 py-0.5 rounded bg-slate-800 text-[10px] font-mono text-cyan-300 border border-cyan-500/30">0.6x</button>
-                        <button type="button" onclick="switchOpticalStep(1.0)" class="px-2 py-0.5 rounded bg-emerald-700 text-[10px] font-mono text-white font-bold">1x اصلی</button>
-                        <button type="button" onclick="switchOpticalStep(2.0)" class="px-2 py-0.5 rounded bg-slate-800 text-[10px] font-mono text-amber-300 border border-amber-500/30">2x زوم</button>
-                        <button type="button" onclick="switchOpticalStep(3.0)" class="px-2 py-0.5 rounded bg-slate-800 text-[10px] font-mono text-purple-300 border border-purple-500/30">3x تله</button>
+            <!-- Row 1: Xiaomi Telephoto & Physical Back Lens Switcher -->
+            <div class="bg-slate-950/95 border border-purple-500/30 rounded-lg px-2.5 py-1.5 space-y-1.5">
+                <div class="flex flex-wrap items-center justify-between gap-1">
+                    <span class="text-[10px] font-bold text-purple-300">🔭 سوییچ واقعی لنزهای شیائومی:</span>
+                    <div class="flex flex-wrap items-center gap-1">
+                        <button type="button" id="cam-btn-ultra" onclick="switchToLensRole('ultrawide')" class="px-2 py-0.5 rounded bg-slate-800 text-[10px] font-bold text-cyan-300 border border-cyan-500/30">📐 اولترا</button>
+                        <button type="button" id="cam-btn-wide" onclick="switchToLensRole('wide')" class="px-2 py-0.5 rounded bg-emerald-700 text-[10px] font-bold text-white border border-emerald-400">📷 اصلی 1x</button>
+                        <button type="button" id="cam-btn-tele" onclick="activateTelephotoMode()" class="px-2.5 py-0.5 rounded bg-purple-700 hover:bg-purple-600 text-[10px] font-black text-white border border-purple-400 shadow">🔭 حالت تله (Tele)</button>
+                        <button type="button" onclick="cycleNextBackLens()" class="px-2 py-0.5 rounded bg-slate-800 text-[10px] font-bold text-amber-300 border border-amber-500/30" title="تست تک‌تک لنزهای عقب گوشی">🔄 لنز بعدی</button>
+                        <button type="button" onclick="pinCurrentLensAsTele()" class="px-2 py-0.5 rounded bg-purple-950 text-[10px] font-bold text-purple-200 border border-purple-500/50" title="اگر الان روی تله هستید، این لنز را ذخیره کنید">📌 ثبت به‌عنوان تله</button>
                     </div>
                 </div>
+                <!-- Sensor Zoom Slider (does NOT kick out of Telephoto!) -->
                 <div class="flex items-center gap-2">
-                    <input id="cam-zoom-slider" type="range" min="1" max="8" step="0.1" value="1" oninput="scheduleCameraZoom(this.value)" class="flex-1 h-1.5 accent-emerald-500 cursor-pointer">
-                    <span id="cam-zoom-val" class="font-mono text-[10px] text-white w-8 text-left">1.0x</span>
+                    <span class="text-[9px] text-slate-400 whitespace-nowrap">زوم لنز فعلی:</span>
+                    <input id="cam-zoom-slider" type="range" min="1" max="8" step="0.1" value="1" oninput="scheduleCameraZoom(this.value)" class="flex-1 h-1.5 accent-purple-500 cursor-pointer">
+                    <span id="cam-zoom-val" class="font-mono text-[10px] text-white w-9 text-left">1.0x</span>
                 </div>
             </div>
 
             <!-- Row 2: Quick Hardware Actions + Camera Mic Selector -->
             <div class="flex flex-wrap items-center justify-between gap-1.5">
                 <div class="flex flex-wrap items-center gap-1">
-                    <button onclick="rotateCameraFeedFromNode()" class="px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/40 text-[10px] font-bold">
+                    <button onclick="rotateCameraFeedFromNode()" class="px-2 py-1 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/40 text-[10px] font-bold">
                         📐 چرخش (<span id="cam-btn-rot-val">270°</span>)
                     </button>
-                    <button onclick="flipLocalCamera()" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200 border border-slate-700 text-[10px] font-bold">
+                    <button onclick="flipLocalCamera()" class="px-2 py-1 rounded-lg bg-slate-800 text-slate-200 border border-slate-700 text-[10px] font-bold">
                         🔄 عقب/سلفی
                     </button>
-                    <button onclick="triggerRefocus()" class="px-2.5 py-1 rounded-lg bg-slate-800 text-emerald-300 border border-slate-700 text-[10px] font-bold">
+                    <button onclick="triggerRefocus()" class="px-2 py-1 rounded-lg bg-slate-800 text-emerald-300 border border-slate-700 text-[10px] font-bold">
                         🎯 فوکوس
                     </button>
-                    <button onclick="toggleTorch()" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200 border border-slate-700 text-[10px] font-bold">
+                    <button onclick="toggleTorch()" class="px-2 py-1 rounded-lg bg-slate-800 text-slate-200 border border-slate-700 text-[10px] font-bold">
                         🔦 فلاش
                     </button>
-                    <button type="button" onclick="cycleCameraColorBoost()" id="btn-cam-color-boost" class="px-2 py-1 rounded-lg bg-slate-800 border border-slate-700 text-slate-200 text-[10px] font-bold">
-                        🎨 رنگ: عادی
+                    <button type="button" onclick="cycleCameraColorProfile()" id="btn-cam-color-boost" class="px-2 py-1 rounded-lg bg-emerald-600 border border-emerald-400 text-white text-[10px] font-bold">
+                        🎨 رنگ: شیائومی زنده
                     </button>
                 </div>
 
@@ -310,7 +317,7 @@
             <div class="flex flex-wrap items-center gap-2">
                 <div class="flex items-center bg-slate-950 border border-slate-700 rounded-lg overflow-hidden focus-within:border-emerald-500">
                     <span class="px-2 text-xs text-slate-400">🔗 کد دوربین ۱:</span>
-                    <input id="dir-connect-input" type="text" maxlength="6" value="0000" placeholder="0000" class="bg-transparent text-white font-mono font-bold text-sm w-24 px-1.5 py-1 outline-none text-center tracking-widest">
+                    <input id="dir-connect-input" type="text" maxlength="6" value="0000" placeholder="0000" class="bg-transparent text-white font-mono font-bold text-sm w-20 px-1.5 py-1 outline-none text-center tracking-widest">
                     <button onclick="connectToWirelessCamera()" id="btn-dir-connect" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3 py-1.5 transition">
                         اتصال بی‌سیم
                     </button>
@@ -318,20 +325,25 @@
 
                 <!-- Default 270° Rotation Button -->
                 <button onclick="cycleCam1Rotation()" class="text-xs bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 px-2.5 py-1.5 rounded-lg font-bold flex items-center gap-1 transition">
-                    <span>📐 چرخش دوربین ۱:</span>
+                    <span>📐 چرخش:</span>
                     <span id="dir-rot-badge" class="font-mono">270°</span>
                 </button>
 
-                <!-- Color Boost Button -->
-                <button onclick="cycleDirectorColorBoost()" id="btn-dir-color-boost" class="text-xs bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 px-2.5 py-1.5 rounded-lg font-bold transition">
-                    🎨 رنگ دوربین: عادی (شیائومی)
+                <!-- Quick Telephoto Toggle in Top Toolbar -->
+                <button onclick="sendRemoteTelephoto()" id="btn-dir-top-tele" class="text-xs bg-purple-600 hover:bg-purple-500 text-white border border-purple-400 px-2.5 py-1.5 rounded-lg font-bold transition shadow">
+                    🔭 حالت تله (Tele)
+                </button>
+
+                <!-- Color Profile Button -->
+                <button onclick="cycleDirectorColorProfile()" id="btn-dir-color-boost" class="text-xs bg-emerald-600 hover:bg-emerald-500 text-white border border-emerald-400 px-2.5 py-1.5 rounded-lg font-bold transition">
+                    🎨 رنگ: شیائومی زنده
                 </button>
             </div>
 
             <!-- Locked 720p Badge, MP4 Record & Snapshot -->
             <div class="flex flex-wrap items-center gap-1.5">
                 <span class="bg-slate-950 border border-cyan-500/30 text-cyan-300 font-mono text-xs px-2.5 py-1.5 rounded-lg font-bold">
-                    ⚡ 720p HD (ثابت و بدون لگ)
+                    ⚡ 720p HD v6.6
                 </span>
 
                 <button onclick="toggleRecording()" id="btn-record-pgm" class="bg-red-600 hover:bg-red-500 text-white font-bold text-xs px-3 py-1.5 rounded-lg shadow-lg shadow-red-600/20 flex items-center gap-1.5 transition">
@@ -347,16 +359,17 @@
             <!-- Status & Download Bar -->
             <div class="w-full flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2 rounded-lg border border-slate-800 bg-slate-950/80 px-3 py-1.5">
                 <div id="recording-status-visible" role="status" aria-live="polite" class="text-[11px] leading-5 text-slate-200">
-                    آماده ضبط مستر MP4 (720p) • صدای ویدیو بالا (۱۳۵٪) و صدای مجری متعادل (۴۵٪) تنظیم شده است.
+                    آماده ضبط مستر MP4 (720p • صدای مستقیم و بدون خش‌خش) • صدای ویدیو ۱۳۵٪ و صدای مجری ۴۵٪ تنظیم شده است.
                 </div>
                 <div id="recorded-download-slot" class="hidden shrink-0"></div>
             </div>
 
             <div class="w-full flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-800/80 bg-slate-950/60 px-3 py-1">
                 <div id="video-diagnostic-visible" role="status" aria-live="polite" class="text-[10px] leading-5 text-slate-400">
-                    وضعیت تصویر و شبکه: منتظر اتصال دوربین ۱ روی هات‌اسپات (کد پیش‌فرض: 0000)
+                    وضعیت تصویر و لنز: منتظر اتصال دوربین ۱ روی هات‌اسپات (کد پیش‌فرض: 0000)
                 </div>
                 <div class="flex items-center gap-2">
+                    <span id="remote-lens-status-badge" class="text-[10px] font-mono text-purple-300 bg-purple-950/60 border border-purple-500/30 px-2 py-0.5 rounded">🔭 لنز فعال: نامشخص</span>
                     <span id="p2p-route-badge" class="text-[10px] font-mono text-emerald-400">⚡ مسیر مستقیم هات‌اسپات (P2P) آماده</span>
                     <button type="button" onclick="forceRefreshVideoStreams()" class="text-[10px] bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-500/40 px-2.5 py-0.5 rounded font-bold transition">
                         🔄 بازخوانی تصویر
@@ -381,33 +394,48 @@
                 <div class="relative aspect-video checkerboard flex items-center justify-center overflow-hidden tally-pgm">
                     <canvas id="canvas-pgm" width="1280" height="720" class="w-full h-full object-contain"></canvas>
                 </div>
-                <!-- Play / Pause Control Bar + Quick Audio Balance Under PGM -->
-                <div class="bg-slate-950/95 border-t border-slate-800 px-3 py-2 flex flex-wrap items-center justify-between gap-2">
-                    <div class="flex items-center gap-1.5">
-                        <button type="button" id="btn-pgm-play-pause" onclick="togglePgmPlayPause()" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs px-3.5 py-1.5 rounded-lg flex items-center gap-1.5 shadow transition">
-                            <span id="pgm-play-pause-icon">⏯</span>
-                            <span id="pgm-play-pause-label">پخش / مکث ویدیو (Play/Pause)</span>
-                        </button>
-                        <button type="button" id="btn-rec-pause-resume" onclick="togglePauseResumeRecording()" class="hidden bg-amber-600 hover:bg-amber-500 text-white font-bold text-xs px-3 py-1.5 rounded-lg items-center gap-1 transition">
-                            <span>⏯ مکث/ادامه ضبط</span>
-                        </button>
+                <!-- Play / Pause Control Bar + Audio Balance + Presenter Lip-Sync Delay Under PGM -->
+                <div class="bg-slate-950/95 border-t border-slate-800 px-3 py-2 flex flex-col gap-2">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-1.5">
+                            <button type="button" id="btn-pgm-play-pause" onclick="togglePgmPlayPause()" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs px-3.5 py-1.5 rounded-lg flex items-center gap-1.5 shadow transition">
+                                <span id="pgm-play-pause-icon">⏯</span>
+                                <span id="pgm-play-pause-label">پخش / مکث ویدیو (Play/Pause)</span>
+                            </button>
+                            <button type="button" id="btn-rec-pause-resume" onclick="togglePauseResumeRecording()" class="hidden bg-amber-600 hover:bg-amber-500 text-white font-bold text-xs px-3 py-1.5 rounded-lg items-center gap-1 transition">
+                                <span>⏯ مکث/ادامه ضبط</span>
+                            </button>
+                        </div>
+
+                        <!-- Volume Balance: Video High (135%), Presenter Balanced (45%) -->
+                        <div class="flex flex-wrap items-center gap-3 text-[10px]">
+                            <div class="flex items-center gap-1.5">
+                                <span class="text-blue-300 font-bold">🎬 صدای ویدیو:</span>
+                                <input type="range" min="0" max="200" value="135" oninput="setVolumeBalance('media', this.value)" class="w-20 h-1.5 accent-blue-500 cursor-pointer">
+                                <span id="vol-media-lbl" class="font-mono text-blue-300 w-8">135%</span>
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                <span class="text-emerald-300 font-bold">🎙️ صدای مجری:</span>
+                                <input type="range" min="0" max="150" value="45" oninput="setVolumeBalance('cam1', this.value)" class="w-20 h-1.5 accent-emerald-500 cursor-pointer">
+                                <span id="vol-cam1-lbl" class="font-mono text-emerald-300 w-8">45%</span>
+                            </div>
+                        </div>
+
+                        <span id="pgm-playback-status" class="text-[11px] font-mono text-emerald-400">▶ LIVE • دوربین زنده فعال است</span>
                     </div>
 
-                    <!-- Default Volume Balance: Video High (135%), Presenter Low (45%) -->
-                    <div class="flex flex-wrap items-center gap-3 text-[10px]">
-                        <div class="flex items-center gap-1.5">
-                            <span class="text-blue-300 font-bold">🎬 صدای ویدیو:</span>
-                            <input type="range" min="0" max="200" value="135" oninput="setVolumeBalance('media', this.value)" class="w-20 h-1.5 accent-blue-500 cursor-pointer">
-                            <span id="vol-media-lbl" class="font-mono text-blue-300 w-8">135%</span>
+                    <!-- Presenter Audio/Video Lip-Sync Control Row -->
+                    <div class="flex flex-wrap items-center justify-between gap-2 pt-1.5 border-t border-slate-800/80 text-[10px]">
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            <span class="text-amber-300 font-bold">⏱️ سینک صدا و تصویر مجری (تأخیر صدا):</span>
+                            <button type="button" onclick="nudgeCam1AudioDelay(-20)" class="px-1.5 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 font-mono">-20ms</button>
+                            <input id="cam1-sync-slider" type="range" min="0" max="400" step="10" value="0" oninput="setCam1AudioDelayMs(this.value)" class="w-28 sm:w-36 h-1.5 accent-amber-400 cursor-pointer">
+                            <button type="button" onclick="nudgeCam1AudioDelay(20)" class="px-1.5 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 font-mono">+20ms</button>
+                            <span id="cam1-sync-lbl" class="font-mono text-amber-300 font-bold w-16">0ms (مستقیم)</span>
+                            <button type="button" onclick="setCam1AudioDelayMs(0)" class="px-1.5 py-0.5 rounded bg-slate-900 border border-slate-700 text-slate-400 hover:text-white text-[9px]">ریست 0ms</button>
                         </div>
-                        <div class="flex items-center gap-1.5">
-                            <span class="text-emerald-300 font-bold">🎙️ صدای مجری:</span>
-                            <input type="range" min="0" max="150" value="45" oninput="setVolumeBalance('cam1', this.value)" class="w-20 h-1.5 accent-emerald-500 cursor-pointer">
-                            <span id="vol-cam1-lbl" class="font-mono text-emerald-300 w-8">45%</span>
-                        </div>
+                        <span class="text-[10px] text-emerald-400 font-mono">🎙️ صدای مستقیم سخت‌افزاری (بدون خش‌خش)</span>
                     </div>
-
-                    <span id="pgm-playback-status" class="text-[11px] font-mono text-emerald-400">▶ LIVE • دوربین زنده فعال است</span>
                 </div>
             </div>
         </div>
@@ -455,24 +483,59 @@
                 </div>
 
                 <div class="bg-slate-950/80 border border-slate-800/80 rounded-xl px-3 py-2 text-[11px] text-slate-400 leading-relaxed">
-                    💡 در حالت‌های <strong class="text-white">MEDIA</strong>، <strong class="text-white">PiP</strong> و <strong class="text-white">PiP +25%</strong> می‌توانید کادر مربع دوربین را با لمس روی مانیتور جابه‌جا کنید.
+                    💡 اگر صدای مجری کمی جلوتر از لب‌خوانی بود، اسلایدر <strong class="text-amber-300">تأخیر صدا</strong> را به سمت ۱۵۰ تا ۲۲۰ms ببرید؛ اگر صدا عقب بود، به سمت ۶۰ تا ۰ms کاهش دهید.
                 </div>
             </div>
 
-            <!-- Right Column: Remote PTZ + Rotation & Media Player (7 cols) -->
+            <!-- Right Column: Remote Xiaomi Lens/Color & Media Player (7 cols) -->
             <div class="lg:col-span-7 bg-studio-900 border border-slate-800 rounded-xl flex flex-col overflow-hidden">
 
-                <!-- 2 Clean Tabs: Lens/Rotation & Media -->
-                <div class="grid grid-cols-2 bg-slate-950 border-b border-slate-800 text-xs font-bold">
-                    <button onclick="switchDirectorTab('ptz')" id="tab-btn-ptz" class="py-2.5 text-emerald-400 border-b-2 border-emerald-500 bg-slate-900/60">📡 کنترل لنز و چرخش دوربین ۱</button>
-                    <button onclick="switchDirectorTab('media')" id="tab-btn-media" class="py-2.5 text-slate-400 hover:text-white">🎬 پخش فیلم و عکس (Media)</button>
+                <!-- 3 Clean Tabs: Lens/Tele, Color Calibration, Media -->
+                <div class="grid grid-cols-3 bg-slate-950 border-b border-slate-800 text-[11px] font-bold">
+                    <button onclick="switchDirectorTab('ptz')" id="tab-btn-ptz" class="py-2.5 text-purple-300 border-b-2 border-purple-500 bg-slate-900/60">🔭 لنز تله و چرخش</button>
+                    <button onclick="switchDirectorTab('color')" id="tab-btn-color" class="py-2.5 text-slate-400 hover:text-white">🎨 تنظیم رنگ شیائومی</button>
+                    <button onclick="switchDirectorTab('media')" id="tab-btn-media" class="py-2.5 text-slate-400 hover:text-white">🎬 پخش فیلم و عکس</button>
                 </div>
 
-                <!-- TAB 1: Remote Camera Lens, 270° Default Orientation & Hardware Zoom -->
+                <!-- TAB 1: Remote Xiaomi Telephoto, Lens Selector, 270° Rotation & Sensor Zoom -->
                 <div id="tab-content-ptz" class="p-3 space-y-2.5 flex-1 flex flex-col justify-between">
                     <div class="space-y-2.5">
+                        <!-- Xiaomi Telephoto & Physical Lens Switcher -->
+                        <div class="bg-slate-950 p-2.5 rounded-lg border border-purple-500/40 space-y-2">
+                            <div class="flex items-center justify-between text-xs">
+                                <span class="text-purple-300 font-bold">🔭 سوییچ لنز فیزیکی شیائومی (بدون افت کیفیت):</span>
+                                <span id="remote-zoom-label" class="font-mono text-emerald-400">1.0x</span>
+                            </div>
+
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+                                <button type="button" id="dir-btn-ultra" onclick="sendRemoteLensRole('ultrawide')" class="py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-bold text-cyan-300 border border-cyan-500/30">📐 اولتراواید</button>
+                                <button type="button" id="dir-btn-wide" onclick="sendRemoteLensRole('wide')" class="py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-600 text-[11px] font-bold text-white border border-emerald-400">📷 اصلی (1x)</button>
+                                <button type="button" id="dir-btn-tele" onclick="sendRemoteTelephoto()" class="py-1.5 rounded-lg bg-purple-700 hover:bg-purple-600 text-[11px] font-black text-white border border-purple-400 shadow">🔭 حالت تله (Tele)</button>
+                                <button type="button" onclick="sendRemoteCommand({type:'nextBackLens'})" class="py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-bold text-amber-300 border border-amber-500/30">🔄 تست لنز بعدی</button>
+                            </div>
+
+                            <!-- Direct Physical Lens List + Pin as Telephoto -->
+                            <div class="flex gap-1.5 items-center">
+                                <select id="remote-lens-select" onchange="sendRemoteCommand({type:'setLens', deviceId: this.value})" class="flex-1 bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-white outline-none">
+                                    <option value="">پس از اتصال لیست لنزهای شیائومی نمایش داده می‌شود</option>
+                                </select>
+                                <button type="button" onclick="sendRemoteCommand({type:'pinTele'})" class="shrink-0 bg-purple-950 hover:bg-purple-900 text-purple-200 border border-purple-500/50 text-[10px] font-bold px-2.5 py-1.5 rounded-lg" title="لنز فعلی را به‌عنوان لنز تله ذخیره کن">
+                                    📌 ثبت تله
+                                </button>
+                            </div>
+
+                            <!-- Hardware Zoom Slider on Current Lens -->
+                            <div class="space-y-1">
+                                <div class="flex items-center justify-between text-[10px] text-slate-400">
+                                    <span>زوم سخت‌افزاری روی لنز فعلی (روی لنز تله بدون برگشت به لنز اصلی):</span>
+                                    <button type="button" onclick="sendRemoteZoom(1.0)" class="text-emerald-400 hover:underline font-mono">ریست 1.0x</button>
+                                </div>
+                                <input id="remote-zoom-slider" type="range" min="1" max="8" step="0.1" value="1" oninput="sendRemoteZoom(this.value)" class="w-full accent-purple-500 cursor-pointer">
+                            </div>
+                        </div>
+
                         <!-- Orientation Controls (Default 270°) -->
-                        <div class="bg-slate-950 p-2.5 rounded-lg border border-amber-500/40 space-y-1.5">
+                        <div class="bg-slate-950 p-2.5 rounded-lg border border-amber-500/30 space-y-1.5">
                             <div class="flex items-center justify-between text-xs">
                                 <span class="text-amber-300 font-bold">📐 زاویه چرخش تصویر دوربین ۱ (پیش‌فرض ۲۷۰ درجه):</span>
                                 <button onclick="toggleCam1Mirror()" id="btn-cam1-mirror" class="text-[10px] bg-slate-800 px-2 py-0.5 rounded text-slate-300">↔️ قرینه: خاموش</button>
@@ -483,29 +546,6 @@
                                 <button onclick="setCam1Rotation(180)" id="rot-btn-180" class="py-1.5 rounded bg-slate-800 text-slate-300 font-mono font-bold text-xs">180° وارونه</button>
                                 <button onclick="setCam1Rotation(270)" id="rot-btn-270" class="py-1.5 rounded bg-amber-500 text-black font-mono font-bold text-xs">270° چپ</button>
                             </div>
-                        </div>
-
-                        <!-- Remote Lens Selector -->
-                        <div>
-                            <label class="text-[10px] text-slate-400 block mb-1">لنز فیزیکی گوشی دوربین ۱ (کیفیت ثابت 720p HD):</label>
-                            <select id="remote-lens-select" onchange="sendRemoteCommand({type:'setLens', deviceId: this.value})" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-white outline-none">
-                                <option value="">پس از اتصال لیست می‌شود</option>
-                            </select>
-                        </div>
-
-                        <!-- Remote Optical Lens Switcher & Hardware Zoom -->
-                        <div class="bg-slate-950 p-2.5 rounded-lg border border-slate-800 space-y-1.5">
-                            <div class="flex items-center justify-between text-xs">
-                                <span class="text-slate-200 font-bold">🔭 سوییچ لنز اپتیکال و زوم سخت‌افزاری:</span>
-                                <span id="remote-zoom-label" class="font-mono text-emerald-400">1.0x</span>
-                            </div>
-                            <div class="grid grid-cols-4 gap-1">
-                                <button type="button" onclick="sendRemoteOpticalStep(0.6)" class="py-1 rounded bg-slate-800 hover:bg-slate-700 text-[10px] font-mono text-cyan-300 border border-cyan-500/30">0.6x اولترا</button>
-                                <button type="button" onclick="sendRemoteOpticalStep(1.0)" class="py-1 rounded bg-emerald-700 hover:bg-emerald-600 text-[10px] font-mono text-white font-bold">1.0x اصلی</button>
-                                <button type="button" onclick="sendRemoteOpticalStep(2.0)" class="py-1 rounded bg-slate-800 hover:bg-slate-700 text-[10px] font-mono text-amber-300 border border-amber-500/30">2.0x زوم</button>
-                                <button type="button" onclick="sendRemoteOpticalStep(3.0)" class="py-1 rounded bg-slate-800 hover:bg-slate-700 text-[10px] font-mono text-purple-300 border border-purple-500/30">3.0x تله</button>
-                            </div>
-                            <input id="remote-zoom-slider" type="range" min="1" max="8" step="0.1" value="1" oninput="sendRemoteZoom(this.value)" class="w-full accent-emerald-500 cursor-pointer">
                         </div>
 
                         <!-- Flip, Refocus, Torch & Intercom -->
@@ -530,7 +570,57 @@
                     </div>
                 </div>
 
-                <!-- TAB 2: Media Player (B-Roll) -->
+                <!-- TAB 2: Xiaomi Color Calibration & Exposure -->
+                <div id="tab-content-color" class="hidden p-3 space-y-3 flex-1 flex flex-col justify-between">
+                    <div class="space-y-3">
+                        <div class="bg-slate-950 p-2.5 rounded-lg border border-emerald-500/30 space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold text-emerald-300">🎨 پروفایل‌های آماده اصلاح رنگ شیائومی:</span>
+                                <button type="button" onclick="applyColorPreset(1)" class="text-[10px] text-slate-400 hover:text-white">بازگشت به پیشنهادی</button>
+                            </div>
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+                                <button type="button" id="color-preset-0" onclick="applyColorPreset(0)" class="py-1.5 rounded-lg bg-slate-800 text-slate-300 text-[11px] font-bold border border-slate-700">خام (Raw)</button>
+                                <button type="button" id="color-preset-1" onclick="applyColorPreset(1)" class="py-1.5 rounded-lg bg-emerald-600 text-white text-[11px] font-bold border border-emerald-400">شیائومی زنده</button>
+                                <button type="button" id="color-preset-2" onclick="applyColorPreset(2)" class="py-1.5 rounded-lg bg-slate-800 text-slate-300 text-[11px] font-bold border border-slate-700">استودیو گرم</button>
+                                <button type="button" id="color-preset-3" onclick="applyColorPreset(3)" class="py-1.5 rounded-lg bg-slate-800 text-slate-300 text-[11px] font-bold border border-slate-700">سینمایی پررنگ</button>
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-950 p-3 rounded-lg border border-slate-800 space-y-2.5 text-xs">
+                            <div class="flex items-center gap-2">
+                                <span class="w-24 text-slate-300">🌈 اشباع رنگ:</span>
+                                <input id="ctrl-color-sat" type="range" min="0.7" max="1.8" step="0.02" value="1.28" oninput="updateCustomColorControl()" class="flex-1 accent-emerald-500 cursor-pointer">
+                                <span id="val-color-sat" class="font-mono text-emerald-300 w-10 text-left">1.28</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="w-24 text-slate-300">🌗 کنتراست:</span>
+                                <input id="ctrl-color-con" type="range" min="0.8" max="1.5" step="0.02" value="1.12" oninput="updateCustomColorControl()" class="flex-1 accent-emerald-500 cursor-pointer">
+                                <span id="val-color-con" class="font-mono text-emerald-300 w-10 text-left">1.12</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="w-24 text-slate-300">☀️ روشنایی:</span>
+                                <input id="ctrl-color-bri" type="range" min="0.8" max="1.3" step="0.02" value="1.02" oninput="updateCustomColorControl()" class="flex-1 accent-emerald-500 cursor-pointer">
+                                <span id="val-color-bri" class="font-mono text-emerald-300 w-10 text-left">1.02</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="w-24 text-slate-300">🔥 گرمای رنگ:</span>
+                                <input id="ctrl-color-warm" type="range" min="0" max="0.25" step="0.01" value="0.00" oninput="updateCustomColorControl()" class="flex-1 accent-amber-400 cursor-pointer">
+                                <span id="val-color-warm" class="font-mono text-amber-300 w-10 text-left">0.00</span>
+                            </div>
+                            <div class="flex items-center gap-2 pt-1.5 border-t border-slate-800">
+                                <span class="w-24 text-amber-300 font-bold">📷 اکسپوژر لنز:</span>
+                                <input id="ctrl-hw-ev" type="range" min="-2" max="2" step="0.2" value="-0.2" oninput="sendRemoteExposure(this.value)" class="flex-1 accent-amber-500 cursor-pointer">
+                                <span id="val-hw-ev" class="font-mono text-amber-300 w-10 text-left">-0.2</span>
+                            </div>
+                        </div>
+
+                        <div class="text-[11px] text-slate-400 leading-relaxed bg-slate-950/70 border border-slate-800 rounded-lg px-2.5 py-2">
+                            💡 دوربین شیائومی در مرورگر کروم رنگ‌ها را کمی بی‌روح و سرد نشان می‌دهد؛ تنظیمات بالا مستقیماً روی تصویر خروجی PGM و فایل ضبط‌شده MP4 اعمال می‌شوند.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 3: Media Player (B-Roll) -->
                 <div id="tab-content-media" class="hidden p-3 space-y-3 flex-1 flex flex-col justify-between">
                     <div class="space-y-2">
                         <div class="flex items-center justify-between">
@@ -595,11 +685,14 @@
         <img id="hidden-media-img" alt="" style="width:auto;height:auto">
     </div>
 
-    <!-- ================= APPLICATION LOGIC (v6.4m Multi-Broker Fallback & Default PIN 0000) ================= -->
+    <!-- ================= APPLICATION LOGIC (v6.5 Xiaomi Telephoto, Color Calibration & A/V Lip-Sync) ================= -->
     <script>
+        const APP_VERSION = '6.6';
         const DEFAULT_PIN = '0000';
+        const STORAGE_PINNED_TELE_KEY = 'prism_v65_pinned_tele_id';
+        const STORAGE_SYNC_DELAY_KEY = 'prism_v66_cam1_sync_ms';
 
-        // Multi-Broker MQTT Fallback List (automatically switches if EMQX is down or blocked)
+        // Multi-Broker MQTT Fallback List
         const MQTT_BROKERS = [
             { name: 'EMQX', url: 'wss://broker.emqx.io:8084/mqtt' },
             { name: 'HiveMQ', url: 'wss://broker.hivemq.com:8884/mqtt' },
@@ -616,8 +709,23 @@
             rtcpMuxPolicy: 'require'
         };
 
+        const COLOR_PRESETS = [
+            { id: 0, name: 'خام (Raw)', sat: 1.00, con: 1.00, bri: 1.00, warm: 0.00, ev: 0.0 },
+            { id: 1, name: 'شیائومی زنده', sat: 1.30, con: 1.10, bri: 1.02, warm: 0.00, ev: -0.2 },
+            { id: 2, name: 'استودیو گرم', sat: 1.22, con: 1.10, bri: 1.03, warm: 0.11, ev: -0.2 },
+            { id: 3, name: 'سینمایی پررنگ', sat: 1.46, con: 1.18, bri: 1.03, warm: 0.04, ev: -0.4 }
+        ];
+
+        function safeStorageGet(key, fallback = '') {
+            try { return localStorage.getItem(key) ?? fallback; } catch (e) { return fallback; }
+        }
+
+        function safeStorageSet(key, val) {
+            try { localStorage.setItem(key, String(val)); } catch (e) {}
+        }
+
         const state = {
-            appVersion: 6.3,
+            appVersion: APP_VERSION,
             role: 'launcher',
             pinCode: DEFAULT_PIN,
             mqttClient: null,
@@ -634,14 +742,13 @@
             webrtcDisconnectedSince: 0,
             lastRecoveryAt: 0,
             lastOfferAt: 0,
-            liveEdgeTimer: null,
 
             // WakeLock & Keep-Awake
             wakeLockSentinel: null,
             keepAwakeAudioCtx: null,
             keepAwakeTimer: null,
 
-            // Camera 1 Hardware & Audio (Locked to 720p HD)
+            // Camera 1 Hardware & Audio (Locked to 720p HD, Xiaomi Camera2 Aware)
             localCamStream: null,
             rawVideoTrack: null,
             rawAudioTrack: null,
@@ -649,12 +756,20 @@
             availableAudioInputs: [],
             availableLenses: [],
             currentDeviceId: '',
+            currentLensRole: 'wide',
+            pinnedTeleDeviceId: safeStorageGet(STORAGE_PINNED_TELE_KEY, ''),
             currentFacingMode: 'environment',
             currentResHeight: 720,
             currentZoom: 1.0,
+            zoomMin: 1.0,
+            zoomMax: 8.0,
             zoomPending: false,
             torchOn: false,
-            colorBoostLevel: 1,
+            hwExposureEv: -0.2,
+
+            // Xiaomi Color Engine (Default = Preset 1: Xiaomi Vivid)
+            colorPresetIndex: 1,
+            colorConfig: { sat: 1.30, con: 1.10, bri: 1.02, warm: 0.00 },
 
             // Orientation & Framing (Default 270 degrees)
             cam1Rotation: 270,
@@ -663,6 +778,8 @@
 
             // Director Mixer State
             remoteCam1Stream: null,
+            remoteActiveLensRole: 'wide',
+            remoteActiveLensLabel: '',
             pgmSource: 'cam1',
 
             // Media Player & Playlist
@@ -675,18 +792,21 @@
             imageAdvanceTimer: null,
             reactionOverlay: { x: 0.025, y: 0.66, size: 0.20 },
 
-            // WebAudio Mixer & MP4 Recording
+            // WebAudio Mixer (48kHz + Precision Lip-Sync DelayNode) & MP4 Recording
             audioCtx: null,
             destNode: null,
             gains: { cam1: 0.45, media: 1.35 },
+            cam1AudioDelayMs: Math.max(0, Math.min(400, Number(safeStorageGet(STORAGE_SYNC_DELAY_KEY, '0')) || 0)),
+            cam1MonitorEnabled: false,
             sourceNodes: {},
             gainNodes: {},
+            cam1DelayNode: null,
+            cam1MonitorGainNode: null,
             mediaRecorder: null,
             recordedChunks: [],
             isRecording: false,
             activeRecMime: '',
             persistentCanvasStream: null,
-            persistentCanvasSize: '',
             recordingTimer: null,
             recordingStartAt: 0,
             lastRecordedBlobUrl: null,
@@ -775,6 +895,15 @@
             requestScreenWakeLock();
         }
 
+        function showCamInfoToast(msg, durationMs = 3200) {
+            const el = document.getElementById('cam-info-toast');
+            if (!el) return;
+            el.textContent = msg;
+            el.classList.remove('hidden');
+            clearTimeout(state._camToastTimer);
+            state._camToastTimer = setTimeout(() => el.classList.add('hidden'), durationMs);
+        }
+
         // ============================================================================
         // 2. DOWNLOAD STANDALONE HTML FILE
         // ============================================================================
@@ -784,7 +913,7 @@
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = 'prism_livedeck_v6.4m_xiaomi_cam_fix.html';
+            a.download = 'index.html';
             document.body.appendChild(a);
             a.click();
             document.body.removeChild(a);
@@ -816,8 +945,7 @@
         }
 
         function cycleCam1Rotation() {
-            const next = (state.cam1Rotation + 90) % 360;
-            setCam1Rotation(next);
+            setCam1Rotation((state.cam1Rotation + 90) % 360);
         }
 
         function rotateCameraFeedFromNode() {
@@ -835,7 +963,7 @@
         }
 
         // ============================================================================
-        // 4. HOTSPOT DIRECT P2P UNLOCK & SAFE 720p SDP BOOST
+        // 4. HOTSPOT DIRECT P2P UNLOCK & SAFE 720p VIDEO-ONLY SDP BOOST
         // ============================================================================
         async function unlockHotspotLocalIpCandidates() {
             if (!navigator.mediaDevices?.getUserMedia) return;
@@ -845,24 +973,34 @@
             } catch (e) {}
         }
 
-        // Fixed: Only applies bitrate hints to the VIDEO m-line section (never touches audio/RTX fmtp!)
+        // Fixed v6.5: Strictly modifies ONLY video codec fmtp lines inside m=video (never corrupts Opus audio or RTX!)
         function boostSdpForHotspot720p(sdpStr) {
             if (!sdpStr) return sdpStr;
-            let lines = sdpStr.split('\r\n');
-            let out = [];
+            const lines = sdpStr.split('\r\n');
+            const out = [];
+            let inVideoSection = false;
             for (let i = 0; i < lines.length; i++) {
-                out.push(lines[i]);
-                if (lines[i].startsWith('m=video')) {
-                    out.push('b=AS:4500');
-                    out.push('b=TIAS:4500000');
-                } else if (lines[i].startsWith('a=fmtp:') && !lines[i].includes('x-google-start-bitrate')) {
-                    out[out.length - 1] = lines[i] + ';x-google-min-bitrate=2800;x-google-start-bitrate=3800;x-google-max-bitrate=4800';
+                const line = lines[i];
+                if (line.startsWith('m=')) {
+                    inVideoSection = line.startsWith('m=video');
+                }
+                out.push(line);
+                if (inVideoSection && line.startsWith('m=video')) {
+                    out.push('b=AS:5200');
+                    out.push('b=TIAS:5200000');
+                } else if (
+                    inVideoSection &&
+                    line.startsWith('a=fmtp:') &&
+                    !line.includes('apt=') &&
+                    !line.includes('x-google-start-bitrate')
+                ) {
+                    out[out.length - 1] = line + ';x-google-min-bitrate=3000;x-google-start-bitrate=4200;x-google-max-bitrate=5200';
                 }
             }
             return out.join('\r\n');
         }
 
-        async function enforceLowLatencyWebRTC(pc) {
+        async function enforceHighQualityWebRTC(pc) {
             if (!pc) return;
             for (const sender of pc.getSenders()) {
                 if (!sender.track) continue;
@@ -872,7 +1010,7 @@
                         if ('contentHint' in sender.track) sender.track.contentHint = 'detail';
                         const params = sender.getParameters() || {};
                         if (!params.encodings || !params.encodings.length) params.encodings = [{}];
-                        params.encodings[0].maxBitrate = 4500000;
+                        params.encodings[0].maxBitrate = 5200000;
                         params.encodings[0].maxFramerate = 30;
                         params.encodings[0].scaleResolutionDownBy = 1.0;
                         params.degradationPreference = 'maintain-resolution';
@@ -890,35 +1028,13 @@
             }
         }
 
+        // v6.6: Keep WebRTC native RTCP lip-sync untouched (no forced playoutDelayHint that fights Android audio buffer)
         function configureReceiverPlayout(pc) {
-            if (!pc || !pc.getReceivers) return;
-            try {
-                pc.getReceivers().forEach(receiver => {
-                    if (receiver.track && (receiver.track.kind === 'audio' || receiver.track.kind === 'video')) {
-                        if ('playoutDelayHint' in receiver) receiver.playoutDelayHint = 0;
-                        if ('jitterBufferTarget' in receiver) receiver.jitterBufferTarget = 0;
-                    }
-                });
-            } catch (e) {}
-        }
-
-        function startLiveEdgeCatchup(videoEl) {
-            if (state.liveEdgeTimer) clearInterval(state.liveEdgeTimer);
-            state.liveEdgeTimer = setInterval(() => {
-                if (!videoEl || !videoEl.srcObject || videoEl.paused) return;
-                try {
-                    if (videoEl.buffered && videoEl.buffered.length > 0) {
-                        const end = videoEl.buffered.end(videoEl.buffered.length - 1);
-                        if (end - videoEl.currentTime > 0.12) {
-                            videoEl.currentTime = end - 0.01;
-                        }
-                    }
-                } catch (e) {}
-            }, 1000);
+            return;
         }
 
         // ============================================================================
-        // 5. CAMERA 1 AUDIO INPUTS & PHYSICAL LENSES
+        // 5. CAMERA 1 AUDIO INPUTS & XIAOMI CAMERA2 PHYSICAL LENS ENGINE
         // ============================================================================
         async function refreshAudioInputs() {
             const select = document.getElementById('cam-audio-input-select');
@@ -963,39 +1079,86 @@
             } catch (e) {}
         }
 
-        function classifyLensRole(labelStr, index, total, backIndex = 0, backTotal = 1) {
-            const l = (labelStr || '').toLowerCase();
-            if (l.includes('front') || l.includes('user') || l.includes('selfie') || l.includes('سلفی')) return 'front';
-            if (l.includes('macro') || l.includes('depth') || l.includes('tof') || l.includes('bokeh')) return 'macro';
-            if (l.includes('ultra') || l.includes('0.5') || l.includes('0.6') || l.includes('wide angle')) return 'ultrawide';
-            if (l.includes('tele') || l.includes('zoom') || l.includes('periscope') || l.includes('portrait') || l.includes('2x') || l.includes('3x') || l.includes('5x')) return 'tele';
-            // Xiaomi Camera2 typically exposes: back[0]=Main Wide, back[1]=Ultrawide, back[2]=Telephoto
-            if (backTotal >= 3 && backIndex === 1) return 'ultrawide';
-            if (backTotal >= 3 && backIndex === 2) return 'tele';
-            if (backTotal === 2 && backIndex === 1) return 'tele';
-            return 'wide';
+        function parseCamera2NumericId(label) {
+            const m = String(label || '').match(/camera2\s*(\d+)/i);
+            return m ? parseInt(m[1], 10) : 999;
+        }
+
+        function isFrontCameraLabel(label) {
+            const l = (label || '').toLowerCase();
+            return l.includes('front') || l.includes('user') || l.includes('selfie') || l.includes('سلفی');
         }
 
         async function enumeratePhysicalLenses() {
             try {
                 const devices = await navigator.mediaDevices.enumerateDevices();
                 const videoDevices = devices.filter(d => d.kind === 'videoinput');
-                const backDevices = videoDevices.filter(d => {
-                    const l = (d.label || '').toLowerCase();
-                    return !(l.includes('front') || l.includes('user') || l.includes('selfie') || l.includes('سلفی'));
-                });
-                state.availableLenses = videoDevices.map((d, idx) => {
-                    const rawLabel = d.label || `لنز دوربین ${idx + 1}`;
-                    const backIdx = backDevices.findIndex(b => b.deviceId === d.deviceId);
-                    const role = classifyLensRole(rawLabel, idx, videoDevices.length, backIdx, backDevices.length);
-                    const roleBadge = role === 'tele' ? '🔭 تله' : (role === 'ultrawide' ? '📐 اولتراواید' : (role === 'macro' ? '🔍 ماکرو' : (role === 'front' ? '🤳 سلفی' : '📷 اصلی')));
+
+                // Separate back and front cameras, sorting back cameras by Camera2 numeric index (Xiaomi standard: 0=main, 2/3/4=aux)
+                const rawBack = videoDevices
+                    .filter(d => !isFrontCameraLabel(d.label))
+                    .sort((a, b) => parseCamera2NumericId(a.label) - parseCamera2NumericId(b.label));
+                const rawFront = videoDevices
+                    .filter(d => isFrontCameraLabel(d.label))
+                    .sort((a, b) => parseCamera2NumericId(a.label) - parseCamera2NumericId(b.label));
+
+                const mappedBack = rawBack.map((d, backIdx) => {
+                    const rawLabel = d.label || `Back Camera #${backIdx + 1}`;
+                    const l = rawLabel.toLowerCase();
+                    const cam2Id = parseCamera2NumericId(rawLabel);
+
+                    let role = 'wide';
+                    if (state.pinnedTeleDeviceId && d.deviceId === state.pinnedTeleDeviceId) {
+                        role = 'tele';
+                    } else if (l.includes('tele') || l.includes('zoom') || l.includes('periscope') || l.includes('portrait') || l.includes('2x') || l.includes('3x') || l.includes('5x')) {
+                        role = 'tele';
+                    } else if (l.includes('ultra') || l.includes('0.5') || l.includes('0.6') || l.includes('wide angle')) {
+                        role = 'ultrawide';
+                    } else if (backIdx === 0) {
+                        role = 'wide';
+                    } else if (backIdx === 1) {
+                        // On Xiaomi Camera2 with 2+ back cameras, index 1 (often camera2 2) is usually Tele or Ultrawide
+                        role = rawBack.length === 2 ? 'tele' : 'ultrawide';
+                    } else if (backIdx === 2) {
+                        role = 'tele';
+                    } else {
+                        role = 'aux';
+                    }
+
+                    const pinnedStar = (state.pinnedTeleDeviceId && d.deviceId === state.pinnedTeleDeviceId) ? '★ ' : '';
+                    const roleBadge = role === 'tele' ? `${pinnedStar}🔭 تله` :
+                                      role === 'ultrawide' ? '📐 اولترا' :
+                                      role === 'aux' ? '🔍 کمکی' : '📷 اصلی';
+                    const idTag = cam2Id < 999 ? `ID:${cam2Id}` : `#${backIdx + 1}`;
+
                     return {
                         deviceId: d.deviceId,
-                        label: `${roleBadge} • ${rawLabel}`,
+                        label: `${roleBadge} (${idTag}) • ${rawLabel}`,
                         rawLabel,
+                        cam2Id,
                         role
                     };
                 });
+
+                // Guarantee at least one back camera is tagged 'tele' if >= 2 back lenses exist and none was tagged
+                if (mappedBack.length >= 2 && !mappedBack.some(x => x.role === 'tele')) {
+                    const candidate = mappedBack[mappedBack.length - 1];
+                    candidate.role = 'tele';
+                    candidate.label = `🔭 تله (ID:${candidate.cam2Id < 999 ? candidate.cam2Id : mappedBack.length}) • ${candidate.rawLabel}`;
+                }
+
+                const mappedFront = rawFront.map((d, idx) => ({
+                    deviceId: d.deviceId,
+                    label: `🤳 سلفی • ${d.label || `Front ${idx + 1}`}`,
+                    rawLabel: d.label || `Front ${idx + 1}`,
+                    cam2Id: parseCamera2NumericId(d.label),
+                    role: 'front'
+                }));
+
+                state.availableLenses = [...mappedBack, ...mappedFront];
+
+                const activeLens = state.availableLenses.find(l => l.deviceId === state.currentDeviceId);
+                if (activeLens) state.currentLensRole = activeLens.role;
 
                 const selectEl = document.getElementById('cam-lens-select');
                 if (selectEl && state.availableLenses.length > 0) {
@@ -1003,120 +1166,277 @@
                         `<option value="${l.deviceId}" ${l.deviceId === state.currentDeviceId ? 'selected' : ''}>${l.label}</option>`
                     ).join('');
                 }
-                publishMqttSignal('lenses', { lenses: state.availableLenses, current: state.currentDeviceId });
+
+                updateCameraLensUI();
+                publishMqttSignal('lenses', {
+                    lenses: state.availableLenses,
+                    current: state.currentDeviceId,
+                    currentRole: state.currentLensRole,
+                    currentLabel: activeLens ? activeLens.label : '',
+                    zoom: state.currentZoom,
+                    zoomMin: state.zoomMin,
+                    zoomMax: state.zoomMax,
+                    backCount: mappedBack.length
+                });
             } catch (e) {}
         }
 
-        async function switchOpticalStep(targetFactor) {
-            const factor = Number(targetFactor) || 1.0;
-            const backLenses = (state.availableLenses || []).filter(l => l.role !== 'front' && l.role !== 'macro');
-            let targetLens = null;
+        function updateCameraLensUI() {
+            const activeLens = state.availableLenses.find(l => l.deviceId === state.currentDeviceId);
+            const isTele = state.currentLensRole === 'tele';
+            const isUltra = state.currentLensRole === 'ultrawide';
+            const isWide = state.currentLensRole === 'wide';
 
-            if (factor < 1.0) {
-                targetLens = backLenses.find(l => l.role === 'ultrawide') || backLenses[1] || backLenses[0];
-            } else if (factor >= 2.0) {
-                targetLens = backLenses.find(l => l.role === 'tele') || null;
-            } else {
-                targetLens = backLenses.find(l => l.role === 'wide') || backLenses[0];
+            const ind = document.getElementById('cam-lens-indicator');
+            if (ind) {
+                const roleTxt = isTele ? '🔭 تله فعال' : (isUltra ? '📐 اولتراواید' : (state.currentLensRole === 'front' ? '🤳 سلفی' : '📷 لنز اصلی'));
+                const idTxt = activeLens && activeLens.cam2Id < 999 ? ` [Cam2 #${activeLens.cam2Id}]` : '';
+                ind.innerText = `${roleTxt}${idTxt}`;
+                ind.className = isTele ? 'text-purple-300 font-black' : 'text-cyan-300 font-bold';
             }
 
-            if (targetLens && targetLens.deviceId && targetLens.deviceId !== state.currentDeviceId && backLenses.length > 1) {
-                state.currentDeviceId = targetLens.deviceId;
-                const sel = document.getElementById('cam-lens-select');
-                if (sel) sel.value = targetLens.deviceId;
-                // On a dedicated Telephoto lens, 2x is native 1.0x optical and 3x is 1.5x
-                const sensorZoom = (targetLens.role === 'tele' && factor >= 2.0) ? Math.max(1.0, factor / 2.0) : Math.max(1.0, factor);
-                await startHardwareCamera({ deviceId: targetLens.deviceId });
-                await applyLocalCameraZoom(sensorZoom);
-                const zSlider = document.getElementById('cam-zoom-slider');
-                if (zSlider) zSlider.value = sensorZoom;
-                const zVal = document.getElementById('cam-zoom-val');
-                if (zVal) zVal.innerText = sensorZoom.toFixed(1) + 'x';
-                const ind = document.getElementById('cam-zoom-indicator');
-                if (ind) ind.innerText = `LENS: ${targetLens.role.toUpperCase()} (${factor}x)`;
+            const btnUltra = document.getElementById('cam-btn-ultra');
+            const btnWide = document.getElementById('cam-btn-wide');
+            const btnTele = document.getElementById('cam-btn-tele');
+            if (btnUltra) btnUltra.className = isUltra
+                ? 'px-2 py-0.5 rounded bg-cyan-600 text-[10px] font-black text-white border border-cyan-300'
+                : 'px-2 py-0.5 rounded bg-slate-800 text-[10px] font-bold text-cyan-300 border border-cyan-500/30';
+            if (btnWide) btnWide.className = isWide
+                ? 'px-2 py-0.5 rounded bg-emerald-600 text-[10px] font-black text-white border border-emerald-300'
+                : 'px-2 py-0.5 rounded bg-slate-800 text-[10px] font-bold text-emerald-300 border border-emerald-500/30';
+            if (btnTele) btnTele.className = isTele
+                ? 'px-2.5 py-0.5 rounded bg-purple-600 text-[10px] font-black text-white border-2 border-white shadow-lg shadow-purple-500/40'
+                : 'px-2.5 py-0.5 rounded bg-purple-900/70 hover:bg-purple-700 text-[10px] font-bold text-purple-200 border border-purple-500/40';
+        }
+
+        async function switchToLensRole(targetRole) {
+            const backLenses = (state.availableLenses || []).filter(l => l.role !== 'front');
+            if (!backLenses.length) {
+                showCamInfoToast('لنز عقبی شناسایی نشد.');
+                return;
+            }
+            let target = backLenses.find(l => l.role === targetRole);
+            if (!target && targetRole === 'wide') target = backLenses[0];
+            if (!target && targetRole === 'ultrawide') target = backLenses[1] || backLenses[0];
+            if (!target) target = backLenses[0];
+
+            state.currentLensRole = target.role;
+            state.currentDeviceId = target.deviceId;
+            state.currentZoom = 1.0;
+            await startHardwareCamera({ deviceId: target.deviceId, keepAudio: true });
+            await applyLocalCameraZoom(1.0);
+            showCamInfoToast(`لنز فعال شد: ${target.label}`);
+        }
+
+        // Dedicated Telephoto Mode: Switches to physical Telephoto lens at native 1.0x (NO digital crop, NO kickback!)
+        // If Xiaomi model only exposes 1 logical back camera to Chrome, applies hardware optical zoom (2.5x) via Camera2!
+        async function activateTelephotoMode() {
+            const backLenses = (state.availableLenses || []).filter(l => l.role !== 'front');
+            const pinned = state.pinnedTeleDeviceId ? backLenses.find(l => l.deviceId === state.pinnedTeleDeviceId) : null;
+            const teleLens = pinned || backLenses.find(l => l.role === 'tele') || (backLenses.length >= 2 ? backLenses[backLenses.length - 1] : null);
+
+            if (teleLens && backLenses.length >= 2) {
+                state.currentLensRole = 'tele';
+                state.currentDeviceId = teleLens.deviceId;
+                state.currentZoom = 1.0;
+                await startHardwareCamera({ deviceId: teleLens.deviceId, keepAudio: true });
+                await applyLocalCameraZoom(1.0);
+                showCamInfoToast(`🔭 حالت تله فعال شد (زوم اپتیکال خالص): ${teleLens.rawLabel}`, 4000);
             } else {
-                // Single logical camera (Xiaomi Camera2 HAL handles optical tele internally via hardware zoom)
-                scheduleCameraZoom(Math.max(1.0, factor));
+                // Single logical back camera exposed by this Xiaomi model's Camera2 HAL -> use hardware optical zoom
+                const targetOpticalZoom = Math.min(state.zoomMax || 4.0, 2.5);
+                state.currentLensRole = 'tele';
+                scheduleCameraZoom(targetOpticalZoom);
+                updateCameraLensUI();
+                publishMqttSignal('lenses', {
+                    lenses: state.availableLenses,
+                    current: state.currentDeviceId,
+                    currentRole: 'tele',
+                    currentLabel: `🔭 تله سخت‌افزاری (${targetOpticalZoom.toFixed(1)}x)`,
+                    zoom: targetOpticalZoom,
+                    zoomMin: state.zoomMin,
+                    zoomMax: state.zoomMax,
+                    backCount: backLenses.length
+                });
+                showCamInfoToast(`🔭 این مدل شیائومی ۱ لنز منطقی دارد — زوم سخت‌افزاری ${targetOpticalZoom.toFixed(1)}x فعال شد`, 4000);
             }
         }
 
-        function sendRemoteOpticalStep(factor) {
-            const f = Number(factor) || 1.0;
-            const lbl = document.getElementById('remote-zoom-label');
-            if (lbl) lbl.innerText = `${f.toFixed(1)}x`;
-            const sl = document.getElementById('remote-zoom-slider');
-            if (sl) sl.value = Math.max(1, f);
-            sendRemoteCommand({ type: 'opticalStep', value: f });
+        async function cycleNextBackLens() {
+            const backLenses = (state.availableLenses || []).filter(l => l.role !== 'front');
+            if (backLenses.length <= 1) {
+                showCamInfoToast('کروم در این گوشی فقط ۱ لنز عقب را نمایش می‌دهد (از اسلایدر زوم استفاده کنید).', 3500);
+                return;
+            }
+            const curIdx = backLenses.findIndex(l => l.deviceId === state.currentDeviceId);
+            const nextLens = backLenses[(curIdx + 1) % backLenses.length];
+            state.currentDeviceId = nextLens.deviceId;
+            state.currentLensRole = nextLens.role;
+            state.currentZoom = 1.0;
+            await startHardwareCamera({ deviceId: nextLens.deviceId, keepAudio: true });
+            await applyLocalCameraZoom(1.0);
+            showCamInfoToast(`لنز (${((curIdx + 1) % backLenses.length) + 1}/${backLenses.length}): ${nextLens.rawLabel}`, 3500);
+        }
+
+        function pinCurrentLensAsTele() {
+            if (!state.currentDeviceId) return;
+            state.pinnedTeleDeviceId = state.currentDeviceId;
+            state.currentLensRole = 'tele';
+            safeStorageSet(STORAGE_PINNED_TELE_KEY, state.currentDeviceId);
+            enumeratePhysicalLenses();
+            showCamInfoToast('📌 این لنز به‌عنوان «لنز تله اصلی» ذخیره شد!', 3500);
         }
 
         // ============================================================================
-        // 6. COLOR BOOST
+        // 6. XIAOMI COLOR ENGINE & EXPOSURE CALIBRATION
         // ============================================================================
-        function getColorFilterString(level) {
-            if (level === 1) return 'saturate(1.22) contrast(1.06) brightness(1.03) sepia(0.05)';
-            if (level === 2) return 'saturate(1.38) contrast(1.10) brightness(1.04) sepia(0.04)';
-            if (level === 3) return 'saturate(1.55) contrast(1.13) brightness(1.04)';
-            return 'none';
+        function buildColorFilterString(cfg) {
+            if (!cfg) return 'none';
+            const isRaw = Math.abs(cfg.sat - 1) < 0.01 && Math.abs(cfg.con - 1) < 0.01 && Math.abs(cfg.bri - 1) < 0.01 && cfg.warm < 0.005;
+            if (isRaw) return 'none';
+            let f = `saturate(${cfg.sat.toFixed(2)}) contrast(${cfg.con.toFixed(2)}) brightness(${cfg.bri.toFixed(2)})`;
+            if (cfg.warm > 0.005) f += ` sepia(${cfg.warm.toFixed(2)})`;
+            return f;
         }
 
-        function applyColorBoostUI(level) {
-            state.colorBoostLevel = ((Number(level) || 0) % 4 + 4) % 4;
-            const labels = [
-                '🎨 رنگ: خام (عادی)',
-                '🎨 رنگ: شیائومی طبیعی',
-                '🎨 رنگ: زنده استودیویی',
-                '🎨 رنگ: فوق‌زنده'
-            ];
+        function syncColorUI() {
+            const preset = COLOR_PRESETS[state.colorPresetIndex] || COLOR_PRESETS[1];
+            const labelTxt = `🎨 رنگ: ${preset.name}`;
+
             const camBtn = document.getElementById('btn-cam-color-boost');
             if (camBtn) {
-                camBtn.innerText = labels[state.colorBoostLevel];
-                camBtn.className = state.colorBoostLevel === 0
+                camBtn.innerText = labelTxt;
+                camBtn.className = state.colorPresetIndex === 0
                     ? 'px-2 py-1 rounded-lg bg-slate-800 border border-slate-700 text-slate-200 text-[10px] font-bold'
                     : 'px-2 py-1 rounded-lg bg-emerald-600 border border-emerald-400 text-white text-[10px] font-bold';
             }
             const dirBtn = document.getElementById('btn-dir-color-boost');
             if (dirBtn) {
-                dirBtn.innerText = labels[state.colorBoostLevel];
-                dirBtn.className = state.colorBoostLevel === 0
+                dirBtn.innerText = labelTxt;
+                dirBtn.className = state.colorPresetIndex === 0
                     ? 'text-xs bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 px-2.5 py-1.5 rounded-lg font-bold transition'
                     : 'text-xs bg-emerald-600 hover:bg-emerald-500 text-white border border-emerald-400 px-2.5 py-1.5 rounded-lg font-bold transition';
             }
+
+            COLOR_PRESETS.forEach(p => {
+                const btn = document.getElementById(`color-preset-${p.id}`);
+                if (btn) {
+                    btn.className = p.id === state.colorPresetIndex
+                        ? 'py-1.5 rounded-lg bg-emerald-600 text-white text-[11px] font-bold border border-emerald-400'
+                        : 'py-1.5 rounded-lg bg-slate-800 text-slate-300 text-[11px] font-bold border border-slate-700';
+                }
+            });
+
+            const satEl = document.getElementById('ctrl-color-sat');
+            const conEl = document.getElementById('ctrl-color-con');
+            const briEl = document.getElementById('ctrl-color-bri');
+            const warmEl = document.getElementById('ctrl-color-warm');
+            const evEl = document.getElementById('ctrl-hw-ev');
+            if (satEl) satEl.value = state.colorConfig.sat;
+            if (conEl) conEl.value = state.colorConfig.con;
+            if (briEl) briEl.value = state.colorConfig.bri;
+            if (warmEl) warmEl.value = state.colorConfig.warm;
+            if (evEl) evEl.value = state.hwExposureEv;
+
+            const setTxt = (id, v) => { const e = document.getElementById(id); if (e) e.innerText = v; };
+            setTxt('val-color-sat', state.colorConfig.sat.toFixed(2));
+            setTxt('val-color-con', state.colorConfig.con.toFixed(2));
+            setTxt('val-color-bri', state.colorConfig.bri.toFixed(2));
+            setTxt('val-color-warm', state.colorConfig.warm.toFixed(2));
+            setTxt('val-hw-ev', Number(state.hwExposureEv).toFixed(1));
+
             const localVid = document.getElementById('cam-local-video');
             if (localVid) {
-                localVid.style.filter = getColorFilterString(state.colorBoostLevel);
+                localVid.style.filter = buildColorFilterString(state.colorConfig);
             }
         }
 
-        async function applyHardwareSensorSaturation(level) {
-            // Avoid hardware sensor saturation clipping on Xiaomi Camera2 (which causes unnatural tint);
-            // color grading is applied cleanly via calibrated filter on preview & master canvas.
-            return;
+        function applyColorPreset(idx, fromRemote = false) {
+            const safeIdx = ((Number(idx) || 0) % COLOR_PRESETS.length + COLOR_PRESETS.length) % COLOR_PRESETS.length;
+            const p = COLOR_PRESETS[safeIdx];
+            state.colorPresetIndex = safeIdx;
+            state.colorConfig = { sat: p.sat, con: p.con, bri: p.bri, warm: p.warm };
+            state.hwExposureEv = p.ev;
+            syncColorUI();
+
+            if (state.role === 'camera') {
+                applyHardwareColorAndExposure();
+                if (!fromRemote) publishMqttSignal('cam-color', { presetIndex: safeIdx, config: state.colorConfig, ev: state.hwExposureEv });
+            } else if (state.role === 'director' && !fromRemote) {
+                sendRemoteCommand({ type: 'colorPreset', presetIndex: safeIdx, config: state.colorConfig, ev: state.hwExposureEv });
+            }
         }
 
-        function cycleCameraColorBoost() {
-            const next = (state.colorBoostLevel + 1) % 4;
-            applyColorBoostUI(next);
-            publishMqttSignal('cam-color', { level: next });
+        function updateCustomColorControl() {
+            const sat = parseFloat(document.getElementById('ctrl-color-sat')?.value) || 1.0;
+            const con = parseFloat(document.getElementById('ctrl-color-con')?.value) || 1.0;
+            const bri = parseFloat(document.getElementById('ctrl-color-bri')?.value) || 1.0;
+            const warm = parseFloat(document.getElementById('ctrl-color-warm')?.value) || 0.0;
+            state.colorConfig = { sat, con, bri, warm };
+            syncColorUI();
+            sendRemoteCommand({ type: 'colorCustom', config: state.colorConfig }, true);
         }
 
-        function cycleDirectorColorBoost() {
-            const next = (state.colorBoostLevel + 1) % 4;
-            applyColorBoostUI(next);
-            sendRemoteCommand({ type: 'colorBoost', level: next });
+        function sendRemoteExposure(evVal) {
+            state.hwExposureEv = parseFloat(evVal) || 0;
+            const lbl = document.getElementById('val-hw-ev');
+            if (lbl) lbl.innerText = state.hwExposureEv.toFixed(1);
+            sendRemoteCommand({ type: 'setExposure', ev: state.hwExposureEv }, true);
+        }
+
+        function cycleCameraColorProfile() {
+            applyColorPreset((state.colorPresetIndex + 1) % COLOR_PRESETS.length, false);
+        }
+
+        function cycleDirectorColorProfile() {
+            applyColorPreset((state.colorPresetIndex + 1) % COLOR_PRESETS.length, false);
+        }
+
+        async function applyHardwareColorAndExposure() {
+            const track = state.rawVideoTrack;
+            if (!track || !track.getCapabilities) return;
+            try {
+                const caps = track.getCapabilities();
+                const adv = {};
+                if (caps.whiteBalanceMode && caps.whiteBalanceMode.includes('continuous')) adv.whiteBalanceMode = 'continuous';
+                if (caps.exposureMode && caps.exposureMode.includes('continuous')) adv.exposureMode = 'continuous';
+                if (caps.exposureCompensation && typeof caps.exposureCompensation.min === 'number') {
+                    const clampedEv = Math.max(caps.exposureCompensation.min, Math.min(caps.exposureCompensation.max, state.hwExposureEv));
+                    adv.exposureCompensation = clampedEv;
+                }
+                if (caps.saturation && typeof caps.saturation.max === 'number') {
+                    const minS = caps.saturation.min ?? 0;
+                    const maxS = caps.saturation.max ?? 100;
+                    const midS = (minS + maxS) / 2;
+                    const boostFactor = Math.max(-1, Math.min(1, (state.colorConfig.sat - 1.0) / 0.8));
+                    adv.saturation = midS + (maxS - midS) * boostFactor * 0.7;
+                }
+                if (Object.keys(adv).length > 0) {
+                    await track.applyConstraints({ advanced: [adv] });
+                }
+            } catch (e) {}
         }
 
         // ============================================================================
-        // 7. HARDWARE CAMERA CAPTURE (LOCKED TO NATIVE 1280x720 30FPS)
+        // 7. HARDWARE CAMERA CAPTURE (XIAOMI CAMERA2 SAFE + KEEP AUDIO ALIVE ON LENS SWITCH)
         // ============================================================================
         async function startHardwareCamera(options = {}) {
-            if (state.localCamStream) {
-                state.localCamStream.getTracks().forEach(t => t.stop());
+            const keepAudio = Boolean(options.keepAudio && state.rawAudioTrack && state.rawAudioTrack.readyState === 'live');
+
+            // Critical for Xiaomi Camera2 HAL: Release old video track BEFORE requesting another back camera ID!
+            if (state.rawVideoTrack) {
+                try { state.rawVideoTrack.stop(); } catch (e) {}
+                state.rawVideoTrack = null;
+            }
+            if (!keepAudio && state.localCamStream) {
+                state.localCamStream.getTracks().forEach(t => { try { t.stop(); } catch (e) {} });
+                state.localCamStream = null;
+                state.rawAudioTrack = null;
             }
 
-            // Capture at 1080p ideal on sensor so optical/hybrid zoom stays crisp (fallback to 720p automatically)
             const videoConstraints = {
-                width: { ideal: 1920, min: 1280 },
-                height: { ideal: 1080, min: 720 },
+                width: { ideal: 1280 },
+                height: { ideal: 720 },
                 frameRate: { ideal: 30, max: 30 }
             };
 
@@ -1127,30 +1447,50 @@
             }
 
             try {
-                const audioConstraints = {
-                    echoCancellation: { ideal: false },
-                    noiseSuppression: { ideal: false },
-                    autoGainControl: { ideal: false }
-                };
-                const requestedAudioDeviceId = options.audioDeviceId || state.currentAudioDeviceId;
-                if (requestedAudioDeviceId) audioConstraints.deviceId = { ideal: requestedAudioDeviceId };
+                let newVideoTrack = null;
+                let newAudioTrack = keepAudio ? state.rawAudioTrack : null;
 
-                let stream = null;
-                try {
-                    stream = await navigator.mediaDevices.getUserMedia({
-                        video: videoConstraints,
-                        audio: audioConstraints
-                    });
-                } catch (firstErr) {
-                    stream = await navigator.mediaDevices.getUserMedia({
-                        video: { width: { ideal: 1280 }, height: { ideal: 720 } },
-                        audio: true
-                    });
+                if (keepAudio) {
+                    // Only re-open video track so presenter audio & WebRTC clock stay 100% uninterrupted!
+                    let vidStream = null;
+                    try {
+                        vidStream = await navigator.mediaDevices.getUserMedia({ video: videoConstraints, audio: false });
+                    } catch (e1) {
+                        // Retry without strict resolution if secondary Xiaomi lens only supports specific modes
+                        const fallbackVideo = options.deviceId ? { deviceId: { exact: options.deviceId } } : { facingMode: { ideal: state.currentFacingMode } };
+                        vidStream = await navigator.mediaDevices.getUserMedia({ video: fallbackVideo, audio: false });
+                    }
+                    newVideoTrack = vidStream.getVideoTracks()[0];
+                } else {
+                    const audioConstraints = {
+                        echoCancellation: { ideal: false },
+                        noiseSuppression: { ideal: false },
+                        autoGainControl: { ideal: false }
+                    };
+                    const requestedAudioDeviceId = options.audioDeviceId || state.currentAudioDeviceId;
+                    if (requestedAudioDeviceId) audioConstraints.deviceId = { ideal: requestedAudioDeviceId };
+
+                    let stream = null;
+                    try {
+                        stream = await navigator.mediaDevices.getUserMedia({ video: videoConstraints, audio: audioConstraints });
+                    } catch (firstErr) {
+                        stream = await navigator.mediaDevices.getUserMedia({
+                            video: { width: { ideal: 1280 }, height: { ideal: 720 } },
+                            audio: true
+                        });
+                    }
+                    newVideoTrack = stream.getVideoTracks()[0];
+                    newAudioTrack = stream.getAudioTracks()[0] || null;
                 }
 
-                state.localCamStream = stream;
-                state.rawVideoTrack = stream.getVideoTracks()[0];
-                state.rawAudioTrack = stream.getAudioTracks()[0] || null;
+                const combinedTracks = [];
+                if (newVideoTrack) combinedTracks.push(newVideoTrack);
+                if (newAudioTrack) combinedTracks.push(newAudioTrack);
+
+                state.localCamStream = new MediaStream(combinedTracks);
+                state.rawVideoTrack = newVideoTrack;
+                state.rawAudioTrack = newAudioTrack;
+
                 if (state.rawAudioTrack) {
                     const audioSettings = state.rawAudioTrack.getSettings ? state.rawAudioTrack.getSettings() : {};
                     if (audioSettings.deviceId) state.currentAudioDeviceId = audioSettings.deviceId;
@@ -1160,7 +1500,7 @@
                     state.rawVideoTrack.contentHint = 'detail';
                 }
 
-                const settings = state.rawVideoTrack.getSettings();
+                const settings = state.rawVideoTrack.getSettings ? state.rawVideoTrack.getSettings() : {};
                 if (settings.deviceId) state.currentDeviceId = settings.deviceId;
 
                 try {
@@ -1172,15 +1512,16 @@
                     if (Object.keys(adv).length > 0) {
                         await state.rawVideoTrack.applyConstraints({ advanced: [adv] });
                     }
-                    if (state.colorBoostLevel > 0) {
-                        await applyHardwareSensorSaturation(state.colorBoostLevel);
-                    }
+                    await applyHardwareColorAndExposure();
                     if (caps.zoom) {
+                        state.zoomMin = caps.zoom.min || 1;
+                        state.zoomMax = Math.min(caps.zoom.max || 8, 10);
                         const zSlider = document.getElementById('cam-zoom-slider');
                         if (zSlider) {
-                            zSlider.min = caps.zoom.min || 1;
-                            zSlider.max = Math.min(caps.zoom.max || 8, 10);
+                            zSlider.min = state.zoomMin;
+                            zSlider.max = state.zoomMax;
                             zSlider.step = caps.zoom.step || 0.1;
+                            zSlider.value = Math.max(state.zoomMin, Math.min(state.zoomMax, state.currentZoom));
                         }
                     }
                 } catch (e) {}
@@ -1190,15 +1531,21 @@
                     vid.muted = true;
                     vid.defaultMuted = true;
                     vid.playsInline = true;
-                    vid.srcObject = stream;
+                    vid.srcObject = state.localCamStream;
                     await vid.play().catch(() => {});
                 }
 
+                syncColorUI();
                 document.getElementById('cam-permission-overlay').classList.add('hidden');
-                document.getElementById('cam-res-indicator').innerText = `RES: ${vid.videoWidth || 1280}x${vid.videoHeight || 720}`;
+                setTimeout(() => {
+                    const resEl = document.getElementById('cam-res-indicator');
+                    if (resEl && vid) {
+                        resEl.innerText = `RES: ${vid.videoWidth || settings.width || 1280}x${vid.videoHeight || settings.height || 720}`;
+                    }
+                }, 250);
 
                 await enumeratePhysicalLenses();
-                await refreshAudioInputs().catch(() => {});
+                if (!keepAudio) await refreshAudioInputs().catch(() => {});
                 await syncActiveStreamTrackToWebRTC();
                 return true;
             } catch (err) {
@@ -1210,9 +1557,12 @@
 
         async function changePhysicalLens(deviceId) {
             if (!deviceId) return;
+            const found = state.availableLenses.find(l => l.deviceId === deviceId);
             state.currentDeviceId = deviceId;
-            await startHardwareCamera({ deviceId });
-            scheduleCameraZoom(state.currentZoom);
+            if (found) state.currentLensRole = found.role;
+            state.currentZoom = 1.0;
+            await startHardwareCamera({ deviceId, keepAudio: true });
+            await applyLocalCameraZoom(1.0);
         }
 
         async function triggerRefocus() {
@@ -1241,17 +1591,18 @@
             });
         }
 
+        // Fixed v6.5: Pure hardware zoom on the currently selected physical lens — NEVER kicks you out of Telephoto!
         async function applyLocalCameraZoom(z) {
-            // Apply pure hardware zoom on the currently selected physical/logical lens (no auto-bounce back to wide)
             const activeTrack = state.rawVideoTrack;
             let usedHardwareZoom = false;
+            let appliedZ = z;
             if (activeTrack && activeTrack.getCapabilities) {
                 try {
                     const caps = activeTrack.getCapabilities();
                     if (caps.zoom) {
-                        const clampedZoom = Math.max(caps.zoom.min, Math.min(caps.zoom.max, z));
+                        appliedZ = Math.max(caps.zoom.min, Math.min(caps.zoom.max, z));
                         await activeTrack.applyConstraints({
-                            advanced: [{ zoom: clampedZoom }]
+                            advanced: [{ zoom: appliedZ }]
                         });
                         usedHardwareZoom = true;
                     }
@@ -1261,17 +1612,24 @@
             const ind = document.getElementById('cam-zoom-indicator');
             if (ind) {
                 ind.innerText = usedHardwareZoom
-                    ? `ZOOM: ${z.toFixed(1)}x (HW)`
-                    : `ZOOM: ${z.toFixed(1)}x`;
+                    ? `ZOOM: ${appliedZ.toFixed(1)}x (HW)`
+                    : `ZOOM: ${appliedZ.toFixed(1)}x`;
             }
         }
 
         async function syncActiveStreamTrackToWebRTC() {
             if (state.activeVideoSender && state.rawVideoTrack) {
-                try { await state.activeVideoSender.replaceTrack(state.rawVideoTrack); } catch (e) {}
+                try {
+                    await state.activeVideoSender.replaceTrack(state.rawVideoTrack);
+                    await enforceHighQualityWebRTC(state.rtcPeerConn);
+                } catch (e) {}
             }
             if (state.activeAudioSender && state.rawAudioTrack) {
-                try { await state.activeAudioSender.replaceTrack(state.rawAudioTrack); } catch (e) {}
+                try {
+                    if (state.activeAudioSender.track !== state.rawAudioTrack) {
+                        await state.activeAudioSender.replaceTrack(state.rawAudioTrack);
+                    }
+                } catch (e) {}
             }
         }
 
@@ -1296,7 +1654,7 @@
             if (dot) dot.className = 'w-1.5 h-1.5 rounded-full bg-amber-400 animate-ping';
             if (label) label.innerText = `${broker.name}...`;
 
-            const clientId = 'prism_v63_' + Math.random().toString(16).substring(2, 10);
+            const clientId = 'prism_v66_' + Math.random().toString(16).substring(2, 10);
             const client = mqtt.connect(broker.url, {
                 clientId,
                 keepalive: 15,
@@ -1308,7 +1666,6 @@
             state.mqttConnected = false;
             const baseTopic = `prismdeck_v63_ir/${pin}`;
 
-            // If this broker doesn't connect within 4.5s, automatically switch to the next broker
             state.mqttFallbackTimer = setTimeout(() => {
                 if (!state.mqttConnected && state.role !== 'launcher') {
                     connectMqttSignaling(pin, onMessageCallback, state.mqttBrokerIndex + 1);
@@ -1326,7 +1683,14 @@
                 client.subscribe(`${baseTopic}/#`, () => {
                     if (state.role === 'camera') {
                         updateConnectionBadge('ready', `آماده اتصال (${pin})`);
-                        publishMqttSignal('cam-online', { pin, lenses: state.availableLenses, current: state.currentDeviceId });
+                        const activeLens = state.availableLenses.find(l => l.deviceId === state.currentDeviceId);
+                        publishMqttSignal('cam-online', {
+                            pin,
+                            lenses: state.availableLenses,
+                            current: state.currentDeviceId,
+                            currentRole: state.currentLensRole,
+                            currentLabel: activeLens ? activeLens.label : ''
+                        });
                     } else if (state.role === 'director') {
                         publishMqttSignal('dir-join', { role: 'director' });
                     }
@@ -1400,7 +1764,7 @@
             if (state.role === 'director' && state.pinCode) {
                 publishMqttSignal('dir-join', { role: 'director', reconnect: true });
             } else if (state.role === 'camera' && state.pinCode) {
-                publishMqttSignal('cam-online', { pin: state.pinCode, lenses: state.availableLenses, current: state.currentDeviceId });
+                publishMqttSignal('cam-online', { pin: state.pinCode, lenses: state.availableLenses, current: state.currentDeviceId, currentRole: state.currentLensRole });
             }
         }
 
@@ -1421,17 +1785,19 @@
             } else if (targetRole === 'camera') {
                 document.getElementById('view-camera-node').classList.remove('hidden');
                 setCam1Rotation(270);
+                syncColorUI();
                 requestScreenWakeLock();
             } else if (targetRole === 'director') {
                 document.getElementById('view-director').classList.remove('hidden');
                 setCam1Rotation(270);
+                syncColorUI();
+                syncCam1AudioDelayUI();
                 requestScreenWakeLock();
             }
         }
 
         function cleanupConnections() {
             if (state.mqttFallbackTimer) { clearTimeout(state.mqttFallbackTimer); state.mqttFallbackTimer = null; }
-            if (state.liveEdgeTimer) { clearInterval(state.liveEdgeTimer); state.liveEdgeTimer = null; }
             if (state.heartbeatTimer) { clearInterval(state.heartbeatTimer); state.heartbeatTimer = null; }
             if (state.rtcPeerConn) { try { state.rtcPeerConn.close(); } catch (e) {} state.rtcPeerConn = null; }
             if (state.mqttClient) { try { state.mqttClient.end(true); } catch (e) {} state.mqttClient = null; }
@@ -1484,7 +1850,16 @@
 
         async function handleCameraMqttMessage(topic, data) {
             if (topic.endsWith('/dir-join')) {
-                publishMqttSignal('lenses', { lenses: state.availableLenses, current: state.currentDeviceId });
+                const activeLens = state.availableLenses.find(l => l.deviceId === state.currentDeviceId);
+                publishMqttSignal('lenses', {
+                    lenses: state.availableLenses,
+                    current: state.currentDeviceId,
+                    currentRole: state.currentLensRole,
+                    currentLabel: activeLens ? activeLens.label : '',
+                    zoom: state.currentZoom,
+                    zoomMin: state.zoomMin,
+                    zoomMax: state.zoomMax
+                });
                 const existing = state.rtcPeerConn;
                 const healthy = existing && ['connected', 'connecting'].includes(existing.connectionState);
                 const mustRestart = Boolean(data.reconnect);
@@ -1497,7 +1872,7 @@
                         await state.rtcPeerConn.setRemoteDescription(new RTCSessionDescription(data.sdp));
                         state.remoteDescReady = true;
                         await flushPendingIceCandidates();
-                        await enforceLowLatencyWebRTC(state.rtcPeerConn);
+                        await enforceHighQualityWebRTC(state.rtcPeerConn);
                         updateConnectionBadge('connected', 'متصل به کارگردان');
                     } catch (e) {}
                 }
@@ -1568,7 +1943,7 @@
 
             pc.onconnectionstatechange = () => {
                 if (pc.connectionState === 'connected') {
-                    enforceLowLatencyWebRTC(pc);
+                    enforceHighQualityWebRTC(pc);
                     updateConnectionBadge('connected', 'روی آنتن • متصل');
                 } else if (pc.connectionState === 'disconnected' || pc.connectionState === 'failed') {
                     updateConnectionBadge('ready', 'در حال بازیابی…');
@@ -1589,11 +1964,23 @@
                 updateCameraTallyUI(data.state);
             } else if (data.type === 'zoom') {
                 scheduleCameraZoom(data.value);
-            } else if (data.type === 'opticalStep') {
-                switchOpticalStep(data.value);
-            } else if (data.type === 'colorBoost') {
-                applyColorBoostUI(data.level || 0);
-                applyHardwareSensorSaturation(data.level || 0);
+            } else if (data.type === 'teleMode') {
+                activateTelephotoMode();
+            } else if (data.type === 'lensRole') {
+                switchToLensRole(data.role);
+            } else if (data.type === 'nextBackLens') {
+                cycleNextBackLens();
+            } else if (data.type === 'pinTele') {
+                pinCurrentLensAsTele();
+            } else if (data.type === 'colorPreset') {
+                applyColorPreset(data.presetIndex ?? 1, true);
+            } else if (data.type === 'colorCustom' && data.config) {
+                state.colorConfig = { ...state.colorConfig, ...data.config };
+                syncColorUI();
+                applyHardwareColorAndExposure();
+            } else if (data.type === 'setExposure') {
+                state.hwExposureEv = parseFloat(data.ev) || 0;
+                applyHardwareColorAndExposure();
             } else if (data.type === 'setLens') {
                 changePhysicalLens(data.deviceId);
             } else if (data.type === 'flip') {
@@ -1629,7 +2016,8 @@
         async function flipLocalCamera() {
             state.currentDeviceId = '';
             state.currentFacingMode = state.currentFacingMode === 'environment' ? 'user' : 'environment';
-            await startHardwareCamera();
+            state.currentLensRole = state.currentFacingMode === 'user' ? 'front' : 'wide';
+            await startHardwareCamera({ keepAudio: true });
         }
 
         async function toggleTorch() {
@@ -1680,14 +2068,16 @@
 
         async function handleDirectorMqttMessage(topic, data) {
             if (topic.endsWith('/cam-online')) {
-                if (data.lenses) populateRemoteLensesDropdown(data.lenses, data.current);
+                if (data.lenses) populateRemoteLensesDropdown(data);
                 publishMqttSignal('dir-join', { role: 'director' });
             } else if (topic.endsWith('/lenses')) {
-                populateRemoteLensesDropdown(data.lenses, data.current);
+                populateRemoteLensesDropdown(data);
             } else if (topic.endsWith('/cam-rotate')) {
                 setCam1Rotation(data.rotation ?? 270);
             } else if (topic.endsWith('/cam-color')) {
-                applyColorBoostUI(data.level || 0);
+                if (typeof data.presetIndex === 'number') {
+                    applyColorPreset(data.presetIndex, true);
+                }
             } else if (topic.endsWith('/webrtc-offer')) {
                 await handleIncomingCameraOffer(data.sdp);
             } else if (topic.endsWith('/ice-cam')) {
@@ -1697,12 +2087,71 @@
             }
         }
 
-        function populateRemoteLensesDropdown(lenses, currentId) {
+        function populateRemoteLensesDropdown(data) {
+            const lenses = data.lenses || [];
+            const currentId = data.current || '';
             const sel = document.getElementById('remote-lens-select');
-            if (!sel || !lenses || lenses.length === 0) return;
-            sel.innerHTML = lenses.map(l =>
-                `<option value="${l.deviceId}" ${l.deviceId === currentId ? 'selected' : ''}>${l.label}</option>`
-            ).join('');
+            if (sel && lenses.length > 0) {
+                sel.innerHTML = lenses.map(l =>
+                    `<option value="${l.deviceId}" ${l.deviceId === currentId ? 'selected' : ''}>${l.label}</option>`
+                ).join('');
+            }
+
+            if (data.currentRole) state.remoteActiveLensRole = data.currentRole;
+            if (data.currentLabel) state.remoteActiveLensLabel = data.currentLabel;
+
+            const badge = document.getElementById('remote-lens-status-badge');
+            const isTele = state.remoteActiveLensRole === 'tele';
+            const isUltra = state.remoteActiveLensRole === 'ultrawide';
+            const isWide = state.remoteActiveLensRole === 'wide';
+
+            if (badge) {
+                badge.textContent = isTele
+                    ? `🔭 تله فعال: ${state.remoteActiveLensLabel || 'Telephoto'}`
+                    : `📷 لنز فعال: ${state.remoteActiveLensLabel || state.remoteActiveLensRole}`;
+                badge.className = isTele
+                    ? 'text-[10px] font-mono text-white bg-purple-600 border border-purple-300 px-2 py-0.5 rounded font-bold shadow'
+                    : 'text-[10px] font-mono text-cyan-300 bg-slate-900 border border-slate-700 px-2 py-0.5 rounded';
+            }
+
+            const topTele = document.getElementById('btn-dir-top-tele');
+            if (topTele) {
+                topTele.className = isTele
+                    ? 'text-xs bg-purple-600 text-white border-2 border-white px-2.5 py-1.5 rounded-lg font-black transition shadow-lg shadow-purple-500/40'
+                    : 'text-xs bg-purple-900/80 hover:bg-purple-600 text-purple-100 border border-purple-400 px-2.5 py-1.5 rounded-lg font-bold transition';
+            }
+
+            const dUltra = document.getElementById('dir-btn-ultra');
+            const dWide = document.getElementById('dir-btn-wide');
+            const dTele = document.getElementById('dir-btn-tele');
+            if (dUltra) dUltra.className = isUltra
+                ? 'py-1.5 rounded-lg bg-cyan-600 text-[11px] font-black text-white border-2 border-white'
+                : 'py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-bold text-cyan-300 border border-cyan-500/30';
+            if (dWide) dWide.className = isWide
+                ? 'py-1.5 rounded-lg bg-emerald-600 text-[11px] font-black text-white border-2 border-white'
+                : 'py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-bold text-emerald-300 border border-emerald-500/30';
+            if (dTele) dTele.className = isTele
+                ? 'py-1.5 rounded-lg bg-purple-600 text-[11px] font-black text-white border-2 border-white shadow-lg shadow-purple-500/40'
+                : 'py-1.5 rounded-lg bg-purple-900/70 hover:bg-purple-600 text-[11px] font-bold text-purple-100 border border-purple-400';
+
+            if (typeof data.zoom === 'number') {
+                const lbl = document.getElementById('remote-zoom-label');
+                const sl = document.getElementById('remote-zoom-slider');
+                if (lbl) lbl.innerText = `${data.zoom.toFixed(1)}x`;
+                if (sl) {
+                    if (data.zoomMin) sl.min = data.zoomMin;
+                    if (data.zoomMax) sl.max = data.zoomMax;
+                    sl.value = data.zoom;
+                }
+            }
+        }
+
+        function sendRemoteTelephoto() {
+            sendRemoteCommand({ type: 'teleMode' });
+        }
+
+        function sendRemoteLensRole(role) {
+            sendRemoteCommand({ type: 'lensRole', role });
         }
 
         async function handleIncomingCameraOffer(offerSdp) {
@@ -1790,7 +2239,7 @@
                 const tracks = stream.getTracks().map(t => `${t.kind}:${t.readyState}`).join(', ');
                 if (visibleDiag) {
                     visibleDiag.textContent = (v1.videoWidth > 0 && v1.videoHeight > 0)
-                        ? `✅ تصویر و صدای دوربین ۱ فعال: ${v1.videoWidth}×${v1.videoHeight} • چرخش: ${state.cam1Rotation}° • (${tracks})`
+                        ? `✅ دوربین ۱ فعال: ${v1.videoWidth}×${v1.videoHeight} • چرخش: ${state.cam1Rotation}° • سینک صدا: ${state.cam1AudioDelayMs}ms • (${tracks})`
                         : `دریافت ترک دوربین ۱ (${tracks})...`;
                 }
             };
@@ -1798,7 +2247,6 @@
             v1.onloadeddata = report;
             v1.onplaying = report;
             v1PlayRemoteCamera();
-            startLiveEdgeCatchup(v1);
 
             stream.getAudioTracks().forEach(track => { track.enabled = true; });
             connectStreamToAudioMixer('cam1', stream);
@@ -1888,9 +2336,12 @@
         }
 
         function sendRemoteZoom(val) {
+            const z = Number(val) || 1.0;
             const lbl = document.getElementById('remote-zoom-label');
-            if (lbl) lbl.innerText = Number(val).toFixed(1) + 'x';
-            sendRemoteCommand({ type: 'zoom', value: Number(val) }, true);
+            if (lbl) lbl.innerText = z.toFixed(1) + 'x';
+            const sl = document.getElementById('remote-zoom-slider');
+            if (sl) sl.value = z;
+            sendRemoteCommand({ type: 'zoom', value: z }, true);
         }
 
         function sendIntercomMessage() {
@@ -1907,7 +2358,7 @@
         }
 
         // ============================================================================
-        // 13. GPU CANVAS COMPOSITOR
+        // 13. GPU CANVAS COMPOSITOR (sRGB COLOR SPACE + SMOOTH 30FPS CADENCE)
         // ============================================================================
         let compositorRunning = false;
 
@@ -1946,7 +2397,7 @@
             compositorRunning = true;
 
             const cPgm = document.getElementById('canvas-pgm');
-            const ctxPgm = cPgm.getContext('2d', { alpha: false });
+            const ctxPgm = cPgm.getContext('2d', { alpha: false, colorSpace: 'srgb' }) || cPgm.getContext('2d', { alpha: false });
 
             let frameCount = 0;
             let lastFpsTime = performance.now();
@@ -1959,8 +2410,8 @@
                     return;
                 }
 
-                const minFrameInterval = state.isRecording ? 31 : 20;
-                if (timestamp - lastRenderTime < minFrameInterval) {
+                // Consistent 30fps frame pacing (32.5ms) to minimize MediaRecorder A/V timestamp drift
+                if (timestamp - lastRenderTime < 32.5) {
                     requestAnimationFrame(renderLoop);
                     return;
                 }
@@ -1974,7 +2425,6 @@
                 }
 
                 drawSourceScene(ctxPgm, state.pgmSource, cPgm.width, cPgm.height);
-
                 requestAnimationFrame(renderLoop);
             }
             requestAnimationFrame(renderLoop);
@@ -2053,7 +2503,7 @@
                 ctx.fillStyle = '#ffffff';
                 ctx.font = `900 ${Math.round(w * 0.03)}px Vazirmatn, sans-serif`;
                 ctx.textAlign = 'center';
-                ctx.fillText('پخش زنده استودیو PRISM', w / 2, h / 2);
+                ctx.fillText('پخش زنده استودیو PRISM v6.6', w / 2, h / 2);
             }
         }
 
@@ -2105,11 +2555,12 @@
                 }
 
                 const isCam1 = videoEl.id === 'hidden-cam1-video';
-                if (isCam1 && state.colorBoostLevel > 0) {
-                    ctx.filter = getColorFilterString(state.colorBoostLevel);
+                const filterStr = isCam1 ? buildColorFilterString(state.colorConfig) : 'none';
+                if (isCam1 && filterStr !== 'none') {
+                    ctx.filter = filterStr;
                 }
                 ctx.drawImage(videoEl, -drawW / 2, -drawH / 2, drawW, drawH);
-                if (isCam1 && state.colorBoostLevel > 0) {
+                if (isCam1 && filterStr !== 'none') {
                     ctx.filter = 'none';
                 }
                 ctx.restore();
@@ -2396,27 +2847,31 @@
         }
 
         function switchDirectorTab(tab) {
-            ['ptz', 'media'].forEach(t => {
+            ['ptz', 'color', 'media'].forEach(t => {
                 const contentEl = document.getElementById(`tab-content-${t}`);
                 const btnEl = document.getElementById(`tab-btn-${t}`);
                 if (contentEl) contentEl.classList.toggle('hidden', t !== tab);
                 if (btnEl) {
+                    const activeColor = t === 'ptz' ? 'text-purple-300 border-purple-500' :
+                                        t === 'color' ? 'text-emerald-300 border-emerald-500' : 'text-blue-300 border-blue-500';
                     btnEl.className = (t === tab)
-                        ? 'py-2.5 text-emerald-400 border-b-2 border-emerald-500 bg-slate-900/60'
+                        ? `py-2.5 ${activeColor} border-b-2 bg-slate-900/60`
                         : 'py-2.5 text-slate-400 hover:text-white';
                 }
             });
         }
 
         // ============================================================================
-        // 15. WEBAUDIO MIXER & MP4 RECORDER
+        // 15. WEBAUDIO MIXER (48kHz LOCKED + PRESENTER LIP-SYNC DELAY NODE) & MP4 RECORDER
         // ============================================================================
         function initWebAudioMixer() {
             if (state.audioCtx) return;
             try {
                 const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                // v6.6: Exact clean native-sample-rate AudioContext from v6.4m (zero resampling/crackling!)
                 state.audioCtx = new AudioContextClass({ latencyHint: 'interactive' });
                 state.destNode = state.audioCtx.createMediaStreamDestination();
+
                 const silentOsc = state.audioCtx.createOscillator();
                 const silentGain = state.audioCtx.createGain();
                 silentGain.gain.value = 0.00001;
@@ -2432,6 +2887,33 @@
             } catch (e) {}
         }
 
+        function syncCam1AudioDelayUI() {
+            const sl = document.getElementById('cam1-sync-slider');
+            const lbl = document.getElementById('cam1-sync-lbl');
+            if (sl) sl.value = state.cam1AudioDelayMs;
+            if (lbl) lbl.textContent = state.cam1AudioDelayMs === 0 ? '0ms (مستقیم)' : `${state.cam1AudioDelayMs}ms`;
+        }
+
+        function setCam1AudioDelayMs(msVal) {
+            const prevMs = state.cam1AudioDelayMs;
+            const ms = Math.max(0, Math.min(400, Math.round(Number(msVal) || 0)));
+            state.cam1AudioDelayMs = ms;
+            safeStorageSet(STORAGE_SYNC_DELAY_KEY, ms);
+            syncCam1AudioDelayUI();
+
+            // Re-wire only if crossing between 0ms (direct bypass) and >0ms (DelayNode)
+            const crossedBypass = (prevMs === 0 && ms > 0) || (prevMs > 0 && ms === 0);
+            if (crossedBypass && state.remoteCam1Stream) {
+                connectStreamToAudioMixer('cam1', state.remoteCam1Stream);
+            } else if (state.cam1DelayNode && state.audioCtx && ms > 0) {
+                state.cam1DelayNode.delayTime.setValueAtTime(ms / 1000, state.audioCtx.currentTime);
+            }
+        }
+
+        function nudgeCam1AudioDelay(deltaMs) {
+            setCam1AudioDelayMs(state.cam1AudioDelayMs + deltaMs);
+        }
+
         function setVolumeBalance(ch, valPercent) {
             const pct = Math.max(0, Math.min(200, Number(valPercent) || 0));
             state.gains[ch] = pct / 100;
@@ -2445,6 +2927,12 @@
         function disconnectMixerChannel(channel) {
             try { if (state.sourceNodes[channel]) state.sourceNodes[channel].disconnect(); } catch (e) {}
             try { if (state.gainNodes[channel]) state.gainNodes[channel].disconnect(); } catch (e) {}
+            if (channel === 'cam1') {
+                try { if (state.cam1DelayNode) state.cam1DelayNode.disconnect(); } catch (e) {}
+                try { if (state.cam1MonitorGainNode) state.cam1MonitorGainNode.disconnect(); } catch (e) {}
+                state.cam1DelayNode = null;
+                state.cam1MonitorGainNode = null;
+            }
             delete state.sourceNodes[channel];
             delete state.gainNodes[channel];
         }
@@ -2462,8 +2950,20 @@
                 const source = state.audioCtx.createMediaStreamSource(audioOnlyStream);
                 const gain = state.audioCtx.createGain();
                 gain.gain.value = state.gains[channel] ?? 0.45;
-                source.connect(gain);
-                gain.connect(state.destNode);
+
+                if (channel === 'cam1' && state.cam1AudioDelayMs > 0) {
+                    const delayNode = state.audioCtx.createDelay(0.5);
+                    delayNode.delayTime.value = state.cam1AudioDelayMs / 1000;
+                    source.connect(delayNode);
+                    delayNode.connect(gain);
+                    gain.connect(state.destNode);
+                    state.cam1DelayNode = delayNode;
+                } else {
+                    // Direct clean path (identical to v6.4m) — zero resampling/delay artifacts!
+                    source.connect(gain);
+                    gain.connect(state.destNode);
+                }
+
                 state.sourceNodes[channel] = source;
                 state.gainNodes[channel] = gain;
             } catch (e) {
@@ -2565,7 +3065,7 @@
                 if (!compositorRunning && state.role === 'director') {
                     startCanvasCompositorLoop();
                 }
-                const ctxPgm = cPgm.getContext('2d', { alpha: false });
+                const ctxPgm = cPgm.getContext('2d', { alpha: false, colorSpace: 'srgb' }) || cPgm.getContext('2d', { alpha: false });
                 if (ctxPgm) {
                     drawSourceScene(ctxPgm, state.pgmSource, cPgm.width, cPgm.height);
                 }
@@ -2585,6 +3085,7 @@
                     setStatus('این مرورگر از captureStream پشتیبانی نمی‌کند.');
                     return;
                 }
+
                 const existingTrack = state.persistentCanvasStream?.getVideoTracks?.()[0];
                 if (!state.persistentCanvasStream || !existingTrack || existingTrack.readyState !== 'live') {
                     state.persistentCanvasStream = captureFn.call(cPgm, 30);
@@ -2615,7 +3116,7 @@
                 let recorder = null;
                 let chosenMime = '';
                 const tryConfigs = [
-                    ...candidates.map(m => ({ mimeType: m, videoBitsPerSecond: targetVideoBps, audioBitsPerSecond: 192000 })),
+                    ...candidates.map(m => ({ mimeType: m, videoBitsPerSecond: targetVideoBps })),
                     ...candidates.map(m => ({ mimeType: m })),
                     {}
                 ];
@@ -2681,7 +3182,7 @@
                     if (lbl) lbl.innerText = `⏹ توقف و ذخیره (${mm}:${ss} • MP4)`;
                 }, 500);
 
-                setStatus('🔴 در حال ضبط مستر (720p MP4) • صدای ویدیو: ۱۳۵٪ | صدای مجری: ۴۵٪ • برای ذخیره، روی توقف بزنید.');
+                setStatus(`🔴 در حال ضبط مستر (720p MP4 • v6.6) • سینک صدا: ${state.cam1AudioDelayMs}ms • برای ذخیره روی توقف بزنید.`);
             } catch (e) {
                 state.isRecording = false;
                 setStatus(`ضبط شروع نشد: ${e?.message || e}`);
@@ -2740,7 +3241,7 @@
             }
             const url = URL.createObjectURL(blob);
             state.lastRecordedBlobUrl = url;
-            const fileName = `PRISM_Studio_${Date.now()}.mp4`;
+            const fileName = `PRISM_Studio_v6.6_${Date.now()}.mp4`;
 
             const a = document.createElement('a');
             a.href = url;
@@ -2763,7 +3264,7 @@
             const cPgm = document.getElementById('canvas-pgm');
             const a = document.createElement('a');
             a.href = cPgm.toDataURL('image/png');
-            a.download = `Snapshot_${Date.now()}.png`;
+            a.download = `Snapshot_v6.6_${Date.now()}.png`;
             a.click();
         }
 
@@ -2781,7 +3282,8 @@
 
         window.addEventListener('DOMContentLoaded', () => {
             setCam1Rotation(270);
-            applyColorBoostUI(state.colorBoostLevel);
+            syncColorUI();
+            syncCam1AudioDelayUI();
             try {
                 const params = new URLSearchParams(window.location.search);
                 const connectPin = params.get('connect');
